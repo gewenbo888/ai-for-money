@@ -433,4 +433,9 @@
    }
   }).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title','content']});
  });
+if (typeof module !== 'undefined') {
+  module.exports = words;
+} else if (typeof window !== 'undefined') {
+  window.words = words;
+}
 })();
