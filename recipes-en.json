@@ -924,5 +924,46 @@
       "Midjourney",
       "Vectorize"
     ]
+  },
+  {
+    "id": "kokoro-voiceover-studio",
+    "title": "Open-source commercial voiceover",
+    "category": "content",
+    "description": "Replace metered commercial TTS APIs with Apache 2.0 Kokoro-82M and Kokoro-FastAPI for zero-marginal-cost voiceovers and dubbed videos.",
+    "deliverable": "Local TTS API service, voice sample pack and client checkout page",
+    "tags": [
+      "Voice-over",
+      "Open-source tools",
+      "Workflows"
+    ],
+    "reference": "https://github.com/hexgrad/kokoro",
+    "verification": "Verified OSS stack (2026-12)",
+    "steps": [
+      "Deploy Kokoro-FastAPI via Docker (CPU or GPU) to replace per-character paid TTS APIs",
+      "Select 3 natural voices and normalize sample tracks to -14 LUFS with FFmpeg",
+      "Package a multilingual voice sample sheet with a 0%-fee checkout page for client gigs and video channels",
+      "Log generation time, compute cost and first client payment to build a repeatable workflow"
+    ],
+    "checks": [
+      "Defined the task and acceptance criteria",
+      "Completed and checked the deliverable",
+      "Recorded target-user feedback",
+      "Recorded costs and results"
+    ],
+    "type": "content",
+    "difficulty": "low-code",
+    "currencies": [
+      "usd",
+      "cny"
+    ],
+    "model": "once",
+    "searchTags": [
+      "Kokoro-82M",
+      "Kokoro-FastAPI",
+      "Apache-2.0",
+      "ElevenLabs Alternative",
+      "FFmpeg",
+      "Zero-Cost TTS"
+    ]
   }
 ]

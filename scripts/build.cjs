@@ -36,6 +36,8 @@ const files = [
   "platform-watch.js",
   "platform-account-page.js",
   "platform-review.js",
+  "robots.txt",
+  "sitemap.xml",
 ];
 fs.rmSync("public", { recursive: true, force: true });
 fs.mkdirSync("public");

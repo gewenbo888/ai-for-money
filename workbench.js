@@ -75,8 +75,16 @@ ${T('请根据自己的实际投入和结果记录；计划不代表执行或收
 `; }
  function openProject(id) {
   const p=projects.find(p=>p.id===id);if(!p)return;activeProject=p;
-  $('#project-detail').innerHTML=`<p class="small muted">${labels[p.category]} · ${esc(p.verification)}</p><h2 id="project-title">${esc(p.title)}</h2><p>${esc(p.description)}</p><div class="deliverable"><span>本次交付物</span><strong>${esc(p.deliverable)}</strong></div><h3>执行步骤</h3><ol class="project-steps">${p.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><h3>验收清单</h3><ul>${p.checks.map(s=>`<li>${esc(s)}</li>`).join('')}</ul><p class="small muted">从资料与计划开始，完成情况由你记录。交易工具类项目先做只读研究，不会在这里发起交易。</p><a class="reference-link" href="${esc(p.reference)}" target="_blank" rel="noopener">打开参考资料 ↗</a><div class="actions"><a class="button primary" href="/start.html?recipe=${p.id}&lang=${window.SiteLanguage.language}">创建交付项目 →</a><button type="button" class="button" id="add-experiment">${state[id]?.active?'查看我的实验':'加入我的实验'}</button><button type="button" class="button" id="download-plan">下载项目计划 ↓</button></div>`;
+  $('#project-detail').innerHTML=`<p class="small muted">${labels[p.category]} · ${esc(p.verification)}</p><h2 id="project-title">${esc(p.title)}</h2><p>${esc(p.description)}</p><div class="deliverable"><span>本次交付物</span><strong>${esc(p.deliverable)}</strong></div><h3>执行步骤</h3><ol class="project-steps">${p.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><h3>验收清单</h3><ul>${p.checks.map(s=>`<li>${esc(s)}</li>`).join('')}</ul><p class="small muted">从资料与计划开始，完成情况由你记录。交易工具类项目先做只读研究，不会在这里发起交易。</p><a class="reference-link" href="${esc(p.reference)}" target="_blank" rel="noopener">打开参考资料 ↗</a><div class="actions"><a class="button primary" href="/start.html?recipe=${p.id}&lang=${window.SiteLanguage.language}">创建交付项目 →</a><button type="button" class="button" id="build-checkout">生成此项目收款页 →</button><button type="button" class="button" id="add-experiment">${state[id]?.active?'查看我的实验':'加入我的实验'}</button><button type="button" class="button" id="download-plan">下载项目计划 ↓</button></div>`;
   $('#download-plan').addEventListener('click',()=>download(projectPlan(p),`${p.id}-plan.md`));
+  $('#build-checkout').addEventListener('click',()=>{
+   $('#project-dialog').close();
+   const titleInput=$('#cb-title');
+   if(titleInput)titleInput.value=`${T(p.title)} · ${T(p.deliverable)}`;
+   const section=$('#checkout-builder-form');
+   if(section){section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});$('#cb-price')?.focus();}
+   toast(T('已为你填入交付物名称，补充价格和收款方式即可生成 0% 抽成收款页'));
+  });
   $('#add-experiment').addEventListener('click',()=>{
    const existing=state[id];state[id]={active:true,checks:existing?.checks||p.checks.map(()=>false),notes:existing?.notes||''};save();updateCount();render();$('#project-dialog').close();openExperiments();
   });
@@ -151,7 +159,8 @@ ${T('请根据自己的实际投入和结果记录；计划不代表执行或收
   e.preventDefault();
   const title=$('#cb-title').value.trim(),price=$('#cb-price').value.trim(),pay=$('#cb-pay').value.trim(),delivery=$('#cb-delivery').value.trim();
   if(!title||!price||!pay||!delivery)return;
-  const html=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>body{margin:0;background:#f7f8fa;color:#202b2c;font:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:40px 20px}main{max-width:560px;margin:auto;background:#fff;border:1px solid #dce2e8;border-radius:8px;padding:32px}h1{margin:0 0 8px;font-size:24px}.price{font-size:28px;font-weight:700;color:#24523f;margin:12px 0 24px}.box{background:#eef2f3;padding:16px;border-radius:6px;margin:14px 0;font-size:14px;line-height:1.7}strong{display:block;font-size:12px;color:#68737f;margin-bottom:4px}</style></head><body><main><h1>${esc(title)}</h1><p class="price">${esc(price)}</p><div class="box"><strong>${esc(T('收款方式'))}</strong>${esc(pay)}</div><div class="box"><strong>${esc(T('交付说明'))}</strong>${esc(delivery)}</div></main></body></html>`;
+  const htmlLang=window.SiteLanguage.language==='en'?'en':'zh-CN';
+  const html=`<!doctype html><html lang="${htmlLang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>body{margin:0;background:#f7f8fa;color:#202b2c;font:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:40px 20px}main{max-width:560px;margin:auto;background:#fff;border:1px solid #dce2e8;border-radius:8px;padding:32px}h1{margin:0 0 8px;font-size:24px}.price{font-size:28px;font-weight:700;color:#24523f;margin:12px 0 24px}.box{background:#eef2f3;padding:16px;border-radius:6px;margin:14px 0;font-size:14px;line-height:1.7;overflow-wrap:anywhere}strong{display:block;font-size:12px;color:#68737f;margin-bottom:4px}.btn{margin-top:10px;padding:8px 14px;border:1px solid #dce2e8;background:#fff;border-radius:6px;cursor:pointer;font-size:13px}.foot{margin-top:20px;font-size:12px;color:#68737f}.foot a{color:#24523f}</style></head><body><main><h1>${esc(title)}</h1><p class="price">${esc(price)}</p><div class="box"><strong>${esc(T('收款方式'))}</strong><div id="pay-val">${esc(pay)}</div><button class="btn" type="button" onclick="navigator.clipboard?.writeText(document.getElementById('pay-val').textContent).then(()=>{this.textContent='${esc(T('已复制'))}'})">${esc(T('复制收款信息'))}</button></div><div class="box"><strong>${esc(T('交付说明'))}</strong><div>${esc(delivery)}</div></div><p class="foot">0% commission checkout · <a href="https://ai-for-money.psyverse.fun/" target="_blank" rel="noopener noreferrer">AI for Money</a></p></main></body></html>`;
   download(html,'checkout.html');
   toast(T('已生成独立收款交付页'));
  });
@@ -184,13 +193,13 @@ ${T('请根据自己的实际投入和结果记录；计划不代表执行或收
  $('#radar-list')?.addEventListener('click',e=>{
   const btn=e.target.closest('[data-pitch]');if(!btn)return;
   const item=(window._afmRadarItems||[])[Number(btn.dataset.pitch)];if(!item)return;
-  const pitch=`Hi team, I'd like to take on "${item.title}" (${item.repo}).\n\nPlan:\n1. Reproduce & scope edge cases with clean unit tests.\n2. Implement minimal, production-ready PR within 24-48h.\n3. Verify all checks pass.\n\nPortfolio: https://aiformoney.fun\nSettlement: https://psyverse.fun/payment (or gewenbo.eth on Base/Arbitrum)`;
+  const pitch=`Hi team, I'd like to take on "${item.title}" (${item.repo}).\n\nPlan:\n1. Reproduce & scope edge cases with clean unit tests.\n2. Implement minimal, production-ready PR within 24-48h.\n3. Verify all checks pass.\n\nPortfolio: https://ai-for-money.psyverse.fun/\nSettlement: https://psyverse.fun/payment (or gewenbo.eth on Base/Arbitrum)`;
   if(navigator.clipboard?.writeText)navigator.clipboard.writeText(pitch).then(()=>toast(T('已复制接单方案')));
   else toast(T('已复制接单方案'));
  });
  $('#refresh-radar')?.addEventListener('click',loadRadar);
  loadRadar();
  fetch('/recipes.json').then(r=>{if(!r.ok)throw Error('recipes');return r.json();}).then(data=>{
-  projects=data;const priority=['bounty-hunter-fleet','gumroad-xianyu-vending','languo-short-drama'];projects.sort((a,b)=>(priority.includes(a.id)?priority.indexOf(a.id):99)-(priority.includes(b.id)?priority.indexOf(b.id):99));restore();render();
+  projects=data;const priority=['bounty-hunter-fleet','gumroad-xianyu-vending','languo-short-drama','kokoro-voiceover-studio'];projects.sort((a,b)=>(priority.includes(a.id)?priority.indexOf(a.id):99)-(priority.includes(b.id)?priority.indexOf(b.id):99));restore();render();
  }).catch(()=>{$('#result-count').textContent='资料暂时未能加载';$('#project-list').innerHTML='<p>请刷新重试，或通过页脚 GitHub 链接读取项目资料。</p>';});
 })();

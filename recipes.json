@@ -924,5 +924,46 @@
       "Midjourney",
       "Vectorize"
     ]
+  },
+  {
+    "id": "kokoro-voiceover-studio",
+    "title": "开源商用配音替代方案",
+    "category": "content",
+    "description": "用 Apache 2.0 协议的 Kokoro-82M 与 Kokoro-FastAPI 替代按字收费的商业 TTS，零边际算力成本交付商用配音与出海视频。",
+    "deliverable": "本地配音 API 服务、样音包与客户交付单页",
+    "tags": [
+      "配音",
+      "开源工具",
+      "工作流"
+    ],
+    "reference": "https://github.com/hexgrad/kokoro",
+    "verification": "已实测开源替代 (2026-12)",
+    "steps": [
+      "部署 Kokoro-FastAPI Docker（CPU/GPU 均可），替代按字数计费的商业配音 API",
+      "挑选 3 组高自然度音色并配合 FFmpeg 完成 -14 LUFS 响度标准化样音",
+      "打包多语言配音样音页，结合 0% 抽成收款交付页承接商用配音与出海短视频需求",
+      "记录单条配音耗时、电费成本与客户首单实收，沉淀复用脚本"
+    ],
+    "checks": [
+      "已明确任务和验收标准",
+      "已完成交付物并自查",
+      "已记录目标用户反馈",
+      "已记录成本与结果"
+    ],
+    "type": "content",
+    "difficulty": "low-code",
+    "currencies": [
+      "usd",
+      "cny"
+    ],
+    "model": "once",
+    "searchTags": [
+      "Kokoro-82M",
+      "Kokoro-FastAPI",
+      "Apache-2.0",
+      "ElevenLabs 替代",
+      "FFmpeg",
+      "Zero-Cost TTS"
+    ]
   }
 ]
