@@ -968,9 +968,9 @@
   },
   {
     "id": "sovereign-ai-stack",
-    "title": "x402/MCP 微工具与 17 件套变现闭环",
+    "title": "x402/MCP 微工具与 20 件套变现闭环",
     "category": "tech",
-    "description": "复用 Sovereign AI Hub 的 19 款免费诊断工具与 0% 抽成链上/PayPal 自动交付引擎，15 分钟上线可按次收费（x402）与打包售卖（$59）的开发者工具站。",
+    "description": "复用 Sovereign AI Hub 的 22 款免费诊断工具与 0% 抽成链上/PayPal 自动交付引擎，15 分钟上线可按次收费（x402）与打包售卖（$59）的开发者工具站。",
     "deliverable": "在线工具站点、Remote MCP 端点与链上自动交付包",
     "tags": [
       "API",
