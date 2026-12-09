@@ -79,8 +79,9 @@ ${T('请根据自己的实际投入和结果记录；计划不代表执行或收
   $('#download-plan').addEventListener('click',()=>download(projectPlan(p),`${p.id}-plan.md`));
   $('#build-checkout').addEventListener('click',()=>{
    $('#project-dialog').close();
-   const titleInput=$('#cb-title');
+   const titleInput=$('#cb-title'),deliveryInput=$('#cb-delivery');
    if(titleInput)titleInput.value=`${T(p.title)} · ${T(p.deliverable)}`;
+   if(deliveryInput&&!deliveryInput.value.trim())deliveryInput.value=`${T('付款后 24 小时内交付：')}${T(p.deliverable)}`;
    const section=$('#checkout-builder-form');
    if(section){section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});$('#cb-price')?.focus();}
    toast(T('已为你填入交付物名称，补充价格和收款方式即可生成 0% 抽成收款页'));
@@ -154,6 +155,14 @@ ${T('请根据自己的实际投入和结果记录；计划不代表执行或收
   box.hidden=!box.hidden;
   btn.textContent=T(box.hidden?'显示收款码':'收起收款码');
  }));
+ const cbFill=$('#cb-fill-example');
+ if(cbFill)cbFill.addEventListener('click',()=>{
+  if(!$('#cb-title').value.trim())$('#cb-title').value=T('开源企业文档解析 MCP 接单方案 · 批量 PDF 结构化管线');
+  if(!$('#cb-price').value.trim())$('#cb-price').value=T('¥999 CNY / $149 USD');
+  if(!$('#cb-pay').value.trim())$('#cb-pay').value=T('PayPal / 微信 / Base USDC (填入你自己的收款链接或钱包)');
+  if(!$('#cb-delivery').value.trim())$('#cb-delivery').value=T('付款后发送交易凭证至你的联系邮箱，24 小时内交付代码与配置文档');
+  toast(T('已填入示例模板，请替换为你的收款方式后生成'));
+ });
  const cbForm=$('#checkout-builder-form');
  if(cbForm)cbForm.addEventListener('submit',e=>{
   e.preventDefault();
@@ -200,6 +209,6 @@ ${T('请根据自己的实际投入和结果记录；计划不代表执行或收
  $('#refresh-radar')?.addEventListener('click',loadRadar);
  loadRadar();
  fetch('/recipes.json').then(r=>{if(!r.ok)throw Error('recipes');return r.json();}).then(data=>{
-  projects=data;const priority=['bounty-hunter-fleet','gumroad-xianyu-vending','languo-short-drama','kokoro-voiceover-studio'];projects.sort((a,b)=>(priority.includes(a.id)?priority.indexOf(a.id):99)-(priority.includes(b.id)?priority.indexOf(b.id):99));restore();render();
+  projects=data;const priority=['sovereign-ai-stack','docling-mcp-doc-pipeline','kokoro-voiceover-studio','bounty-hunter-fleet','gumroad-xianyu-vending','languo-short-drama'];projects.sort((a,b)=>(priority.includes(a.id)?priority.indexOf(a.id):99)-(priority.includes(b.id)?priority.indexOf(b.id):99));restore();render();
  }).catch(()=>{$('#result-count').textContent='资料暂时未能加载';$('#project-list').innerHTML='<p>请刷新重试，或通过页脚 GitHub 链接读取项目资料。</p>';});
 })();

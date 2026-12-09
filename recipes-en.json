@@ -1006,5 +1006,46 @@
       "MCP Shield",
       "TokenMargin"
     ]
+  },
+  {
+    "id": "docling-mcp-doc-pipeline",
+    "title": "Open-source Docling MCP document pipeline",
+    "category": "tech",
+    "description": "Replace metered PDF parsing APIs (LlamaParse / Textract) with MIT-licensed Docling MCP to deliver zero-license-fee contract, invoice and table extraction to Markdown/JSON.",
+    "deliverable": "Self-hosted Docling MCP service, batch parser script and client checkout page",
+    "tags": [
+      "MCP",
+      "Open-source tools",
+      "Document Parsing"
+    ],
+    "reference": "https://github.com/docling-project/docling-mcp",
+    "verification": "Verified repo & PyPI v3.5.1 (2026-12)",
+    "steps": [
+      "Launch docling-mcp-server via uvx with local OCR and table-structure detection enabled",
+      "Batch-convert client PDF contracts and financial statements into DoclingDocument JSON and Markdown",
+      "Optionally enable --tools llama-index-rag to build an indexed Q&A sample with accuracy benchmarks",
+      "Package fixed-fee batch extraction or private deployment with a 0%-fee checkout page for legal/finance teams"
+    ],
+    "checks": [
+      "Defined the task and acceptance criteria",
+      "Completed and checked the deliverable",
+      "Recorded target-user feedback",
+      "Recorded costs and results"
+    ],
+    "type": "consulting",
+    "difficulty": "low-code",
+    "currencies": [
+      "usd",
+      "cny"
+    ],
+    "model": "once",
+    "searchTags": [
+      "docling-mcp",
+      "Docling",
+      "MIT License",
+      "PDF to Markdown",
+      "Table Extraction",
+      "LlamaParse Alternative"
+    ]
   }
 ]

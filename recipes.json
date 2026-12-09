@@ -1006,5 +1006,46 @@
       "MCP Shield",
       "TokenMargin"
     ]
+  },
+  {
+    "id": "docling-mcp-doc-pipeline",
+    "title": "开源企业文档解析 MCP 接单方案",
+    "category": "tech",
+    "description": "用 MIT 协议的 Docling MCP 替代按页计费的商业 PDF 解析 API（如 LlamaParse / Textract），零授权费交付合同、财报表格抽取与结构化 Markdown/JSON 管线。",
+    "deliverable": "本地/自托管 Docling MCP 服务、批量解析脚本与客户交付单页",
+    "tags": [
+      "MCP",
+      "开源工具",
+      "文档解析"
+    ],
+    "reference": "https://github.com/docling-project/docling-mcp",
+    "verification": "已实测仓库与 PyPI v3.5.1 (2026-12)",
+    "steps": [
+      "通过 uvx --from docling-mcp docling-mcp-server 一键启动 stdio/streamable-http 服务，开启本地 OCR 与表格结构识别",
+      "用 convert_directory_files_into_docling_document 批量转换客户 PDF 合同与报表为 DoclingDocument JSON 与 Markdown",
+      "按需挂载 --tools llama-index-rag 对接本地或企业知识库，形成可验收的样稿与准确率对比清单",
+      "打包单次批量转换或私有化部署报价，接入 0% 抽成收款页向律所、财务与跨境团队交付"
+    ],
+    "checks": [
+      "已明确任务和验收标准",
+      "已完成交付物并自查",
+      "已记录目标用户反馈",
+      "已记录成本与结果"
+    ],
+    "type": "consulting",
+    "difficulty": "low-code",
+    "currencies": [
+      "usd",
+      "cny"
+    ],
+    "model": "once",
+    "searchTags": [
+      "docling-mcp",
+      "Docling",
+      "MIT License",
+      "PDF to Markdown",
+      "Table Extraction",
+      "LlamaParse 替代"
+    ]
   }
 ]
