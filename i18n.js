@@ -365,6 +365,12 @@
   "挑选 3 组高自然度音色并配合 FFmpeg 完成 -14 LUFS 响度标准化样音": "Select 3 natural voices and normalize sample tracks to -14 LUFS with FFmpeg",
   "打包多语言配音样音页，结合 0% 抽成收款交付页承接商用配音与出海短视频需求": "Package a multilingual voice sample sheet with a 0%-fee checkout page for client gigs and video channels",
   "记录单条配音耗时、电费成本与客户首单实收，沉淀复用脚本": "Log generation time, compute cost and first client payment to build a repeatable workflow",
+  "开源工具与套件": "Open-Source Tools & Kits",
+  "Sovereign AI Builder 四件套合辑": "Sovereign AI Builder All-4-Kit Bundle",
+  "6 款免费 x402/MCP 在线诊断工具 + 4 套零依赖生产代码包（支付验签/LLM 路由/MCP 安全/x402 体检）。": "6 free x402/MCP diagnostic tools + 4 zero-dep production kits (USDC verifier, LLM router, MCP shield, x402 grader).",
+  "获取四件套合辑 ($59) ↗": "Get All-4-Kit Bundle ($59) ↗",
+  "试用 6 款在线工具 ↗": "Try 6 Live Tools ↗",
+  "Sovereign AI 四件套 ($59)": "Sovereign AI All-4-Kit ($59)",
   "创建交付项目 →": "Create delivery project →"
 };
  const key = 'psy-site-language';
