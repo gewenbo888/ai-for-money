@@ -968,9 +968,9 @@
   },
   {
     "id": "sovereign-ai-stack",
-    "title": "x402/MCP micro-tools & $59 builder kit",
+    "title": "x402/MCP micro-tools & $59 14-kit bundle",
     "category": "tech",
-    "description": "Use Sovereign AI Hub's 6 live diagnostic tools and 0%-fee USDC/PayPal delivery engine to launch pay-per-call x402/MCP APIs and $19-$59 developer kits.",
+    "description": "Use Sovereign AI Hub's 16 live diagnostic tools and 0%-fee USDC/PayPal delivery engine to launch pay-per-call x402/MCP APIs and $19-$59 developer kits.",
     "deliverable": "Live web tool, Remote MCP endpoint and automated ZIP delivery",
     "tags": [
       "API",
@@ -978,7 +978,7 @@
       "On-chain Pay"
     ],
     "reference": "https://sovereign-ai.psyverse.fun/",
-    "verification": "Live 6-tool suite + MCP Registry (2026-12)",
+    "verification": "Live 16-tool suite + Official MCP Registry (2026-12)",
     "steps": [
       "Benchmark payment rail and LLM token leakage with PayRail Radar and TokenMargin Radar",
       "Validate 402-first headers, Bazaar schemas and tool annotations via x402 LaunchKit and MCP Shield",
