@@ -96,7 +96,7 @@
   "内容制作": "Content production",
   "其他探索": "Further research",
   "AI for Money · 从工作流到真实交付": "AI for Money · From workflows to real deliverables",
-  "探索 AI 辅助的技术交付、数字产品与内容制作。筛选二十七个项目方向，记录自己的实验、投入、结果与真实收入。": "Explore AI-assisted technical services, digital products and content production. Browse 27 projects and record your experiments, costs, results and actual income.",
+  "探索 AI 辅助的技术交付、数字产品与内容制作。筛选二十八个项目方向，记录自己的实验、投入、结果与真实收入。": "Explore AI-assisted technical services, digital products and content production. Browse 28 projects and record your experiments, costs, results and actual income.",
   "AI for Money · 用 AI，做出可交付的成果。": "AI for Money · Use AI. Make something useful.",
   "项目库": "Project library",
   "我的实验": "My experiments",
@@ -369,6 +369,7 @@
   "Sovereign AI Builder 28 件套合辑": "Sovereign AI Builder All-28-Kit Bundle",
   "30 款免费 x402/MCP 在线诊断工具 + 28 套零依赖生产代码包（SchemaPulse 网页转 JSON、CloudPulse 云出网/AWS NAT/H100 GPU 套利、Offer/ROAS 模型、App Store/HN/npm 需求验证、Polymarket 套利、Base 代币风控、竞品战卡、B2B 背调、SaaS 定价、PDF 发票、邮件投递、DeFi APY、合同红线、支付验签、LLM 路由与 MCP 安全）。": "30 live x402/MCP diagnostic tools + 28 zero-dep production kits (SchemaPulse Web-to-JSON, CloudPulse egress/AWS NAT/H100 GPU arbitrage, Offer/ROAS unit economics, App Store/HN/npm validation, Polymarket CLOB/arb, Base token guard, rival battlecards, B2B enrichment, pricing/PPP, A4 PDF invoicing, deliverability, DeFi APY, contract redlines, USDC verifier, LLM router, MCP shield).",
   "获取 28 件套合辑 ($59) ↗": "Get All-28-Kit Bundle ($59) ↗",
+  "免费下载 6 文件样板 ZIP ↗": "Free 6-File Sample ZIP ↗",
   "试用 30 款在线工具 ↗": "Try 30 Live Tools ↗",
   "Sovereign AI 28 件套 ($59)": "Sovereign AI All-28-Kit ($59)",
   "创建交付项目 →": "Create delivery project →",
@@ -396,7 +397,18 @@
   "¥999 CNY / $149 USD": "¥999 CNY / $149 USD",
   "PayPal / 微信 / Base USDC (填入你自己的收款链接或钱包)": "PayPal / WeChat / Base USDC (replace with your own link or wallet)",
   "付款后发送交易凭证至你的联系邮箱，24 小时内交付代码与配置文档": "Send payment proof to your contact email for source & setup delivery within 24h",
-  "已填入示例模板，请替换为你的收款方式后生成": "Example filled in. Replace with your own payment details before generating."
+  "已填入示例模板，请替换为你的收款方式后生成": "Example filled in. Replace with your own payment details before generating.",
+  "爬虫": "Web Scraping",
+  "开源网页抓取与 x402 按次收费 API 方案": "Self-hosted Crawl4AI & x402 pay-per-call API",
+  "用 Apache 2.0 协议的 Crawl4AI (89k stars) 替代按次计费的 Firecrawl / Apify，自托管 Docker 网页转 Markdown/JSON 服务，并可选套壳 @x402/express 按次 USDC 收款。": "Replace metered Firecrawl or Apify subscriptions with Apache 2.0 Crawl4AI (89k stars) via Docker for web-to-Markdown/JSON extraction, optionally gated by @x402/express per-call USDC billing.",
+  "自托管 Crawl4AI Docker 服务、结构化提取脚本与 x402/0% 抽成交付单页": "Self-hosted Crawl4AI Docker service, structured extraction script and x402/0%-fee checkout page",
+  "已实测仓库 89k stars 与 PyPI v0.9.6 (2026-12)": "Verified 89k-star repo & PyPI v0.9.6 (2026-12)",
+  "运行 unclecode/crawl4ai Docker 容器（端口 11235，设置 CRAWL4AI_API_TOKEN），替代按月订阅的 Firecrawl / Apify 抓取接口": "Run unclecode/crawl4ai Docker container (port 11235 with CRAWL4AI_API_TOKEN) to replace monthly Firecrawl or Apify scraping plans",
+  "用 Python AsyncWebCrawler 或 crwl CLI 抓取目标站动态页面，输出干净 Markdown 与结构化 JSON 样稿": "Extract JS-rendered pages into clean Markdown and structured JSON samples using Python AsyncWebCrawler or the crwl CLI",
+  "按需前置 @x402/express (v2.33.0) 中间件，设置单次调用 $0.005-$0.02 Base USDC 门槛或直接打包 B2B 监测脚本": "Optionally mount @x402/express (v2.33.0) middleware to charge $0.005-$0.02 Base USDC per request or package fixed-scope B2B scrapers",
+  "结合 0% 抽成收款交付页承接竞品监控、AI 知识库清洗与线索抓取需求，记录算力成本与实收": "Pair with a 0%-fee checkout page for competitor monitoring, RAG corpus cleanup and lead enrichment, logging compute cost and revenue",
+  "USDC 链上秒验 ↓": "Verify USDC On-Chain ↓",
+  "已为你选中对应产品，向 gewenbo.eth 转账后填入 0x 交易哈希即可秒验解锁": "Product selected. Send USDC/ETH to gewenbo.eth and paste your 0x TxHash to unlock."
 };
  const key = 'psy-site-language';
  const valid = value => value === 'en' || value === 'zh';
