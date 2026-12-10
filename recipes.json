@@ -1047,5 +1047,46 @@
       "Table Extraction",
       "LlamaParse 替代"
     ]
+  },
+  {
+    "id": "crawl4ai-x402-data-api",
+    "title": "开源网页抓取与 x402 按次收费 API 方案",
+    "category": "tech",
+    "description": "用 Apache 2.0 协议的 Crawl4AI (89k stars) 替代按次计费的 Firecrawl / Apify，自托管 Docker 网页转 Markdown/JSON 服务，并可选套壳 @x402/express 按次 USDC 收款。",
+    "deliverable": "自托管 Crawl4AI Docker 服务、结构化提取脚本与 x402/0% 抽成交付单页",
+    "tags": [
+      "开源工具",
+      "API",
+      "爬虫"
+    ],
+    "reference": "https://github.com/unclecode/crawl4ai",
+    "verification": "已实测仓库 89k stars 与 PyPI v0.9.6 (2026-12)",
+    "steps": [
+      "运行 unclecode/crawl4ai Docker 容器（端口 11235，设置 CRAWL4AI_API_TOKEN），替代按月订阅的 Firecrawl / Apify 抓取接口",
+      "用 Python AsyncWebCrawler 或 crwl CLI 抓取目标站动态页面，输出干净 Markdown 与结构化 JSON 样稿",
+      "按需前置 @x402/express (v2.33.0) 中间件，设置单次调用 $0.005-$0.02 Base USDC 门槛或直接打包 B2B 监测脚本",
+      "结合 0% 抽成收款交付页承接竞品监控、AI 知识库清洗与线索抓取需求，记录算力成本与实收"
+    ],
+    "checks": [
+      "已明确任务和验收标准",
+      "已完成交付物并自查",
+      "已记录目标用户反馈",
+      "已记录成本与结果"
+    ],
+    "type": "saas",
+    "difficulty": "low-code",
+    "currencies": [
+      "usd",
+      "crypto"
+    ],
+    "model": "once",
+    "searchTags": [
+      "Crawl4AI",
+      "Firecrawl 替代",
+      "x402",
+      "@x402/express",
+      "Playwright",
+      "Web to Markdown"
+    ]
   }
 ]

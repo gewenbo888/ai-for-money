@@ -1047,5 +1047,46 @@
       "Table Extraction",
       "LlamaParse Alternative"
     ]
+  },
+  {
+    "id": "crawl4ai-x402-data-api",
+    "title": "Self-hosted Crawl4AI & x402 pay-per-call API",
+    "category": "tech",
+    "description": "Replace metered Firecrawl or Apify subscriptions with Apache 2.0 Crawl4AI (89k stars) via Docker for web-to-Markdown/JSON extraction, optionally gated by @x402/express per-call USDC billing.",
+    "deliverable": "Self-hosted Crawl4AI Docker service, structured extraction script and x402/0%-fee checkout page",
+    "tags": [
+      "Open-source tools",
+      "API",
+      "Web Scraping"
+    ],
+    "reference": "https://github.com/unclecode/crawl4ai",
+    "verification": "Verified 89k-star repo & PyPI v0.9.6 (2026-12)",
+    "steps": [
+      "Run unclecode/crawl4ai Docker container (port 11235 with CRAWL4AI_API_TOKEN) to replace monthly Firecrawl or Apify scraping plans",
+      "Extract JS-rendered pages into clean Markdown and structured JSON samples using Python AsyncWebCrawler or the crwl CLI",
+      "Optionally mount @x402/express (v2.33.0) middleware to charge $0.005-$0.02 Base USDC per request or package fixed-scope B2B scrapers",
+      "Pair with a 0%-fee checkout page for competitor monitoring, RAG corpus cleanup and lead enrichment, logging compute cost and revenue"
+    ],
+    "checks": [
+      "Defined the task and acceptance criteria",
+      "Completed and checked the deliverable",
+      "Recorded target-user feedback",
+      "Recorded costs and results"
+    ],
+    "type": "saas",
+    "difficulty": "low-code",
+    "currencies": [
+      "usd",
+      "crypto"
+    ],
+    "model": "once",
+    "searchTags": [
+      "Crawl4AI",
+      "Firecrawl Alternative",
+      "x402",
+      "@x402/express",
+      "Playwright",
+      "Web to Markdown"
+    ]
   }
 ]

@@ -174,6 +174,13 @@ ${T('请根据自己的实际投入和结果记录；计划不代表执行或收
   toast(T('已生成独立收款交付页'));
  });
  const unlockForm=$('#unlock-form');
+ document.querySelectorAll('[data-unlock-preset]').forEach(btn=>btn.addEventListener('click',()=>{
+  const sel=$('#unlock-product'),tx=$('#unlock-tx');
+  if(sel)sel.value=btn.dataset.unlockPreset;
+  if(unlockForm)unlockForm.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  tx?.focus();
+  toast(T('已为你选中对应产品，向 gewenbo.eth 转账后填入 0x 交易哈希即可秒验解锁'));
+ }));
  if(unlockForm)unlockForm.addEventListener('submit',async e=>{
   e.preventDefault();
   const out=$('#unlock-result');out.hidden=false;out.className='unlock-result';out.textContent=T('正在核验链上交易…');
@@ -209,6 +216,6 @@ ${T('请根据自己的实际投入和结果记录；计划不代表执行或收
  $('#refresh-radar')?.addEventListener('click',loadRadar);
  loadRadar();
  fetch('/recipes.json').then(r=>{if(!r.ok)throw Error('recipes');return r.json();}).then(data=>{
-  projects=data;const priority=['sovereign-ai-stack','docling-mcp-doc-pipeline','kokoro-voiceover-studio','bounty-hunter-fleet','gumroad-xianyu-vending','languo-short-drama'];projects.sort((a,b)=>(priority.includes(a.id)?priority.indexOf(a.id):99)-(priority.includes(b.id)?priority.indexOf(b.id):99));restore();render();
+  projects=data;const priority=['sovereign-ai-stack','crawl4ai-x402-data-api','docling-mcp-doc-pipeline','kokoro-voiceover-studio','bounty-hunter-fleet','gumroad-xianyu-vending','languo-short-drama'];projects.sort((a,b)=>(priority.includes(a.id)?priority.indexOf(a.id):99)-(priority.includes(b.id)?priority.indexOf(b.id):99));restore();render();
  }).catch(()=>{$('#result-count').textContent='资料暂时未能加载';$('#project-list').innerHTML='<p>请刷新重试，或通过页脚 GitHub 链接读取项目资料。</p>';});
 })();
