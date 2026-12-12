@@ -968,9 +968,9 @@
   },
   {
     "id": "sovereign-ai-stack",
-    "title": "x402/MCP micro-tools & $59 43-kit bundle",
+    "title": "x402/MCP micro-tools & $59 44-kit bundle",
     "category": "tech",
-    "description": "Use Sovereign AI Hub's 45 live diagnostic tools and 0%-fee USDC/PayPal delivery engine to launch pay-per-call x402/MCP APIs and $19-$59 developer kits.",
+    "description": "Use Sovereign AI Hub's 46 live diagnostic tools and 0%-fee USDC/PayPal delivery engine to launch pay-per-call x402/MCP APIs and $19-$59 developer kits.",
     "deliverable": "Live web tool, Remote MCP endpoint and automated ZIP delivery",
     "tags": [
       "API",
@@ -1087,6 +1087,47 @@
       "@x402/express",
       "Playwright",
       "Web to Markdown"
+    ]
+  },
+  {
+    "id": "browser-use-rpa-pipeline",
+    "title": "Open-source Browser Use RPA & B2B automation",
+    "category": "tech",
+    "description": "Replace per-seat or metered commercial browser RPA SaaS (Axiom.ai / hosted browser clouds) with MIT-licensed Browser Use (v1.0.12) over local Chrome CDP and your own LLM to deliver price monitoring, form sync and QA regression automation.",
+    "deliverable": "Reproducible Python/MCP automation script, local Chrome CDP config and client checkout page",
+    "tags": [
+      "Open-source tools",
+      "Automation",
+      "MCP"
+    ],
+    "reference": "https://github.com/browser-use/browser-use",
+    "verification": "Verified repo & PyPI v1.0.12 (2026-12)",
+    "steps": [
+      "Pin browser-use==1.0.12 via uv tool or pip and configure local Browser('chromium') with your own OpenAI-compatible LLM endpoint",
+      "Build reproducible CDP automation scripts or expose browser_exec via browser-use --mcp, verifying session reuse and error recovery",
+      "Benchmark SaaS RPA cost savings and runtime, exporting structured CSV/JSON outputs and a QA verification checklist",
+      "Package fixed-fee delivery or monthly maintenance with a 0%-fee checkout page for price tracking, back-office entry and QA checks"
+    ],
+    "checks": [
+      "Defined the task and acceptance criteria",
+      "Completed and checked the deliverable",
+      "Recorded target-user feedback",
+      "Recorded costs and results"
+    ],
+    "type": "consulting",
+    "difficulty": "low-code",
+    "currencies": [
+      "usd",
+      "cny"
+    ],
+    "model": "once",
+    "searchTags": [
+      "browser-use",
+      "CDP",
+      "MCP",
+      "MIT License",
+      "Axiom.ai Alternative",
+      "Browser RPA"
     ]
   }
 ]

@@ -216,6 +216,6 @@ ${T('请根据自己的实际投入和结果记录；计划不代表执行或收
  $('#refresh-radar')?.addEventListener('click',loadRadar);
  loadRadar();
  fetch('/recipes.json').then(r=>{if(!r.ok)throw Error('recipes');return r.json();}).then(data=>{
-  projects=data;const priority=['sovereign-ai-stack','crawl4ai-x402-data-api','docling-mcp-doc-pipeline','kokoro-voiceover-studio','bounty-hunter-fleet','gumroad-xianyu-vending','languo-short-drama'];projects.sort((a,b)=>(priority.includes(a.id)?priority.indexOf(a.id):99)-(priority.includes(b.id)?priority.indexOf(b.id):99));restore();render();
+  projects=data;const priority=['browser-use-rpa-pipeline','sovereign-ai-stack','crawl4ai-x402-data-api','docling-mcp-doc-pipeline','kokoro-voiceover-studio','bounty-hunter-fleet','gumroad-xianyu-vending','languo-short-drama'];projects.sort((a,b)=>(priority.includes(a.id)?priority.indexOf(a.id):99)-(priority.includes(b.id)?priority.indexOf(b.id):99));restore();render();
  }).catch(()=>{$('#result-count').textContent='资料暂时未能加载';$('#project-list').innerHTML='<p>请刷新重试，或通过页脚 GitHub 链接读取项目资料。</p>';});
 })();
