@@ -39,7 +39,6 @@ const files = [
   "platform-account-page.js",
   "platform-review.js",
   "robots.txt",
-  "sitemap.xml",
 ];
 fs.rmSync("public", { recursive: true, force: true });
 fs.mkdirSync("public");
@@ -52,3 +51,4 @@ for (const d of ["assets", "output"])
       if (/\.(jpg|jpeg|png|webp|svg|mp3|mp4)$/i.test(f))
         fs.copyFileSync(path.join(d, f), path.join("public", d, f));
   }
+require("./search.cjs")("public");

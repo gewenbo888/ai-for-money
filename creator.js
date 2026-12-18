@@ -1693,6 +1693,8 @@ async function init() {
     chosen="research";
     idea="";
   } else if (!blue && !project && !recipe && !idea) {
+    const template = query.get("template");
+    if (["short", "tool"].includes(template)) chosen = template;
     idea = tasks()[chosen].goal;
   }
 

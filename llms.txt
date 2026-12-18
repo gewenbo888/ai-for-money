@@ -1,0 +1,16 @@
+# AI for Money
+
+> AI for Money 是用于选择项目、制作成果、记录验收和实际收支的工作台。项目方向不代表真实订单或预期收益。
+
+## 公开指南
+
+- [首页](https://ai-for-money.psyverse.fun/)
+- [AI 项目目录与交付物清单](https://ai-for-money.psyverse.fun/project-library.html): AI for Money 收录 29 个项目方向。按交付物选择一个可验证的任务，再与使用者确认验收条件。目录不代表在招订单或收益预测。
+- [如何用 AI 整理一份可核查的研究简报](https://ai-for-money.psyverse.fun/research-brief.html): 交付一份研究简报，读者应能从结论追溯到原始证据。用 AI for Money 整理问题、事实、来源与建议，保存为 Markdown，也可以打印成 PDF。
+- [如何制作并验收一个离线 HTML 小工具](https://ai-for-money.psyverse.fun/offline-tool.html): 在 AI for Money 选择清单去重或文案字数统计，导出可离线打开的 HTML 工具，附上使用说明和测试记录。
+- [如何用蓝果制作品牌短片并交付 SRT 字幕](https://ai-for-money.psyverse.fun/brand-video.html): 从 AI for Money 将短片需求传给蓝果，制作完成后在原项目接收视频和 SRT 字幕。自动恢复需要同一设备、同一浏览器并保留两个站点的数据。
+
+## 项目资料
+
+- [中文项目数据](https://ai-for-money.psyverse.fun/recipes.json)
+- [English project data](https://ai-for-money.psyverse.fun/recipes-en.json)

@@ -2,6 +2,9 @@
 (() => {
  'use strict';
  const words = {
+  "AI for Money｜AI 项目库、研究简报、离线工具与品牌短片": "AI for Money | AI projects, research briefs, offline tools and brand videos",
+  "用 AI for Money 选择项目，制作研究简报、离线 HTML 小工具或带 SRT 字幕的品牌短片，核对交付成果并记录实际收支。": "Choose a project, create a research brief, offline HTML tool or captioned brand video, review your work and track actual income and expenses.",
+  "交付指南": "Delivery guides in Chinese", "项目目录": "Directory (ZH)", "研究简报": "Briefs (ZH)", "离线小工具": "Offline tools (ZH)", "品牌短片": "Videos (ZH)",
 
   "制作第一份简报": "Create your first brief",
   "已有客户需求": "I have a client request",
