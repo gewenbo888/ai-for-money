@@ -13,10 +13,10 @@
     "reference": "https://github.com/gewenbo888",
     "verification": "Not yet verified",
     "steps": [
-      "Define the user, task scope and acceptance criteria",
-      "Build a minimum usable deliverable",
-      "Check normal inputs, failure cases and reproduction steps",
-      "Collect trial feedback and record actual effort and results"
+      "Prepare files with a trailing blank line and an empty middle field",
+      "Write a failing test against the affected release",
+      "Skip blank records without changing separators or column order",
+      "Run the regression suite and include reproduction commands in the pull request"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -36,6 +36,14 @@
       "Pytest",
       "Black 26.5.1",
       "Base USDC"
+    ],
+    "slug": "issue-fix",
+    "need": "A maintainer reports that importing a CSV with a trailing blank line creates an extra record. Keep legitimate empty fields intact.",
+    "example": "The people.csv fixture contains two names and a blank line. The old importer returns three records. The patch should return two.",
+    "acceptance": [
+      "The test reproduces the bug on the old release",
+      "An empty middle field keeps its column position",
+      "The documented tests pass in a clean environment"
     ]
   },
   {
@@ -52,10 +60,10 @@
     "reference": "https://github.com/gewenbo888/okx-alpha-copilot",
     "verification": "Not yet verified",
     "steps": [
-      "State the research question and testable hypotheses",
-      "Organize dated information with sources",
-      "Create a demo, sample or verifiable analysis",
-      "Record limitations, costs and the next validation step"
+      "Agree on the instrument, time units and freshness threshold",
+      "Map price and update time from a redacted response",
+      "Simulate a fresh quote, a timeout and missing fields",
+      "Document call volume, cost assumptions and data limitations"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -70,11 +78,16 @@
     ],
     "model": "research",
     "searchTags": [
-      "OKX V5 API",
-      "Model Context Protocol (MCP)",
-      "Spot Grid Bot",
-      "USDT 每小时秒结",
-      "Builder Tag 注入"
+      "Read-only API",
+      "Market data"
+    ],
+    "slug": "readonly-market-api",
+    "need": "A dashboard team needs to flag stale quotes using public data or local fixtures. Keep the demo disconnected from trading accounts and order placement.",
+    "example": "Quote A was updated 75 seconds before observation. With a 60-second threshold the dashboard marks it stale.",
+    "acceptance": [
+      "The displayed age matches a manual calculation",
+      "Missing prices appear as unknown",
+      "The demo needs no keys and makes no trades"
     ]
   },
   {
@@ -91,10 +104,10 @@
     "reference": "https://bluefruit.psyverse.fun/",
     "verification": "Sample available",
     "steps": [
-      "Define the audience, purpose and narrative goal",
-      "Prepare the script, sources and readable storyboards",
-      "Produce a draft that can be played or read",
-      "Check content, captions and sound, and record feedback"
+      "Outline discovery, choice and consequence",
+      "Specify framing, duration and captions for each shot and check asset rights",
+      "Open BlueFruit from the project and edit the visuals in storyboard order",
+      "Export the cut and SRT file and review them against the storyboard"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -115,6 +128,14 @@
       "Whisper",
       "FFmpeg",
       "Web3 EVM"
+    ],
+    "slug": "bluefruit-story",
+    "need": "An independent writer wants a three-shot mobile pilot for an original story called The Last Light. Viewers must see both the action and the captions.",
+    "example": "Shot 2 runs from 2 to 4 seconds. A close-up shows the protagonist handing the last lamp to a stranger. The caption reads “You go first.”",
+    "acceptance": [
+      "All three shots follow the storyboard",
+      "Captions never overlap or extend past the cut",
+      "Captions leave key actions visible on a phone"
     ]
   },
   {
@@ -131,10 +152,10 @@
     "reference": "https://github.com/gewenbo888",
     "verification": "Not yet verified",
     "steps": [
-      "Define the audience, purpose and narrative goal",
-      "Prepare the script, sources and readable storyboards",
-      "Produce a draft that can be played or read",
-      "Check content, captions and sound, and record feedback"
+      "Fix the clip, glossary and export format",
+      "Run each tool and record wait time and cost",
+      "Mark name errors and timing drift sentence by sentence",
+      "Document the workflow with fewer edits and ask a colleague to repeat it"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -155,6 +176,14 @@
       "Xianyu Auto",
       "TikTok",
       "Gumroad"
+    ],
+    "slug": "content-workflow",
+    "need": "An editorial team wants to compare two captioning tools by measuring the corrections required on the same licensed clip.",
+    "example": "In sentence four, tool A misspells a name once. Tool B gets it right. The comparison sheet records export times separately.",
+    "acceptance": [
+      "Both runs use the same source file",
+      "Waiting and editing times are separate",
+      "A colleague can export working captions using the instructions"
     ]
   },
   {
@@ -171,10 +200,10 @@
     "reference": "https://github.com/gewenbo888",
     "verification": "Not yet verified",
     "steps": [
-      "Define the audience, purpose and narrative goal",
-      "Prepare the script, sources and readable storyboards",
-      "Produce a draft that can be played or read",
-      "Check content, captions and sound, and record feedback"
+      "Confirm the recording version and quotation rights",
+      "Log the start and end of each topic",
+      "Separate quotes, on-screen actions and editorial summaries",
+      "Build a subject index and replay each marked passage"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -195,6 +224,14 @@
       "FFmpeg Scene Detect",
       "NotebookLM Plus",
       "Skills Framework"
+    ],
+    "slug": "video-notes",
+    "need": "A trainer wants new hires to find a permissions demo in an hour-long recording and check the exact words of the instructor.",
+    "example": "The entry for adding a read-only member spans 12:08–13:20. It explains how to choose the role before sending an invitation and points to the slide number.",
+    "acceptance": [
+      "Each topic links back to the recording",
+      "Three sampled timestamps match their topics",
+      "Direct quotes match the audio and name the speaker"
     ]
   },
   {
@@ -211,10 +248,10 @@
     "reference": "https://gewenbo.gumroad.com/",
     "verification": "Not yet verified",
     "steps": [
-      "Define the buyer or reader and their use case",
-      "Create a usable product draft",
-      "Check sources, instructions and delivery method",
-      "Invite a trial, record feedback and decide the next step"
+      "Specify input format, case handling and supported browsers",
+      "Bundle the HTML, instructions, sample and change log",
+      "Extract into a new folder and run offline",
+      "Observe a trial user and revise unclear steps"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -236,6 +273,14 @@
       "Python RAG",
       "MCP Protocol",
       "Whisper"
+    ],
+    "slug": "digital-tool-kit",
+    "need": "A developer wants first-time users to unpack an offline list cleaner and use it without watching a tutorial.",
+    "example": "Version one includes index.html, a guide and sample.txt. Three lines containing A, B and A should produce two lines containing A and B.",
+    "acceptance": [
+      "The sample works offline",
+      "The package version matches the listing",
+      "Feedback includes reproduction steps and resolution status"
     ]
   },
   {
@@ -252,10 +297,10 @@
     "reference": "https://psyverse.fun/pay",
     "verification": "Not yet verified",
     "steps": [
-      "Define the buyer or reader and their use case",
-      "Create a usable product draft",
-      "Check sources, instructions and delivery method",
-      "Invite a trial, record feedback and decide the next step"
+      "Map pending, confirmed, delivered and refunded states",
+      "Assign allowed actions and an owner to each state",
+      "Simulate duplicate notices, expired links and resend requests",
+      "Log state changes and write a manual exception checklist"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -275,6 +320,14 @@
       "HMAC-SHA256",
       "Obsidian",
       "WeChat Pay"
+    ],
+    "slug": "order-delivery",
+    "need": "A course author wants to release digital notes only for confirmed orders. Repeated notifications must not send duplicate files. Use simulated orders.",
+    "example": "DEMO-01 receives the same confirmation twice. The log shows one initial release. A manual resend requires its own reason.",
+    "acceptance": [
+      "Pending orders cannot download files",
+      "Repeated notices create no extra releases",
+      "Expired links can be replaced with history intact"
     ]
   },
   {
@@ -291,10 +344,10 @@
     "reference": "https://bluefruit.psyverse.fun/",
     "verification": "Not yet verified",
     "steps": [
-      "Define the audience, purpose and narrative goal",
-      "Prepare the script, sources and readable storyboards",
-      "Produce a draft that can be played or read",
-      "Check content, captions and sound, and record feedback"
+      "Fix the object and surface and plan two lighting angles",
+      "Check sources and separate observations from explanations",
+      "Record both shots from a fixed camera with a ruler visible",
+      "Add narration, captions and sources and ask a classmate to describe the experiment"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -313,7 +366,15 @@
       "Edge-TTS",
       "Puppeteer CDP 9223",
       "Gemini ImageGen",
-      "中视频伙伴计划"
+      "Video publishing"
+    ],
+    "slug": "science-short",
+    "need": "A science club wants a one-minute explanation of how shadow length changes, with an experiment viewers can repeat.",
+    "example": "The narrator says “Keep the pencil still and lower the light.” The frame includes the pencil base, ruler and tip of the shadow.",
+    "acceptance": [
+      "Runtime stays within one minute",
+      "Both shots use the same object and scale",
+      "Sources support the explanation in the narration"
     ]
   },
   {
@@ -330,10 +391,10 @@
     "reference": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
     "verification": "Not yet verified",
     "steps": [
-      "Define the audience, purpose and narrative goal",
-      "Prepare the script, sources and readable storyboards",
-      "Produce a draft that can be played or read",
-      "Check content, captions and sound, and record feedback"
+      "Choose one reader question and remove private details",
+      "Structure the article around the problem, reproduction, fix and result",
+      "Write a short community post linking to the full guide",
+      "Check mobile layout, links and permissions and save drafts"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -352,6 +413,14 @@
       "REST APIs",
       "Markdown",
       "AT Protocol"
+    ],
+    "slug": "article-distribution",
+    "need": "A product team wants a public tutorial and a community introduction based on an internal review without exposing client information.",
+    "example": "An article titled “Why did my spreadsheet import add a row?” starts with a broken sample. The community post links to its troubleshooting section.",
+    "acceptance": [
+      "Readers can reproduce the issue using public files",
+      "The introduction matches the article and links work",
+      "Drafts contain no client names, internal URLs or sensitive screenshots"
     ]
   },
   {
@@ -368,10 +437,10 @@
     "reference": "https://github.com/gewenbo888",
     "verification": "Not yet verified",
     "steps": [
-      "Define the user, task scope and acceptance criteria",
-      "Build a minimum usable deliverable",
-      "Check normal inputs, failure cases and reproduction steps",
-      "Collect trial feedback and record actual effort and results"
+      "Label anonymized quotes from approved interviews",
+      "Separate inputs, rules, outputs and exceptions",
+      "Turn assumptions into questions and rank blockers first",
+      "Draft a reply covering scope and next steps"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -390,6 +459,14 @@
       "Chrome CDP",
       "LLM Embedding",
       "WeChat API"
+    ],
+    "slug": "client-brief",
+    "need": "A client asks to automate weekly reports. Before estimating the work, clarify sources, deadlines and approval responsibilities.",
+    "example": "Requirement R01 calls for a weekly summary. The draft asks whether to wait for a missing department on Friday or mark its figures as unavailable.",
+    "acceptance": [
+      "Each requirement traces to a source note",
+      "Pending decisions remain visibly open",
+      "The unsent draft identifies who confirms each decision"
     ]
   },
   {
@@ -406,10 +483,10 @@
     "reference": "https://github.com/gewenbo888",
     "verification": "Not yet verified",
     "steps": [
-      "Define the user, task scope and acceptance criteria",
-      "Build a minimum usable deliverable",
-      "Check normal inputs, failure cases and reproduction steps",
-      "Collect trial feedback and record actual effort and results"
+      "Ask schedulers about their last double booking",
+      "Draw normal and conflicting booking paths",
+      "Create a clickable mock calendar with fictional appointments",
+      "Observe independent use and log mistakes and abandoned steps"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -428,6 +505,14 @@
       "Stripe",
       "Supabase",
       "Vercel"
+    ],
+    "slug": "saas-prototype",
+    "need": "A studio wants to test whether conflict alerts reduce manual calendar checks. Limit the prototype to booking creation and overlaps.",
+    "example": "Room A is booked from 10:00 to 11:00. Selecting 10:30 triggers a warning and lets the user try 11:00.",
+    "acceptance": [
+      "Overlapping slots cannot be confirmed",
+      "Adjacent bookings follow the agreed rule",
+      "Observations are separate from participant opinions"
     ]
   },
   {
@@ -444,10 +529,10 @@
     "reference": "https://psyverse.fun/atlas",
     "verification": "Not yet verified",
     "steps": [
-      "Define the buyer or reader and their use case",
-      "Create a usable product draft",
-      "Check sources, instructions and delivery method",
-      "Invite a trial, record feedback and decide the next step"
+      "Define readers, reporting dates and inclusion rules",
+      "Review original announcements and separate publication dates from effective dates",
+      "Group duplicate changes by affected audience and flag uncertainty",
+      "Write a digest with suggested actions and linked sources"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -466,6 +551,14 @@
       "Deep Research",
       "Obsidian",
       "Stripe"
+    ],
+    "slug": "topic-newsletter",
+    "need": "A remote team lead needs a weekly briefing on tool changes that require action this week.",
+    "example": "A fictional export format change affects teams using an older template. The briefing recommends testing a copy before migration.",
+    "acceptance": [
+      "Each change has a primary link and date",
+      "Old items outside the reporting window are excluded",
+      "Recommendations identify affected readers and limitations"
     ]
   },
   {
@@ -482,10 +575,10 @@
     "reference": "https://github.com/gewenbo888",
     "verification": "Not yet verified",
     "steps": [
-      "State the research question and testable hypotheses",
-      "Organize dated information with sources",
-      "Create a demo, sample or verifiable analysis",
-      "Record limitations, costs and the next validation step"
+      "Confirm permission to analyze reviews and remove identifiers",
+      "Define quality, shipping and listing mismatch labels",
+      "Deduplicate by review ID while allowing multiple labels",
+      "Audit disagreements and summarize sample size and recommendations"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -504,6 +597,14 @@
       "Shopify API",
       "Claude 3.5",
       "TikTok Ads"
+    ],
+    "slug": "review-analysis",
+    "need": "A luggage team needs to distinguish zipper problems from delivery complaints before choosing its next sample test.",
+    "example": "Review R07 says “It arrived late and the zipper sticks.” It counts as one review with two labels, shipping and zipper.",
+    "acceptance": [
+      "Duplicates count once",
+      "The report explains why label shares may exceed 100%",
+      "Recommendations cite anonymized evidence and sample limits"
     ]
   },
   {
@@ -520,10 +621,10 @@
     "reference": "https://ethereum.org/en/developers/",
     "verification": "Not yet verified",
     "steps": [
-      "State the research question and testable hypotheses",
-      "Organize dated information with sources",
-      "Create a demo, sample or verifiable analysis",
-      "Record limitations, costs and the next validation step"
+      "Fix the network, time zone, transaction type and sampling method",
+      "Record public identifiers, fees, units and times",
+      "Normalize units and calculate daily medians while marking gaps",
+      "Publish a read-only view with calculations and sampling limits"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -542,6 +643,14 @@
       "Ethers.js",
       "Foundry",
       "Telegram Bot"
+    ],
+    "slug": "network-fees",
+    "need": "A researcher needs a reproducible comparison of public transaction fees on two days within one network.",
+    "example": "Three sample fees of 2, 5 and 8 in the same unit give a median of 5. A missing value is listed separately.",
+    "acceptance": [
+      "Identifiers are unique",
+      "Charts show units and observation dates",
+      "The exported table reproduces the dashboard median"
     ]
   },
   {
@@ -558,10 +667,10 @@
     "reference": "https://kdp.amazon.com/",
     "verification": "Not yet verified",
     "steps": [
-      "Define the buyer or reader and their use case",
-      "Create a usable product draft",
-      "Check sources, instructions and delivery method",
-      "Invite a trial, record feedback and decide the next step"
+      "Confirm chapter order, image permissions and attribution",
+      "Standardize headings and write image descriptions",
+      "Build an EPUB with linked contents",
+      "Try multiple font sizes and repair broken links and awkward page breaks"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -580,6 +689,14 @@
       "Calibre",
       "Midjourney",
       "Amazon KDP"
+    ],
+    "slug": "ebook-production",
+    "need": "An author wants three original photography essays in a mobile-friendly e-book with captions and credits.",
+    "example": "The contents link to “Morning Window.” Figure 1 includes a photographer credit, scene description and permission note.",
+    "acceptance": [
+      "Each contents link opens the right chapter",
+      "Captions remain readable at larger sizes",
+      "Third-party images have documented permission"
     ]
   },
   {
@@ -596,10 +713,10 @@
     "reference": "https://psyverse.fun/",
     "verification": "Not yet verified",
     "steps": [
-      "Define the audience, purpose and narrative goal",
-      "Prepare the script, sources and readable storyboards",
-      "Produce a draft that can be played or read",
-      "Check content, captions and sound, and record feedback"
+      "Define the question and verify raw counts",
+      "Represent proportions with equally sized squares and label units",
+      "Add text labels and alternative text",
+      "Export print and mobile versions and reconcile every square"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -618,6 +735,14 @@
       "HTML Canvas",
       "SVG",
       "Xiaohongshu API"
+    ],
+    "slug": "science-graphic",
+    "need": "A school wants an infographic that makes the numerator, denominator and survey scope clear at a glance.",
+    "example": "Five of twenty squares are shaded. The caption says that 5 of 20 respondents in a simulated survey walked to school, a share of 25%.",
+    "acceptance": [
+      "Square counts match both numbers",
+      "Categories remain distinct in grayscale",
+      "The caption gives the source and scope"
     ]
   },
   {
@@ -634,10 +759,10 @@
     "reference": "https://github.com/gewenbo888",
     "verification": "Not yet verified",
     "steps": [
-      "Define the user, task scope and acceptance criteria",
-      "Build a minimum usable deliverable",
-      "Check normal inputs, failure cases and reproduction steps",
-      "Collect trial feedback and record actual effort and results"
+      "Record issue URL, status, maintainer requirements and review date",
+      "Check assignment rules, dependencies and existing fixes",
+      "Timebox reproduction and estimate implementation and testing hours",
+      "Rank candidates and list questions before accepting work"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -658,6 +783,14 @@
       "Pytest",
       "Claude 3.7",
       "Hermetic Gates"
+    ],
+    "slug": "issue-triage",
+    "need": "A developer has one weekend to choose a public issue with a reproducible problem and clear acceptance criteria.",
+    "example": "Issue A reproduces locally but the target release is unclear. Issue B already has a linked fix and goes on hold.",
+    "acceptance": [
+      "Every candidate has a dated source",
+      "Estimates include testing and communication",
+      "Unconfirmed rewards and assignments are labeled"
     ]
   },
   {
@@ -674,10 +807,10 @@
     "reference": "https://www.producthunt.com/",
     "verification": "Not yet verified",
     "steps": [
-      "State the research question and testable hypotheses",
-      "Organize dated information with sources",
-      "Create a demo, sample or verifiable analysis",
-      "Record limitations, costs and the next validation step"
+      "Write a one-sentence user benefit",
+      "Record a sample upload and download",
+      "Build a landing page with compatibility limits and a trial link",
+      "Prepare observation tasks and open questions and rehearse the launch"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -696,6 +829,14 @@
       "Product Hunt API",
       "Canva API",
       "Discord"
+    ],
+    "slug": "launch-kit",
+    "need": "A team launching an image compressor wants visitors to understand it and complete a first trial in under a minute.",
+    "example": "The headline reads “Shrink a large photo for email.” After the trial ask “How did you know the file was ready?”",
+    "acceptance": [
+      "The demo matches the current controls",
+      "A visitor can try the sample without an account",
+      "Questions avoid steering participants toward praise"
     ]
   },
   {
@@ -712,10 +853,10 @@
     "reference": "https://github.com/openai/whisper",
     "verification": "Not yet verified",
     "steps": [
-      "Define the audience, purpose and narrative goal",
-      "Prepare the script, sources and readable storyboards",
-      "Produce a draft that can be played or read",
-      "Check content, captions and sound, and record feedback"
+      "Confirm the final audio cut and speaker names",
+      "Transcribe and replay names, numbers and overlapping speech",
+      "Break captions at natural phrases and align SRT timing",
+      "Add timestamps to the summary and check playback at both ends"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -734,6 +875,14 @@
       "FFmpeg",
       "Bilingual Subtitles",
       "Python"
+    ],
+    "slug": "podcast-captions",
+    "need": "A podcast editor needs a searchable summary and two-speaker captions for a licensed interview so listeners can find quotes.",
+    "example": "At 00:42–00:46 the host asks “What did you cut from the first release?” The index lists this under product trade-offs.",
+    "acceptance": [
+      "Caption numbers are consecutive and times move forward",
+      "Quotes match the final audio at each timestamp",
+      "Speaker labels stay consistent"
     ]
   },
   {
@@ -750,10 +899,10 @@
     "reference": "https://psyverse.fun/atlas",
     "verification": "Not yet verified",
     "steps": [
-      "Define the user, task scope and acceptance criteria",
-      "Build a minimum usable deliverable",
-      "Check normal inputs, failure cases and reproduction steps",
-      "Collect trial feedback and record actual effort and results"
+      "Separate mandatory requirements from negotiable ones",
+      "Extract comparable terms and record source locations",
+      "List questions for fields without public evidence",
+      "Recommend a conditional pilot and set a review date"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -772,6 +921,14 @@
       "Deep Research",
       "Pandoc",
       "Typst"
+    ],
+    "slug": "b2b-research",
+    "need": "A procurement team must choose a warehouse provider for a pilot. Compare coverage and returns handling across two candidates.",
+    "example": "Provider A documents coverage but has yet to confirm return times. Start with inbound shipments only until the response arrives.",
+    "acceptance": [
+      "Each assessment cites a dated source",
+      "Unknown fields remain distinct from zero or compliance",
+      "The recommendation states what could change it"
     ]
   },
   {
@@ -788,10 +945,10 @@
     "reference": "https://developers.google.com/search/docs/specialty/international/localized-versions",
     "verification": "Not yet verified",
     "steps": [
-      "Define the user, task scope and acceptance criteria",
-      "Build a minimum usable deliverable",
-      "Check normal inputs, failure cases and reproduction steps",
-      "Collect trial feedback and record actual effort and results"
+      "Inventory body copy, controls, errors and alternative text",
+      "Build a glossary and protect variables and code",
+      "Adapt sample dates and prompts and link equivalent pages",
+      "Test the full sequence on narrow and desktop screens"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -810,6 +967,14 @@
       "DeepL API",
       "Sitemap Generator",
       "Cloudflare"
+    ],
+    "slug": "localization",
+    "need": "A product team needs an English help page that explains imports and keeps readers on the same topic when switching languages.",
+    "example": "Use “Import” consistently. The error “Missing column: {name}” keeps the placeholder for the actual column name.",
+    "acceptance": [
+      "Language changes preserve the article",
+      "Variable names and counts match the source",
+      "Mobile buttons fit and error messages are translated"
     ]
   },
   {
@@ -826,10 +991,10 @@
     "reference": "https://github.com/gewenbo888",
     "verification": "Not yet verified",
     "steps": [
-      "Define the buyer or reader and their use case",
-      "Create a usable product draft",
-      "Check sources, instructions and delivery method",
-      "Invite a trial, record feedback and decide the next step"
+      "Agree on a 32-pixel grid, palette and transparent margins",
+      "Draw an original key, potion and map",
+      "Export transparent PNG files and a sprite sheet",
+      "Import into a test grid and write coordinates and license notes"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -847,6 +1012,14 @@
       "Stable Diffusion",
       "Blender Python API",
       "Texture Synthesis"
+    ],
+    "slug": "game-assets",
+    "need": "A developer needs original pixel-art inventory icons with consistent dimensions and lighting.",
+    "example": "The first row contains the key, potion and map. The potion starts at x=32 and occupies a 32 by 32 pixel region.",
+    "acceptance": [
+      "All icons are 32 by 32 pixels",
+      "Each sprite crop matches its individual file",
+      "Edges look clean on light and dark backgrounds and permissions are clear"
     ]
   },
   {
@@ -863,10 +1036,10 @@
     "reference": "https://github.com/gewenbo888",
     "verification": "Not yet verified",
     "steps": [
-      "Define the user, task scope and acceptance criteria",
-      "Build a minimum usable deliverable",
-      "Check normal inputs, failure cases and reproduction steps",
-      "Collect trial feedback and record actual effort and results"
+      "Select approved notices and label expiry dates",
+      "Turn rules into answers with citations",
+      "Test paraphrases, expired notices and unanswered questions",
+      "Check source locations and add escalation instructions"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -885,6 +1058,14 @@
       "RAG Vector DB",
       "FastAPI",
       "Milvus"
+    ],
+    "slug": "knowledge-base",
+    "need": "Community moderators want members to find event rescheduling rules and refer unanswered questions to a human.",
+    "example": "For “Can I move to next week?” cite rule 3 of the current notice. If no future date is listed, refer the member to a moderator.",
+    "acceptance": [
+      "Equivalent questions find the same rule",
+      "Expired notices do not support current answers",
+      "Unsupported questions are marked unknown"
     ]
   },
   {
@@ -901,10 +1082,10 @@
     "reference": "https://github.com/gewenbo888",
     "verification": "Not yet verified",
     "steps": [
-      "State the research question and testable hypotheses",
-      "Organize dated information with sources",
-      "Create a demo, sample or verifiable analysis",
-      "Record limitations, costs and the next validation step"
+      "Confirm art rights, print dimensions and tolerances",
+      "Export against the supplier template and save the version",
+      "Measure the sample and photograph it before and after washing in the same light",
+      "Separate setup, shipping and printing charges and log rework"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -923,13 +1104,21 @@
       "Etsy API",
       "Midjourney",
       "Vectorize"
+    ],
+    "slug": "print-sample",
+    "need": "An illustrator wants a tote bag sample checked for print placement, wash durability and unit cost before ordering a batch.",
+    "example": "Sample S01 calls for the print to begin 8 cm below the opening with a 0.5 cm tolerance. A measured 8.3 cm passes.",
+    "acceptance": [
+      "Measurements specify units and tolerances",
+      "Both photos identify the same sample",
+      "Setup costs are separate from unit costs"
     ]
   },
   {
     "id": "kokoro-voiceover-studio",
     "title": "Open-source commercial voiceover",
     "category": "content",
-    "description": "Replace metered commercial TTS APIs with Apache 2.0 Kokoro-82M and Kokoro-FastAPI for zero-marginal-cost voiceovers and dubbed videos.",
+    "description": "A training team wants to compare three licensed voices locally for Chinese tutorials containing English abbreviations.",
     "deliverable": "Local TTS API service, voice sample pack and client checkout page",
     "tags": [
       "Voice-over",
@@ -939,10 +1128,10 @@
     "reference": "https://github.com/hexgrad/kokoro",
     "verification": "Verified OSS stack (2026-12)",
     "steps": [
-      "Deploy Kokoro-FastAPI via Docker (CPU or GPU) to replace per-character paid TTS APIs",
-      "Select 3 natural voices and normalize sample tracks to -14 LUFS with FFmpeg",
-      "Package a multilingual voice sample sheet with a 0%-fee checkout page for client gigs and video channels",
-      "Log generation time, compute cost and first client payment to build a repeatable workflow"
+      "Check model and voice permissions and prepare one authorized script",
+      "Start the local Kokoro speech service and record the configuration",
+      "Render each voice and log pronunciation, pauses and runtime",
+      "Create a listening page with invocation examples and resource notes"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -964,6 +1153,14 @@
       "ElevenLabs Alternative",
       "FFmpeg",
       "Zero-Cost TTS"
+    ],
+    "slug": "local-voice",
+    "need": "A training team wants to compare three licensed voices locally for Chinese tutorials containing English abbreviations.",
+    "example": "The second sentence of sample B includes API. The review sheet records the original reading, revised pause and matching WAV filename.",
+    "acceptance": [
+      "All samples share a script and output specification",
+      "A reviewer has checked required terms by ear",
+      "The local instructions work and the package excludes credentials"
     ]
   },
   {
@@ -980,10 +1177,10 @@
     "reference": "https://sovereign-ai.psyverse.fun/",
     "verification": "Live 66-tool suite + Official MCP Registry (2026-12)",
     "steps": [
-      "Define inputs, outputs and a cost ceiling",
-      "Build one tool in a test environment",
-      "Test missing credentials, invalid input and successful responses with mock data",
-      "Share reproducible steps and a test report"
+      "Define length limits, counting rules and a mock request budget",
+      "Implement a test tool and verify fields against fixtures",
+      "Simulate missing credentials, invalid input and authorized access",
+      "Deliver invocation examples, expected responses and a test log"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -1005,13 +1202,21 @@
       "Base USDC",
       "MCP Shield",
       "TokenMargin"
+    ],
+    "slug": "mcp-tool",
+    "need": "A team needs an MCP tool that counts non-whitespace characters and demonstrates x402 access with simulated requests only.",
+    "example": "Input “A B” should return a count of 2. A missing mock credential returns an access prompt without running the counter.",
+    "acceptance": [
+      "Valid input returns the expected count",
+      "Invalid input gives an identifiable reason",
+      "Logs exclude keys and no real payment occurs"
     ]
   },
   {
     "id": "docling-mcp-doc-pipeline",
     "title": "Open-source Docling MCP document pipeline",
     "category": "tech",
-    "description": "Replace metered PDF parsing APIs (LlamaParse / Textract) with MIT-licensed Docling MCP to deliver zero-license-fee contract, invoice and table extraction to Markdown/JSON.",
+    "description": "An archive team wants approved PDF reports converted to searchable files while preserving headers, table cells and page references.",
     "deliverable": "Self-hosted Docling MCP service, batch parser script and client checkout page",
     "tags": [
       "MCP",
@@ -1021,10 +1226,10 @@
     "reference": "https://github.com/docling-project/docling-mcp",
     "verification": "Verified repo & PyPI v3.5.1 (2026-12)",
     "steps": [
-      "Launch docling-mcp-server via uvx with local OCR and table-structure detection enabled",
-      "Batch-convert client PDF contracts and financial statements into DoclingDocument JSON and Markdown",
-      "Optionally enable --tools llama-index-rag to build an indexed Q&A sample with accuracy benchmarks",
-      "Package fixed-fee batch extraction or private deployment with a 0%-fee checkout page for legal/finance teams"
+      "Prepare redacted text, scan and multi-page table samples",
+      "Configure local Docling MCP and record parsing and OCR settings",
+      "Batch export Markdown and JSON using source filenames",
+      "Sample cells and list failed pages with retry instructions"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -1046,13 +1251,21 @@
       "PDF to Markdown",
       "Table Extraction",
       "LlamaParse Alternative"
+    ],
+    "slug": "document-parsing",
+    "need": "An archive team wants approved PDF reports converted to searchable files while preserving headers, table cells and page references.",
+    "example": "Page 3, row 2 shows a quantity of 18. The audit sheet records the source page, exported field path and manual comparison.",
+    "acceptance": [
+      "Every input has an output or failure record",
+      "Sampled rows and columns align correctly",
+      "Retrying failures leaves unrelated files intact"
     ]
   },
   {
     "id": "crawl4ai-x402-data-api",
     "title": "Self-hosted Crawl4AI & x402 pay-per-call API",
     "category": "tech",
-    "description": "Replace metered Firecrawl or Apify subscriptions with Apache 2.0 Crawl4AI (89k stars) via Docker for web-to-Markdown/JSON extraction, optionally gated by @x402/express per-call USDC billing.",
+    "description": "A documentation team needs a searchable release list from its own website and a simulated access test.",
     "deliverable": "Self-hosted Crawl4AI Docker service, structured extraction script and x402/0%-fee checkout page",
     "tags": [
       "Open-source tools",
@@ -1062,10 +1275,10 @@
     "reference": "https://github.com/unclecode/crawl4ai",
     "verification": "Verified 89k-star repo & PyPI v0.9.6 (2026-12)",
     "steps": [
-      "Run unclecode/crawl4ai Docker container (port 11235 with CRAWL4AI_API_TOKEN) to replace monthly Firecrawl or Apify scraping plans",
-      "Extract JS-rendered pages into clean Markdown and structured JSON samples using Python AsyncWebCrawler or the crwl CLI",
-      "Optionally mount @x402/express (v2.33.0) middleware to charge $0.005-$0.02 Base USDC per request or package fixed-scope B2B scrapers",
-      "Pair with a 0%-fee checkout page for competitor monitoring, RAG corpus cleanup and lead enrichment, logging compute cost and revenue"
+      "Limit approved domains, paths, request rates and stop conditions",
+      "Configure local Crawl4AI to read sample pages and extract version, date and title",
+      "Deduplicate versions and export JSON with missing-field notes",
+      "Demonstrate simulated x402 responses and document deployment and pause controls"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -1087,13 +1300,21 @@
       "@x402/express",
       "Playwright",
       "Web to Markdown"
+    ],
+    "slug": "web-data-api",
+    "need": "A documentation team needs a searchable release list from its own website and a simulated access test.",
+    "example": "Two entries for v1.2 produce one record with its source URL. A missing date remains blank and appears in the review queue.",
+    "acceptance": [
+      "Requests stay within the approved list",
+      "Repeat runs add no duplicate versions",
+      "Missing fields are traceable and tests require no real payment"
     ]
   },
   {
     "id": "browser-use-rpa-pipeline",
     "title": "Open-source Browser Use RPA & B2B automation",
     "category": "tech",
-    "description": "Replace per-seat or metered commercial browser RPA SaaS (Axiom.ai / hosted browser clouds) with MIT-licensed Browser Use (v1.0.12) over local Chrome CDP and your own LLM to deliver price monitoring, form sync and QA regression automation.",
+    "description": "An operations team needs weekly exports from its own test dashboard. The script should stop for human review if login expires or the layout changes.",
     "deliverable": "Reproducible Python/MCP automation script, local Chrome CDP config and client checkout page",
     "tags": [
       "Open-source tools",
@@ -1103,10 +1324,10 @@
     "reference": "https://github.com/browser-use/browser-use",
     "verification": "Verified repo & PyPI v1.0.12 (2026-12)",
     "steps": [
-      "Pin browser-use==1.0.12 via uv tool or pip and configure local Browser('chromium') with your own OpenAI-compatible LLM endpoint",
-      "Build reproducible CDP automation scripts or expose browser_exec via browser-use --mcp, verifying session reuse and error recovery",
-      "Benchmark SaaS RPA cost savings and runtime, exporting structured CSV/JSON outputs and a QA verification checklist",
-      "Package fixed-fee delivery or monthly maintenance with a 0%-fee checkout page for price tracking, back-office entry and QA checks"
+      "Walk through date selection and export with a test account",
+      "Configure local Chrome and Browser Use for read-only actions",
+      "Write the export script and check file headers and dates",
+      "Replay expired sessions and empty reports and save redacted logs"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
@@ -1128,6 +1349,14 @@
       "MIT License",
       "Axiom.ai Alternative",
       "Browser RPA"
+    ],
+    "slug": "browser-automation",
+    "need": "An operations team needs weekly exports from its own test dashboard. The script should stop for human review if login expires or the layout changes.",
+    "example": "The script selects a test week and checks the downloaded CSV headers. On a login page it stops and records “Manual login required.”",
+    "acceptance": [
+      "Exported dates match the selected range",
+      "Empty reports and expired sessions produce distinct outcomes",
+      "The instructions reproduce the run without saving credentials"
     ]
   }
 ]

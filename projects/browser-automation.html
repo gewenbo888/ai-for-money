@@ -3,13 +3,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>开源 AI 浏览器自动化与 RPA 替代方案｜制作步骤、交付示例与验收标准 | AI for Money</title>
 <meta name="description" content="运营团队希望在自有测试后台自动导出周报，遇到登录失效或页面变化时停止并提醒人工处理。 交付物包括可复现 Python/MCP 自动化脚本、本地 Chrome 运行配置与客户交付单页。">
-<link rel="canonical" href="https://ai-for-money.psyverse.fun/projects/browser-automation.html"><link rel="stylesheet" href="/workbench.css">
+<link rel="alternate" hreflang="zh-CN" href="https://ai-for-money.psyverse.fun/projects/browser-automation.html"><link rel="alternate" hreflang="en" href="https://ai-for-money.psyverse.fun/en/projects/browser-automation.html"><link rel="alternate" hreflang="x-default" href="https://ai-for-money.psyverse.fun/projects/browser-automation.html"><link rel="canonical" href="https://ai-for-money.psyverse.fun/projects/browser-automation.html"><link rel="stylesheet" href="/workbench.css">
 <meta property="og:type" content="article"><meta property="og:url" content="https://ai-for-money.psyverse.fun/projects/browser-automation.html">
 <meta property="og:title" content="开源 AI 浏览器自动化与 RPA 替代方案｜制作步骤、交付示例与验收标准"><meta property="og:description" content="运营团队希望在自有测试后台自动导出周报，遇到登录失效或页面变化时停止并提醒人工处理。 交付物包括可复现 Python/MCP 自动化脚本、本地 Chrome 运行配置与客户交付单页。">
 <meta property="og:image" content="https://ai-for-money.psyverse.fun/og.png"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","url":"https://ai-for-money.psyverse.fun/projects/browser-automation.html","headline":"开源 AI 浏览器自动化与 RPA 替代方案｜制作步骤、交付示例与验收标准","description":"运营团队希望在自有测试后台自动导出周报，遇到登录失效或页面变化时停止并提醒人工处理。 交付物包括可复现 Python/MCP 自动化脚本、本地 Chrome 运行配置与客户交付单页。","inLanguage":"zh-CN","image":"https://ai-for-money.psyverse.fun/og.png","about":"开源 AI 浏览器自动化与 RPA 替代方案","articleSection":["具体需求","制作步骤","交付示例","验收标准"],"articleBody":"运营团队希望在自有测试后台自动导出周报，遇到登录失效或页面变化时停止并提醒人工处理。\n用模拟账号手动走查日期筛选和导出步骤\n配置本地 Chrome 与 Browser Use，限定只读操作\n编写导出脚本，核对下载文件的表头与日期\n重放过期会话与空报表场景，保留脱敏日志\n模拟示例：周报脚本选定测试周，下载 CSV 后比对表头。遇到登录页时停止并记录“需要人工登录”。\n导出日期与筛选条件一致\n无数据与登录失效有不同结果\n运行说明可复现且不保存账号凭据"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://ai-for-money.psyverse.fun/"},{"@type":"ListItem","position":2,"name":"项目目录","item":"https://ai-for-money.psyverse.fun/project-library.html"},{"@type":"ListItem","position":3,"name":"开源 AI 浏览器自动化与 RPA 替代方案","item":"https://ai-for-money.psyverse.fun/projects/browser-automation.html"}]}]}</script>
 </head><body><main class="reading project-guide">
-<nav aria-label="当前位置"><a class="brand" href="/">AI for Money</a> / <a href="/project-library.html#browser-use-rpa-pipeline">项目目录</a></nav>
+<nav aria-label="当前位置"><a class="brand" href="/">AI for Money</a> / <a href="/project-library.html#browser-use-rpa-pipeline">项目目录</a><a class="locale" href="/en/projects/browser-automation.html" lang="en" hreflang="en">English</a></nav>
 <h1>开源 AI 浏览器自动化与 RPA 替代方案</h1>
 <p class="scope"><strong>交付物</strong>　可复现 Python/MCP 自动化脚本、本地 Chrome 运行配置与客户交付单页</p>
 <section id="need"><h2>具体需求</h2><p>运营团队希望在自有测试后台自动导出周报，遇到登录失效或页面变化时停止并提醒人工处理。</p>

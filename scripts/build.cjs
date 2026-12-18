@@ -52,3 +52,4 @@ for (const d of ["assets", "output"])
         fs.copyFileSync(path.join(d, f), path.join("public", d, f));
   }
 require("./search.cjs")("public");
+fs.copyFileSync("en/index.html", "public/en/index.html");

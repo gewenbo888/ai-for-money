@@ -1,8 +1,9 @@
 # AI for Money
 
-> AI for Money 是用于选择项目、制作成果、记录验收和实际收支的工作台。项目方向不代表真实订单或预期收益。
+> AI for Money helps people choose projects, create deliverables and track acceptance and actual costs. Examples are illustrative, not offers of work or earnings forecasts.
+> AI for Money 用于选择项目、制作成果、记录验收和实际收支。示例不代表真实订单或预期收益。
 
-## 公开指南
+## 中文指南
 
 - [首页](https://ai-for-money.psyverse.fun/)
 - [AI 项目目录与交付物清单](https://ai-for-money.psyverse.fun/project-library.html): AI for Money 收录 29 个项目方向。按交付物选择一个可验证的任务，再与使用者确认验收条件。目录不代表在招订单或收益预测。
@@ -12,37 +13,77 @@
 
 ## 项目详情（模拟需求与交付示例）
 
-- [开源问题修复](https://ai-for-money.psyverse.fun/projects/issue-fix.html): 维护者收到报告，导入末尾带空行的 CSV 时会多出一条空记录。要求修复后保留合法的空字段。 交付物包括代码补丁、测试与变更说明。
-- [交易工具接口研究](https://ai-for-money.psyverse.fun/projects/readonly-market-api.html): 数据团队想在看板上观察报价是否过期。只读取公开行情或本地样本，禁止连接交易账户或发单。 交付物包括只读接口演示与风险说明。
-- [蓝果短剧制作](https://ai-for-money.psyverse.fun/projects/bluefruit-story.html): 独立作者想用三个镜头试拍原创故事《最后一盏灯》，需要在手机上看清人物动作和字幕。 交付物包括分镜文稿与短片样稿。
-- [内容工作流与工具替代](https://ai-for-money.psyverse.fun/projects/content-workflow.html): 编辑部要决定是否替换字幕工具。用同一段授权素材比较现有方案和备选方案的人工修订量。 交付物包括工具比较表与制作流程。
-- [长视频研究与摘要](https://ai-for-money.psyverse.fun/projects/video-notes.html): 培训负责人希望新员工能从一小时录像中快速找到权限配置演示，且能核对讲师原话。 交付物包括带时间戳的摘要与资料索引。
-- [数字工具产品分发](https://ai-for-money.psyverse.fun/projects/digital-tool-kit.html): 独立开发者准备分发离线清单去重工具，希望首次使用者解压后不看视频也能完成操作。 交付物包括产品包、使用说明与试用反馈。
-- [数字产品交付流程](https://ai-for-money.psyverse.fun/projects/order-delivery.html): 课程作者希望数字讲义只交付给已确认订单，重复通知不能造成重复发放。用模拟订单走查流程。 交付物包括订单流程与交付验收清单。
-- [原创科普视频制作](https://ai-for-money.psyverse.fun/projects/science-short.html): 科普社团要用一分钟解释为什么影子会改变长度，让观众可以自己动手验证。 交付物包括脚本、来源清单与视频样稿。
-- [长文编辑与分发](https://ai-for-money.psyverse.fun/projects/article-distribution.html): 产品团队要把一次内部复盘改写为公开教程，同时准备官网长文和社群导读，避免暴露客户资料。 交付物包括文章成稿与发布清单。
-- [客户需求整理](https://ai-for-money.psyverse.fun/projects/client-brief.html): 客户只说“想把周报自动化”。项目经理需要先确认数据来源、截止时间和审批责任，再决定范围。 交付物包括需求清单与响应草稿。
-- [小型 SaaS 需求验证](https://ai-for-money.psyverse.fun/projects/saas-prototype.html): 工作室想验证排期冲突提醒是否能减少手工核对。原型只演示新建预约和冲突提示。 交付物包括可操作原型与需求验证记录。
-- [专题研究简报](https://ai-for-money.psyverse.fun/projects/topic-newsletter.html): 编辑要为远程团队负责人制作一期工具更新简报，帮助读者判断哪些变化需要本周处理。 交付物包括一期完整简报与资料目录。
-- [电商评价研究](https://ai-for-money.psyverse.fun/projects/review-analysis.html): 箱包团队想分清差评中的拉链问题与配送问题，决定下一轮样品测试关注哪里。 交付物包括评价分类与需求研究报告。
-- [链上数据与费用研究](https://ai-for-money.psyverse.fun/projects/network-fees.html): 研究人员要解释同一网络上两天的公开交易费用差异，要求任何人都能用相同样本复算。 交付物包括公开数据看板与费用研究。
-- [原创电子书制作](https://ai-for-money.psyverse.fun/projects/ebook-production.html): 作者要将三篇原创摄影随笔整理成适合手机阅读的电子书，保留图注和出处。 交付物包括电子书、目录与来源说明。
-- [科普信息图制作](https://ai-for-money.psyverse.fun/projects/science-graphic.html): 学校需要一张解释样本比例的信息图，让学生一眼看清分子、分母和调查范围。 交付物包括原创信息图与参考资料。
-- [开源悬赏需求筛选](https://ai-for-money.psyverse.fun/projects/issue-triage.html): 开发者只有一个周末，想从公开议题里筛出能够独立复现且验收方式明确的候选任务。 交付物包括任务候选表与可行性评估。
-- [产品发布准备](https://ai-for-money.psyverse.fun/projects/launch-kit.html): 小团队准备发布一款图片压缩工具，希望访客在一分钟内理解用途并完成首次试用。 交付物包括演示、介绍页与反馈问题清单。
-- [播客摘要与字幕](https://ai-for-money.psyverse.fun/projects/podcast-captions.html): 播客编辑要为一段授权访谈提供可检索摘要和双人对话字幕，方便听众定位引用。 交付物包括音频摘要、字幕与引用时间戳。
-- [B2B 行业研究](https://ai-for-money.psyverse.fun/projects/b2b-research.html): 采购团队要在两家仓储服务商之间选出试点对象，重点核实覆盖区域和退货处理能力。 交付物包括带来源的行业研究简报。
-- [多语言网站本地化](https://ai-for-money.psyverse.fun/projects/localization.html): 产品团队要发布英文帮助页，确保英语用户能看懂导入步骤并在切换语言后停留在同一主题。 交付物包括本地化页面与语言检查记录。
-- [游戏素材制作](https://ai-for-money.psyverse.fun/projects/game-assets.html): 游戏开发者需要一组原创像素道具图标，在背包网格里保持统一尺寸与光照方向。 交付物包括素材包、格式规范与使用说明。
-- [社群知识库与问答](https://ai-for-money.psyverse.fun/projects/knowledge-base.html): 社群管理员希望成员能自助查询活动改期规则，资料未说明的事项交由管理员处理。 交付物包括知识库原型与问答测试集。
-- [按需印刷项目验证](https://ai-for-money.psyverse.fun/projects/print-sample.html): 插画师准备试印一款帆布袋，需要在批量制作前核对图案位置、耐洗情况和单件成本。 交付物包括样品验收表与成本记录。
-- [开源商用配音替代方案](https://ai-for-money.psyverse.fun/projects/local-voice.html): 课程团队想在本地比较三种获许可音色，挑选适合含英文缩写的中文教程旁白。 交付物包括本地配音 API 服务、样音包与客户交付单页。
-- [制作并测试 x402/MCP 微工具](https://ai-for-money.psyverse.fun/projects/mcp-tool.html): 开发团队需要一个按输入文本统计非空白字符的 MCP 工具，先模拟 x402 访问流程，不发生真实扣款。 交付物包括测试端点、使用说明与测试记录。
-- [开源企业文档解析 MCP 接单方案](https://ai-for-money.psyverse.fun/projects/document-parsing.html): 档案团队需要将一批获授权的 PDF 报表转为可检索文件，重点保留表头、行列关系和页码。 交付物包括本地/自托管 Docling MCP 服务、批量解析脚本与客户交付单页。
-- [开源网页抓取与 x402 按次收费 API 方案](https://ai-for-money.psyverse.fun/projects/web-data-api.html): 文档维护者希望把自有站点的更新日志整理为可查询的版本清单，用测试请求验证访问流程。 交付物包括自托管 Crawl4AI Docker 服务、结构化提取脚本与 x402/0% 抽成交付单页。
-- [开源 AI 浏览器自动化与 RPA 替代方案](https://ai-for-money.psyverse.fun/projects/browser-automation.html): 运营团队希望在自有测试后台自动导出周报，遇到登录失效或页面变化时停止并提醒人工处理。 交付物包括可复现 Python/MCP 自动化脚本、本地 Chrome 运行配置与客户交付单页。
+- [开源问题修复](https://ai-for-money.psyverse.fun/projects/issue-fix.html): 维护者收到报告，导入末尾带空行的 CSV 时会多出一条空记录。要求修复后保留合法的空字段。 代码补丁、测试与变更说明
+- [交易工具接口研究](https://ai-for-money.psyverse.fun/projects/readonly-market-api.html): 数据团队想在看板上观察报价是否过期。只读取公开行情或本地样本，禁止连接交易账户或发单。 只读接口演示与风险说明
+- [蓝果短剧制作](https://ai-for-money.psyverse.fun/projects/bluefruit-story.html): 独立作者想用三个镜头试拍原创故事《最后一盏灯》，需要在手机上看清人物动作和字幕。 分镜文稿与短片样稿
+- [内容工作流与工具替代](https://ai-for-money.psyverse.fun/projects/content-workflow.html): 编辑部要决定是否替换字幕工具。用同一段授权素材比较现有方案和备选方案的人工修订量。 工具比较表与制作流程
+- [长视频研究与摘要](https://ai-for-money.psyverse.fun/projects/video-notes.html): 培训负责人希望新员工能从一小时录像中快速找到权限配置演示，且能核对讲师原话。 带时间戳的摘要与资料索引
+- [数字工具产品分发](https://ai-for-money.psyverse.fun/projects/digital-tool-kit.html): 独立开发者准备分发离线清单去重工具，希望首次使用者解压后不看视频也能完成操作。 产品包、使用说明与试用反馈
+- [数字产品交付流程](https://ai-for-money.psyverse.fun/projects/order-delivery.html): 课程作者希望数字讲义只交付给已确认订单，重复通知不能造成重复发放。用模拟订单走查流程。 订单流程与交付验收清单
+- [原创科普视频制作](https://ai-for-money.psyverse.fun/projects/science-short.html): 科普社团要用一分钟解释为什么影子会改变长度，让观众可以自己动手验证。 脚本、来源清单与视频样稿
+- [长文编辑与分发](https://ai-for-money.psyverse.fun/projects/article-distribution.html): 产品团队要把一次内部复盘改写为公开教程，同时准备官网长文和社群导读，避免暴露客户资料。 文章成稿与发布清单
+- [客户需求整理](https://ai-for-money.psyverse.fun/projects/client-brief.html): 客户只说“想把周报自动化”。项目经理需要先确认数据来源、截止时间和审批责任，再决定范围。 需求清单与响应草稿
+- [小型 SaaS 需求验证](https://ai-for-money.psyverse.fun/projects/saas-prototype.html): 工作室想验证排期冲突提醒是否能减少手工核对。原型只演示新建预约和冲突提示。 可操作原型与需求验证记录
+- [专题研究简报](https://ai-for-money.psyverse.fun/projects/topic-newsletter.html): 编辑要为远程团队负责人制作一期工具更新简报，帮助读者判断哪些变化需要本周处理。 一期完整简报与资料目录
+- [电商评价研究](https://ai-for-money.psyverse.fun/projects/review-analysis.html): 箱包团队想分清差评中的拉链问题与配送问题，决定下一轮样品测试关注哪里。 评价分类与需求研究报告
+- [链上数据与费用研究](https://ai-for-money.psyverse.fun/projects/network-fees.html): 研究人员要解释同一网络上两天的公开交易费用差异，要求任何人都能用相同样本复算。 公开数据看板与费用研究
+- [原创电子书制作](https://ai-for-money.psyverse.fun/projects/ebook-production.html): 作者要将三篇原创摄影随笔整理成适合手机阅读的电子书，保留图注和出处。 电子书、目录与来源说明
+- [科普信息图制作](https://ai-for-money.psyverse.fun/projects/science-graphic.html): 学校需要一张解释样本比例的信息图，让学生一眼看清分子、分母和调查范围。 原创信息图与参考资料
+- [开源悬赏需求筛选](https://ai-for-money.psyverse.fun/projects/issue-triage.html): 开发者只有一个周末，想从公开议题里筛出能够独立复现且验收方式明确的候选任务。 任务候选表与可行性评估
+- [产品发布准备](https://ai-for-money.psyverse.fun/projects/launch-kit.html): 小团队准备发布一款图片压缩工具，希望访客在一分钟内理解用途并完成首次试用。 演示、介绍页与反馈问题清单
+- [播客摘要与字幕](https://ai-for-money.psyverse.fun/projects/podcast-captions.html): 播客编辑要为一段授权访谈提供可检索摘要和双人对话字幕，方便听众定位引用。 音频摘要、字幕与引用时间戳
+- [B2B 行业研究](https://ai-for-money.psyverse.fun/projects/b2b-research.html): 采购团队要在两家仓储服务商之间选出试点对象，重点核实覆盖区域和退货处理能力。 带来源的行业研究简报
+- [多语言网站本地化](https://ai-for-money.psyverse.fun/projects/localization.html): 产品团队要发布英文帮助页，确保英语用户能看懂导入步骤并在切换语言后停留在同一主题。 本地化页面与语言检查记录
+- [游戏素材制作](https://ai-for-money.psyverse.fun/projects/game-assets.html): 游戏开发者需要一组原创像素道具图标，在背包网格里保持统一尺寸与光照方向。 素材包、格式规范与使用说明
+- [社群知识库与问答](https://ai-for-money.psyverse.fun/projects/knowledge-base.html): 社群管理员希望成员能自助查询活动改期规则，资料未说明的事项交由管理员处理。 知识库原型与问答测试集
+- [按需印刷项目验证](https://ai-for-money.psyverse.fun/projects/print-sample.html): 插画师准备试印一款帆布袋，需要在批量制作前核对图案位置、耐洗情况和单件成本。 样品验收表与成本记录
+- [开源商用配音替代方案](https://ai-for-money.psyverse.fun/projects/local-voice.html): 课程团队想在本地比较三种获许可音色，挑选适合含英文缩写的中文教程旁白。 本地配音 API 服务、样音包与客户交付单页
+- [制作并测试 x402/MCP 微工具](https://ai-for-money.psyverse.fun/projects/mcp-tool.html): 开发团队需要一个按输入文本统计非空白字符的 MCP 工具，先模拟 x402 访问流程，不发生真实扣款。 测试端点、使用说明与测试记录
+- [开源企业文档解析 MCP 接单方案](https://ai-for-money.psyverse.fun/projects/document-parsing.html): 档案团队需要将一批获授权的 PDF 报表转为可检索文件，重点保留表头、行列关系和页码。 本地/自托管 Docling MCP 服务、批量解析脚本与客户交付单页
+- [开源网页抓取与 x402 按次收费 API 方案](https://ai-for-money.psyverse.fun/projects/web-data-api.html): 文档维护者希望把自有站点的更新日志整理为可查询的版本清单，用测试请求验证访问流程。 自托管 Crawl4AI Docker 服务、结构化提取脚本与 x402/0% 抽成交付单页
+- [开源 AI 浏览器自动化与 RPA 替代方案](https://ai-for-money.psyverse.fun/projects/browser-automation.html): 运营团队希望在自有测试后台自动导出周报，遇到登录失效或页面变化时停止并提醒人工处理。 可复现 Python/MCP 自动化脚本、本地 Chrome 运行配置与客户交付单页
 
-## 项目资料
+## English guides
+
+- [Home](https://ai-for-money.psyverse.fun/en/)
+- [AI project ideas and deliverables](https://ai-for-money.psyverse.fun/en/project-library.html): Explore 29 project ideas in AI for Money. Choose a deliverable and agree on acceptance criteria with the user. These examples are not job listings or income forecasts.
+- [How to write a research brief with verifiable sources](https://ai-for-money.psyverse.fun/en/research-brief.html): Help a reader trace each recommendation to evidence. Use AI for Money to organize the question, findings, sources and next steps, then download Markdown or print to PDF.
+- [How to build and test an offline HTML tool](https://ai-for-money.psyverse.fun/en/offline-tool.html): Choose a list cleaner or character counter in AI for Money. Package an offline HTML file with instructions and test notes that another person can follow.
+- [How to make a brand video in BlueFruit and deliver SRT captions](https://ai-for-money.psyverse.fun/en/brand-video.html): Send a brief from AI for Money to BlueFruit and retrieve the video and SRT captions in the original project. Automatic recovery requires the same device and browser with storage retained for both sites.
+
+## English project briefs and examples
+
+- [Open-source issue fixes](https://ai-for-money.psyverse.fun/en/projects/issue-fix.html): A maintainer reports that importing a CSV with a trailing blank line creates an extra record. Keep legitimate empty fields intact. Code patch, tests and change notes
+- [Trading API research](https://ai-for-money.psyverse.fun/en/projects/readonly-market-api.html): A dashboard team needs to flag stale quotes using public data or local fixtures. Keep the demo disconnected from trading accounts and order placement. Read-only API demo and risk notes
+- [BlueFruit short-film production](https://ai-for-money.psyverse.fun/en/projects/bluefruit-story.html): An independent writer wants a three-shot mobile pilot for an original story called The Last Light. Viewers must see both the action and the captions. Storyboard script and short-film draft
+- [Content workflows and tool alternatives](https://ai-for-money.psyverse.fun/en/projects/content-workflow.html): An editorial team wants to compare two captioning tools by measuring the corrections required on the same licensed clip. Tool comparison and production workflow
+- [Long-form video research](https://ai-for-money.psyverse.fun/en/projects/video-notes.html): A trainer wants new hires to find a permissions demo in an hour-long recording and check the exact words of the instructor. Timestamped summary and reference index
+- [Digital product distribution](https://ai-for-money.psyverse.fun/en/projects/digital-tool-kit.html): A developer wants first-time users to unpack an offline list cleaner and use it without watching a tutorial. Product package, instructions and trial feedback
+- [Digital product delivery](https://ai-for-money.psyverse.fun/en/projects/order-delivery.html): A course author wants to release digital notes only for confirmed orders. Repeated notifications must not send duplicate files. Use simulated orders. Order workflow and delivery checklist
+- [Original science videos](https://ai-for-money.psyverse.fun/en/projects/science-short.html): A science club wants a one-minute explanation of how shadow length changes, with an experiment viewers can repeat. Script, source list and video draft
+- [Long-form writing and publishing](https://ai-for-money.psyverse.fun/en/projects/article-distribution.html): A product team wants a public tutorial and a community introduction based on an internal review without exposing client information. Finished article and publishing checklist
+- [Customer requirements research](https://ai-for-money.psyverse.fun/en/projects/client-brief.html): A client asks to automate weekly reports. Before estimating the work, clarify sources, deadlines and approval responsibilities. Requirements list and response drafts
+- [Micro-SaaS validation](https://ai-for-money.psyverse.fun/en/projects/saas-prototype.html): A studio wants to test whether conflict alerts reduce manual calendar checks. Limit the prototype to booking creation and overlaps. Interactive prototype and validation notes
+- [Research newsletters](https://ai-for-money.psyverse.fun/en/projects/topic-newsletter.html): A remote team lead needs a weekly briefing on tool changes that require action this week. One complete newsletter and source directory
+- [E-commerce review research](https://ai-for-money.psyverse.fun/en/projects/review-analysis.html): A luggage team needs to distinguish zipper problems from delivery complaints before choosing its next sample test. Review taxonomy and requirements report
+- [On-chain data and fee research](https://ai-for-money.psyverse.fun/en/projects/network-fees.html): A researcher needs a reproducible comparison of public transaction fees on two days within one network. Public-data dashboard and fee study
+- [Original e-book production](https://ai-for-money.psyverse.fun/en/projects/ebook-production.html): An author wants three original photography essays in a mobile-friendly e-book with captions and credits. E-book, contents and source notes
+- [Science infographics](https://ai-for-money.psyverse.fun/en/projects/science-graphic.html): A school wants an infographic that makes the numerator, denominator and survey scope clear at a glance. Original infographic and references
+- [Open-source bounty screening](https://ai-for-money.psyverse.fun/en/projects/issue-triage.html): A developer has one weekend to choose a public issue with a reproducible problem and clear acceptance criteria. Task shortlist and feasibility assessment
+- [Product launch preparation](https://ai-for-money.psyverse.fun/en/projects/launch-kit.html): A team launching an image compressor wants visitors to understand it and complete a first trial in under a minute. Demo, introduction page and feedback questions
+- [Podcast summaries and captions](https://ai-for-money.psyverse.fun/en/projects/podcast-captions.html): A podcast editor needs a searchable summary and two-speaker captions for a licensed interview so listeners can find quotes. Audio summary, captions and citation timestamps
+- [B2B industry research](https://ai-for-money.psyverse.fun/en/projects/b2b-research.html): A procurement team must choose a warehouse provider for a pilot. Compare coverage and returns handling across two candidates. Industry research brief with sources
+- [Multilingual website localization](https://ai-for-money.psyverse.fun/en/projects/localization.html): A product team needs an English help page that explains imports and keeps readers on the same topic when switching languages. Localized pages and language QA notes
+- [Game asset production](https://ai-for-money.psyverse.fun/en/projects/game-assets.html): A developer needs original pixel-art inventory icons with consistent dimensions and lighting. Asset pack, format specifications and instructions
+- [Community knowledge bases](https://ai-for-money.psyverse.fun/en/projects/knowledge-base.html): Community moderators want members to find event rescheduling rules and refer unanswered questions to a human. Knowledge-base prototype and Q&A test set
+- [Print-on-demand validation](https://ai-for-money.psyverse.fun/en/projects/print-sample.html): An illustrator wants a tote bag sample checked for print placement, wash durability and unit cost before ordering a batch. Sample acceptance checklist and cost record
+- [Open-source commercial voiceover](https://ai-for-money.psyverse.fun/en/projects/local-voice.html): A training team wants to compare three licensed voices locally for Chinese tutorials containing English abbreviations. Local TTS API service, voice sample pack and client checkout page
+- [Build and test an x402/MCP tool](https://ai-for-money.psyverse.fun/en/projects/mcp-tool.html): A team needs an MCP tool that counts non-whitespace characters and demonstrates x402 access with simulated requests only. A test endpoint, usage guide and test log
+- [Open-source Docling MCP document pipeline](https://ai-for-money.psyverse.fun/en/projects/document-parsing.html): An archive team wants approved PDF reports converted to searchable files while preserving headers, table cells and page references. Self-hosted Docling MCP service, batch parser script and client checkout page
+- [Self-hosted Crawl4AI & x402 pay-per-call API](https://ai-for-money.psyverse.fun/en/projects/web-data-api.html): A documentation team needs a searchable release list from its own website and a simulated access test. Self-hosted Crawl4AI Docker service, structured extraction script and x402/0%-fee checkout page
+- [Open-source Browser Use RPA & B2B automation](https://ai-for-money.psyverse.fun/en/projects/browser-automation.html): An operations team needs weekly exports from its own test dashboard. The script should stop for human review if login expires or the layout changes. Reproducible Python/MCP automation script, local Chrome CDP config and client checkout page
+
+## Project data / 项目资料
 
 - [中文项目数据](https://ai-for-money.psyverse.fun/recipes.json)
 - [English project data](https://ai-for-money.psyverse.fun/recipes-en.json)

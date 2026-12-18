@@ -3,13 +3,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>开源企业文档解析 MCP 接单方案｜制作步骤、交付示例与验收标准 | AI for Money</title>
 <meta name="description" content="档案团队需要将一批获授权的 PDF 报表转为可检索文件，重点保留表头、行列关系和页码。 交付物包括本地/自托管 Docling MCP 服务、批量解析脚本与客户交付单页。">
-<link rel="canonical" href="https://ai-for-money.psyverse.fun/projects/document-parsing.html"><link rel="stylesheet" href="/workbench.css">
+<link rel="alternate" hreflang="zh-CN" href="https://ai-for-money.psyverse.fun/projects/document-parsing.html"><link rel="alternate" hreflang="en" href="https://ai-for-money.psyverse.fun/en/projects/document-parsing.html"><link rel="alternate" hreflang="x-default" href="https://ai-for-money.psyverse.fun/projects/document-parsing.html"><link rel="canonical" href="https://ai-for-money.psyverse.fun/projects/document-parsing.html"><link rel="stylesheet" href="/workbench.css">
 <meta property="og:type" content="article"><meta property="og:url" content="https://ai-for-money.psyverse.fun/projects/document-parsing.html">
 <meta property="og:title" content="开源企业文档解析 MCP 接单方案｜制作步骤、交付示例与验收标准"><meta property="og:description" content="档案团队需要将一批获授权的 PDF 报表转为可检索文件，重点保留表头、行列关系和页码。 交付物包括本地/自托管 Docling MCP 服务、批量解析脚本与客户交付单页。">
 <meta property="og:image" content="https://ai-for-money.psyverse.fun/og.png"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","url":"https://ai-for-money.psyverse.fun/projects/document-parsing.html","headline":"开源企业文档解析 MCP 接单方案｜制作步骤、交付示例与验收标准","description":"档案团队需要将一批获授权的 PDF 报表转为可检索文件，重点保留表头、行列关系和页码。 交付物包括本地/自托管 Docling MCP 服务、批量解析脚本与客户交付单页。","inLanguage":"zh-CN","image":"https://ai-for-money.psyverse.fun/og.png","about":"开源企业文档解析 MCP 接单方案","articleSection":["具体需求","制作步骤","交付示例","验收标准"],"articleBody":"档案团队需要将一批获授权的 PDF 报表转为可检索文件，重点保留表头、行列关系和页码。\n准备文字页、扫描页和跨页表格的脱敏样本\n配置本地 Docling MCP，记录解析和 OCR 选项\n批量导出 Markdown 与 JSON，按原文件命名\n抽查表格单元格，列出失败页和重跑方法\n模拟示例：示例报表第 3 页第 2 行的数量为 18。验收表同时记录原页码、导出字段路径与人工核对结果。\n每份输入可追溯到输出或失败记录\n抽检单元格的行列对应正确\n按说明重跑失败项不会覆盖其他文件"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://ai-for-money.psyverse.fun/"},{"@type":"ListItem","position":2,"name":"项目目录","item":"https://ai-for-money.psyverse.fun/project-library.html"},{"@type":"ListItem","position":3,"name":"开源企业文档解析 MCP 接单方案","item":"https://ai-for-money.psyverse.fun/projects/document-parsing.html"}]}]}</script>
 </head><body><main class="reading project-guide">
-<nav aria-label="当前位置"><a class="brand" href="/">AI for Money</a> / <a href="/project-library.html#docling-mcp-doc-pipeline">项目目录</a></nav>
+<nav aria-label="当前位置"><a class="brand" href="/">AI for Money</a> / <a href="/project-library.html#docling-mcp-doc-pipeline">项目目录</a><a class="locale" href="/en/projects/document-parsing.html" lang="en" hreflang="en">English</a></nav>
 <h1>开源企业文档解析 MCP 接单方案</h1>
 <p class="scope"><strong>交付物</strong>　本地/自托管 Docling MCP 服务、批量解析脚本与客户交付单页</p>
 <section id="need"><h2>具体需求</h2><p>档案团队需要将一批获授权的 PDF 报表转为可检索文件，重点保留表头、行列关系和页码。</p>

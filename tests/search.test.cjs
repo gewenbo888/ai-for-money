@@ -13,34 +13,44 @@ test("Public search assets match the build and contain only indexable pages", t 
     assert.equal(read(file),read(path.join(dir,file)), "Refresh assets with npm run search");
   const urls = [...read("sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
   const recipes = require("../recipes.json");
-  assert.equal(new Set(urls).size,5+recipes.length);
+  assert.equal(new Set(urls).size,2*(5+recipes.length));
   assert.equal(urls.length,new Set(urls).size);
   for (const url of urls) {
     assert.ok(url.startsWith(base));
     const file = url.slice(base.length);
-    const html = read(file || "index.html");
+    const en = file.startsWith("en/");
+    const prefix = en ? "en/" : "";
+    const relative = file.slice(prefix.length);
+    const html = read(prefix + (relative || "index.html"));
+    assert.ok(html.includes('<html lang="'+(en?"en":"zh-CN")+'"'));
+    for(const [lang,dir] of [["zh-CN",""],["en","en/"],["x-default",""]])
+      assert.ok(html.includes('rel="alternate" hreflang="'+lang+'" href="'+base+dir+relative+'"'));
+    assert.ok(html.includes('class="locale" href="/'+(en?"":"en/")+relative+'"'));
+    if (en) assert.doesNotMatch(html.replaceAll("中文",""),/[\u4e00-\u9fff]/);
     assert.doesNotMatch(html,/noindex/);
     assert.ok(html.includes('rel="canonical" href="'+url+'"'));
     const schema = JSON.parse(html.match(/ld\+json">(.*?)<\/script>/)[1]);
     assert.equal((schema["@graph"]?.[0] || schema).url,url);
     assert.ok(read("llms.txt").includes("("+url+")"));
-    if(file) assert.ok(read(file.startsWith("projects/") ? "project-library.html":"index.html").includes('href="/'+file+'"'));
+    if(relative) assert.ok(read(prefix+(relative.startsWith("projects/") ? "project-library.html":"index.html")).includes('href="/'+file+'"'));
   }
   const catalog = read("project-library.html");
   for (const r of require("../recipes.json")) {
     assert.ok(catalog.includes('id="'+r.id+'"'));
-    assert.ok(catalog.includes('?recipe='+encodeURIComponent(r.id)+'"'));
+    assert.ok(catalog.includes('?recipe='+encodeURIComponent(r.id)+'&amp;lang=zh"'));
   }
 });
 
-test("Each recipe has a distinct static brief and matching workflow", () => {
-  const recipes = require("../recipes.json");
-  const catalog = JSON.parse(read("project-library.html").match(/ld\+json">(.*?)<\/script>/)[1]);
+for (const lang of ["zh","en"]) test(lang+" recipes have distinct static briefs and matching workflows", () => {
+  const recipes = lang==="en" ? require("../recipes-en.json") : require("../recipes.json");
+  const prefix = lang==="en" ? "en/" : "";
+  assert.deepEqual(recipes.map(r=>[r.id,r.slug]),require("../recipes.json").map(r=>[r.id,r.slug]));
+  const catalog = JSON.parse(read(prefix+"project-library.html").match(/ld\+json">(.*?)<\/script>/)[1]);
   for (const key of ["slug","title","need","example"])
     assert.equal(new Set(recipes.map(r=>r[key])).size,recipes.length);
   for (const r of recipes) {
     assert.match(r.slug,/^[a-z0-9-]+$/);
-    const file = "projects/"+r.slug+".html";
+    const file = prefix+"projects/"+r.slug+".html";
     const html = read(file);
     const [article,crumbs] = JSON.parse(html.match(/ld\+json">(.*?)<\/script>/)[1])["@graph"];
     assert.equal(article["@type"],"TechArticle");
@@ -51,9 +61,9 @@ test("Each recipe has a distinct static brief and matching workflow", () => {
     assert.equal(r.acceptance.length,3);
     const body=html.split("<body>")[1];
     for (const text of [r.need,...r.steps,r.example,...r.acceptance]) {
-      assert.ok(body.includes(text),r.slug);
+      assert.ok(body.includes(text.replaceAll("&","&amp;").replaceAll('"',"&quot;")),r.slug);
       assert.ok(article.articleBody.includes(text),r.slug);
     }
-    assert.equal(body.split('href="/start.html?recipe='+r.id+'&amp;lang=zh"').length,3);
+    assert.equal(body.split('href="/start.html?recipe='+r.id+'&amp;lang='+lang+'"').length,3);
   }
 });

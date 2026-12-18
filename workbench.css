@@ -39,3 +39,12 @@ html{overflow-anchor:none}
 .project-guide small {display:inline-block;font-size:13px;color:#52675d;font-weight:400;margin:6px 10px}
 .project-guide #acceptance {border:0}
 .project-guide #acceptance .button {margin-top:12px}
+
+.reading > .locale {float:right}
+.locale {font-size:14px;color:var(--green);text-decoration:underline;text-underline-offset:4px;padding:6px 0}
+.language-switch {align-items:center;gap:10px;font-size:14px}
+.project-guide nav:first-child .locale {margin-left:auto}
+html[lang="en"] .reading {overflow-wrap:anywhere;line-height:1.65}
+html[lang="en"] .reading h1 {line-height:1.16}
+html[lang="en"] .reading h2 {line-height:1.35}
+html[lang="en"] .reading .button {white-space:normal;height:auto;min-height:44px;text-align:center}

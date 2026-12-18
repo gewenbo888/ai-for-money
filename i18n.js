@@ -2,6 +2,7 @@
 (() => {
  'use strict';
  const words = {
+  "查看步骤与验收标准 →":"View steps and acceptance criteria →",
   "AI for Money｜AI 项目库、研究简报、离线工具与品牌短片": "AI for Money | AI projects, research briefs, offline tools and brand videos",
   "用 AI for Money 选择项目，制作研究简报、离线 HTML 小工具或带 SRT 字幕的品牌短片，核对交付成果并记录实际收支。": "Choose a project, create a research brief, offline HTML tool or captioned brand video, review your work and track actual income and expenses.",
   "交付指南": "Delivery guides in Chinese", "项目目录": "Directory (ZH)", "研究简报": "Briefs (ZH)", "离线小工具": "Offline tools (ZH)", "品牌短片": "Videos (ZH)",
@@ -433,10 +434,17 @@
   "对比商业 RPA 订阅成本与单次运行耗时，导出结构化结果表（CSV/JSON）与录屏验收清单": "Benchmark SaaS RPA cost savings and runtime, exporting structured CSV/JSON outputs and a QA verification checklist",
   "按固定项目报价或按月维护打包，生成 0% 抽成收款交付页承接竞品监控、后台填报与 QA 巡检需求": "Package fixed-fee delivery or monthly maintenance with a 0%-fee checkout page for price tracking, back-office entry and QA checks"
 };
- const key = 'psy-site-language';
- const valid = value => value === 'en' || value === 'zh';
- let lang = 'zh';
- try { const explicit = new URLSearchParams(location.search).get('lang'); const saved = localStorage.getItem(key); lang = valid(explicit) ? explicit : valid(saved) ? saved : 'zh'; if(valid(explicit))localStorage.setItem(key,lang); } catch {}
+ const lang = document.documentElement.lang === 'en' ? 'en' : 'zh';
+ const explicit = new URLSearchParams(location.search).get('lang');
+ function setLanguage(next) {
+  if (!['en','zh'].includes(next) || next === lang) return;
+  const url = new URL(location.href);
+  url.pathname = next === 'en' ? '/en/' : '/';
+  url.searchParams.delete('lang');
+  location.replace(url);
+ }
+ if (explicit) setLanguage(explicit);
+ try { localStorage.setItem('psy-site-language',lang); } catch {}
  const sources = new WeakMap();
  const patterns = [
   [/^第\s*(\d+)集$/, (_, n) => `Ep ${n}`],
@@ -495,15 +503,9 @@
   localize(document);
   document.querySelectorAll('a[href]').forEach(a=>{const u=new URL(a.href,location.href);if(['bluefruit.psyverse.fun','ai-for-money.psyverse.fun','aiformoney.fun','vibeearning.fun'].includes(u.hostname)&&u.origin!==location.origin){u.searchParams.set('lang',lang);a.href=u.href;}});
  }
- function setLanguage(next) {
-  if(!valid(next)||next===lang)return;
-  lang=next;try{localStorage.setItem(key,lang);}catch{}
-  const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url);
-  apply();document.dispatchEvent(new CustomEvent('languagechange',{detail:{language:lang}}));
- }
  window.SiteLanguage={t:translate,get language(){return lang;},set:setLanguage,refresh:apply};
  document.addEventListener('DOMContentLoaded',()=>{
-  document.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.language)));
+  document.querySelector('.locale')?.addEventListener('click', e => { e.currentTarget.hash=location.hash; });
   apply();
   new MutationObserver(mutations=>{
    for(const m of mutations) {

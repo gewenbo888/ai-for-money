@@ -16,7 +16,9 @@ if (!["zh", "en"].includes(lang)) lang = "zh";
 export const tr = (zh, en) => (lang === "en" ? en : zh);
 export const link = (path) => {
   const u = new URL(path, location.origin);
-  u.searchParams.set("lang", lang);
+  if (u.pathname === "/") {
+    u.pathname = lang === "en" ? "/en/" : "/";
+  } else u.searchParams.set("lang", lang);
   return u.pathname + u.search + u.hash;
 };
 export const icon = (name = "arrow") =>

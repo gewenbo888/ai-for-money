@@ -3,13 +3,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>开源问题修复｜制作步骤、交付示例与验收标准 | AI for Money</title>
 <meta name="description" content="维护者收到报告，导入末尾带空行的 CSV 时会多出一条空记录。要求修复后保留合法的空字段。 交付物包括代码补丁、测试与变更说明。">
-<link rel="canonical" href="https://ai-for-money.psyverse.fun/projects/issue-fix.html"><link rel="stylesheet" href="/workbench.css">
+<link rel="alternate" hreflang="zh-CN" href="https://ai-for-money.psyverse.fun/projects/issue-fix.html"><link rel="alternate" hreflang="en" href="https://ai-for-money.psyverse.fun/en/projects/issue-fix.html"><link rel="alternate" hreflang="x-default" href="https://ai-for-money.psyverse.fun/projects/issue-fix.html"><link rel="canonical" href="https://ai-for-money.psyverse.fun/projects/issue-fix.html"><link rel="stylesheet" href="/workbench.css">
 <meta property="og:type" content="article"><meta property="og:url" content="https://ai-for-money.psyverse.fun/projects/issue-fix.html">
 <meta property="og:title" content="开源问题修复｜制作步骤、交付示例与验收标准"><meta property="og:description" content="维护者收到报告，导入末尾带空行的 CSV 时会多出一条空记录。要求修复后保留合法的空字段。 交付物包括代码补丁、测试与变更说明。">
 <meta property="og:image" content="https://ai-for-money.psyverse.fun/og.png"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","url":"https://ai-for-money.psyverse.fun/projects/issue-fix.html","headline":"开源问题修复｜制作步骤、交付示例与验收标准","description":"维护者收到报告，导入末尾带空行的 CSV 时会多出一条空记录。要求修复后保留合法的空字段。 交付物包括代码补丁、测试与变更说明。","inLanguage":"zh-CN","image":"https://ai-for-money.psyverse.fun/og.png","about":"开源问题修复","articleSection":["具体需求","制作步骤","交付示例","验收标准"],"articleBody":"维护者收到报告，导入末尾带空行的 CSV 时会多出一条空记录。要求修复后保留合法的空字段。\n准备带末尾空行和中间空列的两个样本\n在目标版本写出能复现多余记录的失败测试\n只跳过整行空白，保留字段顺序和原有分隔规则\n运行回归测试，在 PR 中附上前后差异和复现命令\n模拟示例：测试夹具 people.csv 含两行姓名和一个末尾空行。补丁前读出三条记录，预期修复后读出两条。\n旧版本能复现多余记录\n中间空列仍占原来的列位置\n干净环境按说明运行测试全部通过"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://ai-for-money.psyverse.fun/"},{"@type":"ListItem","position":2,"name":"项目目录","item":"https://ai-for-money.psyverse.fun/project-library.html"},{"@type":"ListItem","position":3,"name":"开源问题修复","item":"https://ai-for-money.psyverse.fun/projects/issue-fix.html"}]}]}</script>
 </head><body><main class="reading project-guide">
-<nav aria-label="当前位置"><a class="brand" href="/">AI for Money</a> / <a href="/project-library.html#bounty-hunter-fleet">项目目录</a></nav>
+<nav aria-label="当前位置"><a class="brand" href="/">AI for Money</a> / <a href="/project-library.html#bounty-hunter-fleet">项目目录</a><a class="locale" href="/en/projects/issue-fix.html" lang="en" hreflang="en">English</a></nav>
 <h1>开源问题修复</h1>
 <p class="scope"><strong>交付物</strong>　代码补丁、测试与变更说明</p>
 <section id="need"><h2>具体需求</h2><p>维护者收到报告，导入末尾带空行的 CSV 时会多出一条空记录。要求修复后保留合法的空字段。</p>

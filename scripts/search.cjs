@@ -1,8 +1,9 @@
+const path = require("node:path");
 const fs = require("node:fs");
 const {renderProjects, link} = require("./project-pages.cjs");
-const recipes = require("../recipes.json");
-const base = "https://ai-for-money.psyverse.fun/";
-const guides = [
+
+const {base:origin,alternates,switcher} = require("./locale.cjs");
+const zhGuides = [
   {
     slug: "research-brief", name: "研究简报", template: "research",
     title: "如何用 AI 整理一份可核查的研究简报",
@@ -37,65 +38,80 @@ const guides = [
     check: "从头播放到结尾，将 SRT 加载到支持外挂字幕的播放器里，核对首尾字幕和每次切镜的时间。交付前下载两个文件备份。",
   },
 ];
-const catalog = { slug: "project-library", name: "项目目录",
+function render(dir) {
+  const urls = [], sections = [];
+  for (const en of [false,true]) {
+    const root = en ? "/en/" : "/";
+    const base = origin + root.slice(1);
+    const lang = en ? "en" : "zh-CN";
+    const recipes = en ? require("../recipes-en.json") : require("../recipes.json");
+    const guides = en ? require("./guides-en.cjs") : zhGuides;
+    const catalog = en ? {
+      slug:"project-library", name:"Project directory", title:"AI project ideas and deliverables",
+      summary:`Explore ${recipes.length} project ideas in AI for Money. Choose a deliverable and agree on acceptance criteria with the user. These examples are not job listings or income forecasts.`
+    } :  { slug: "project-library", name: "项目目录",
   title: "AI 项目目录与交付物清单",
   summary: `AI for Money 收录 ${recipes.length} 个项目方向。按交付物选择一个可验证的任务，再与使用者确认验收条件。目录不代表在招订单或收益预测。` };
 const pages = [catalog, ...guides];
 const url = p => base + p.slug + ".html";
 const esc = s => s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll('"',"&quot;");
-const nav = pages.map(p => `<a href="/${p.slug}.html">${p.name}</a>`).join(" ");
-function render(dir) {
-  renderProjects(dir,base);
-  const write = (file, data) => fs.writeFileSync(dir + "/" + file, data);
+const nav = pages.map(p => `<a href="${root}${p.slug}.html">${p.name}</a>`).join(" ");
+const output = path.join(dir,root);
+  renderProjects(output,base,recipes,en);
+  const write = (file, data) => fs.writeFileSync(output + "/" + file, data);
   for (const p of pages) {
     const list = p === catalog;
     const schema = {
       "@context": "https://schema.org", "@type": list ? "CollectionPage" : "TechArticle",
-      url: url(p), name:p.title, description:p.summary, inLanguage:"zh-CN",
+      url: url(p), name:p.title, description:p.summary, inLanguage:lang,
       ...(list ? {mainEntity: {"@type":"ItemList", itemListElement:recipes.map((r,i)=>({
         "@type":"ListItem",position:i+1,name:r.title,url:base+link(r)
       }))}} : {headline:p.title, image:base+"og.png"})
     };
-    const body = list ? recipes.map(r => `<article id="${esc(r.id)}"><h2><a href="/${link(r)}">${esc(r.title)}</a></h2>
-<p>${esc(r.description)}</p><strong>交付物 · ${esc(r.deliverable)}</strong>
-<p><a href="/${link(r)}">查看步骤与验收标准</a>　<a href="/start.html?recipe=${encodeURIComponent(r.id)}">开始「${esc(r.title)}」 →</a></p></article>`).join("\n")
+    const body = list ? recipes.map(r => `<article id="${esc(r.id)}"><h2><a href="${root}${link(r)}">${esc(r.title)}</a></h2>
+<p>${esc(r.description)}</p><strong>${en?"Deliverables":"交付物"} · ${esc(r.deliverable)}</strong>
+<p><a href="${root}${link(r)}">${en?"View steps and acceptance criteria":"查看步骤与验收标准"}</a>　<a href="/start.html?recipe=${encodeURIComponent(r.id)}&amp;lang=${en?"en":"zh"}">${en?"Start "+esc(r.title):"开始「"+esc(r.title)+"」"} →</a></p></article>`).join("\n")
       : p.steps.map(([title,text],i)=>`<section><h2>${i+1}. ${title}</h2><p>${text}</p></section>`).join("\n") +
-      `<section><h2>交付前如何验收？</h2><p>${p.check}</p>
-<p>客户确认后记录反馈，按实际发生的金额分别登记收入、支出和退款。</p>
-<a class="button primary" href="/start.html?template=${p.template}">开始制作${p.name} →</a></section>`;
+      `<section><h2>${en?"How to check the deliverable":"交付前如何验收？"}</h2><p>${p.check}</p>
+<p>${en?"After acceptance, save the feedback and record actual income, expenses and refunds separately.":"客户确认后记录反馈，按实际发生的金额分别登记收入、支出和退款。"}</p>
+<a class="button primary" href="/start.html?template=${p.template}&amp;lang=${en?"en":"zh"}">${en?"Start this workflow":"开始制作"+p.name} →</a></section>`;
     write(p.slug+".html", `<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${p.title} | AI for Money</title><meta name="description" content="${p.summary}">
-<link rel="canonical" href="${url(p)}"><link rel="stylesheet" href="/workbench.css">
+${alternates(p.slug+".html")}<link rel="canonical" href="${url(p)}"><link rel="stylesheet" href="/workbench.css">
 <meta property="og:title" content="${p.title}"><meta property="og:description" content="${p.summary}">
 <meta property="og:type" content="${list?"website":"article"}"><meta property="og:url" content="${url(p)}">
 <meta property="og:image" content="${base}og.png"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll("<","\\u003c")}</script></head>
-<body><main class="reading"><a class="brand" href="/">AI for Money</a>
-<nav class="guide-links" aria-label="交付指南">${nav}</nav><h1>${p.title}</h1><p>${p.summary}</p>
-${body}<nav class="guide-links"><a href="/#library">返回项目筛选</a>${nav}</nav></main></body></html>\n`);
+<body><main class="reading"><a class="brand" href="${root}">AI for Money</a>${switcher(p.slug+".html",en)}
+<nav class="guide-links" aria-label="${en?"Delivery guides":"交付指南"}">${nav}</nav><h1>${p.title}</h1><p>${p.summary}</p>
+${body}<nav class="guide-links"><a href="${root}#library">${en?"Browse project filters":"返回项目筛选"}</a>${nav}</nav></main></body></html>\n`);
   }
-  write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[base,...pages.map(url),...recipes.map(r=>base+link(r))].map(u=>`  <url><loc>${u}</loc></url>`).join("\n")}
-</urlset>\n`);
-  write("llms.txt", `# AI for Money
+  urls.push(base,...pages.map(url),...recipes.map(r=>base+link(r)));
+  sections.push(`## ${en?"English guides":"中文指南"}
 
-> AI for Money 是用于选择项目、制作成果、记录验收和实际收支的工作台。项目方向不代表真实订单或预期收益。
-
-## 公开指南
-
-- [首页](${base})
+- [${en?"Home":"首页"}](${base})
 ${pages.map(p=>`- [${p.title}](${url(p)}): ${p.summary}`).join("\n")}
 
-## 项目详情（模拟需求与交付示例）
+## ${en?"English project briefs and examples":"项目详情（模拟需求与交付示例）"}
 
-${recipes.map(r=>`- [${r.title}](${base}${link(r)}): ${r.need} 交付物包括${r.deliverable}。`).join("\n")}
+${recipes.map(r=>`- [${r.title}](${base}${link(r)}): ${r.need} ${r.deliverable}`).join("\n")}`);
+  }
+  fs.writeFileSync(path.join(dir,"sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(u=>`  <url><loc>${u}</loc></url>`).join("\n")}
+</urlset>\n`);
+  fs.writeFileSync(path.join(dir,"llms.txt"), `# AI for Money
 
-## 项目资料
+> AI for Money helps people choose projects, create deliverables and track acceptance and actual costs. Examples are illustrative, not offers of work or earnings forecasts.
+> AI for Money 用于选择项目、制作成果、记录验收和实际收支。示例不代表真实订单或预期收益。
 
-- [中文项目数据](${base}recipes.json)
-- [English project data](${base}recipes-en.json)
+${sections.join("\n\n")}
+
+## Project data / 项目资料
+
+- [中文项目数据](${origin}recipes.json)
+- [English project data](${origin}recipes-en.json)
 `);
 }
 module.exports = render;

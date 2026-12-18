@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open-source issue fixes | Steps, example and acceptance criteria | AI for Money</title>
+<meta name="description" content="A maintainer reports that importing a CSV with a trailing blank line creates an extra record. Keep legitimate empty fields intact. Follow the steps and review a sample deliverable.">
+<link rel="alternate" hreflang="zh-CN" href="https://ai-for-money.psyverse.fun/projects/issue-fix.html"><link rel="alternate" hreflang="en" href="https://ai-for-money.psyverse.fun/en/projects/issue-fix.html"><link rel="alternate" hreflang="x-default" href="https://ai-for-money.psyverse.fun/projects/issue-fix.html"><link rel="canonical" href="https://ai-for-money.psyverse.fun/en/projects/issue-fix.html"><link rel="stylesheet" href="/workbench.css">
+<meta property="og:type" content="article"><meta property="og:url" content="https://ai-for-money.psyverse.fun/en/projects/issue-fix.html">
+<meta property="og:title" content="Open-source issue fixes | Steps, example and acceptance criteria"><meta property="og:description" content="A maintainer reports that importing a CSV with a trailing blank line creates an extra record. Keep legitimate empty fields intact. Follow the steps and review a sample deliverable.">
+<meta property="og:image" content="https://ai-for-money.psyverse.fun/en/og.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","url":"https://ai-for-money.psyverse.fun/en/projects/issue-fix.html","headline":"Open-source issue fixes | Steps, example and acceptance criteria","description":"A maintainer reports that importing a CSV with a trailing blank line creates an extra record. Keep legitimate empty fields intact. Follow the steps and review a sample deliverable.","inLanguage":"en","image":"https://ai-for-money.psyverse.fun/en/og.png","about":"Open-source issue fixes","articleSection":["Project brief","Production steps","Example deliverable","Acceptance criteria"],"articleBody":"A maintainer reports that importing a CSV with a trailing blank line creates an extra record. Keep legitimate empty fields intact.\nPrepare files with a trailing blank line and an empty middle field\nWrite a failing test against the affected release\nSkip blank records without changing separators or column order\nRun the regression suite and include reproduction commands in the pull request\nIllustrative example. The people.csv fixture contains two names and a blank line. The old importer returns three records. The patch should return two.\nThe test reproduces the bug on the old release\nAn empty middle field keeps its column position\nThe documented tests pass in a clean environment"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ai-for-money.psyverse.fun/en/"},{"@type":"ListItem","position":2,"name":"Project directory","item":"https://ai-for-money.psyverse.fun/en/project-library.html"},{"@type":"ListItem","position":3,"name":"Open-source issue fixes","item":"https://ai-for-money.psyverse.fun/en/projects/issue-fix.html"}]}]}</script>
+</head><body><main class="reading project-guide">
+<nav aria-label="Breadcrumb"><a class="brand" href="/en/">AI for Money</a> / <a href="/en/project-library.html#bounty-hunter-fleet">Project directory</a><a class="locale" href="/projects/issue-fix.html" lang="zh-CN" hreflang="zh-CN">中文</a></nav>
+<h1>Open-source issue fixes</h1>
+<p class="scope"><strong>Deliverables</strong>　Code patch, tests and change notes</p>
+<section id="need"><h2>Project brief</h2><p>A maintainer reports that importing a CSV with a trailing blank line creates an extra record. Keep legitimate empty fields intact.</p>
+<a class="button primary" href="/start.html?recipe=bounty-hunter-fleet&amp;lang=en">Start this project →</a><small>Edit the brief before creating your project.</small></section>
+<section id="steps"><h2>Production steps</h2><ol><li>Prepare files with a trailing blank line and an empty middle field</li>
+<li>Write a failing test against the affected release</li>
+<li>Skip blank records without changing separators or column order</li>
+<li>Run the regression suite and include reproduction commands in the pull request</li></ol></section>
+<section id="example"><h2>Example deliverable <small>Illustrative only</small></h2><p>The people.csv fixture contains two names and a blank line. The old importer returns three records. The patch should return two.</p></section>
+<section id="acceptance"><h2>Acceptance criteria</h2><ul><li>The test reproduces the bug on the old release</li>
+<li>An empty middle field keeps its column position</li>
+<li>The documented tests pass in a clean environment</li></ul><a class="button primary" href="/start.html?recipe=bounty-hunter-fleet&amp;lang=en">Start this project →</a></section>
+<nav class="guide-links" aria-label="Related projects"><a href="/en/projects/issue-triage.html">Open-source bounty screening</a> <a href="/en/projects/client-brief.html">Customer requirements research</a><a href="/en/project-library.html">All projects →</a></nav>
+</main></body></html>

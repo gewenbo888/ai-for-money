@@ -3,13 +3,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>交易工具接口研究｜制作步骤、交付示例与验收标准 | AI for Money</title>
 <meta name="description" content="数据团队想在看板上观察报价是否过期。只读取公开行情或本地样本，禁止连接交易账户或发单。 交付物包括只读接口演示与风险说明。">
-<link rel="canonical" href="https://ai-for-money.psyverse.fun/projects/readonly-market-api.html"><link rel="stylesheet" href="/workbench.css">
+<link rel="alternate" hreflang="zh-CN" href="https://ai-for-money.psyverse.fun/projects/readonly-market-api.html"><link rel="alternate" hreflang="en" href="https://ai-for-money.psyverse.fun/en/projects/readonly-market-api.html"><link rel="alternate" hreflang="x-default" href="https://ai-for-money.psyverse.fun/projects/readonly-market-api.html"><link rel="canonical" href="https://ai-for-money.psyverse.fun/projects/readonly-market-api.html"><link rel="stylesheet" href="/workbench.css">
 <meta property="og:type" content="article"><meta property="og:url" content="https://ai-for-money.psyverse.fun/projects/readonly-market-api.html">
 <meta property="og:title" content="交易工具接口研究｜制作步骤、交付示例与验收标准"><meta property="og:description" content="数据团队想在看板上观察报价是否过期。只读取公开行情或本地样本，禁止连接交易账户或发单。 交付物包括只读接口演示与风险说明。">
 <meta property="og:image" content="https://ai-for-money.psyverse.fun/og.png"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","url":"https://ai-for-money.psyverse.fun/projects/readonly-market-api.html","headline":"交易工具接口研究｜制作步骤、交付示例与验收标准","description":"数据团队想在看板上观察报价是否过期。只读取公开行情或本地样本，禁止连接交易账户或发单。 交付物包括只读接口演示与风险说明。","inLanguage":"zh-CN","image":"https://ai-for-money.psyverse.fun/og.png","about":"交易工具接口研究","articleSection":["具体需求","制作步骤","交付示例","验收标准"],"articleBody":"数据团队想在看板上观察报价是否过期。只读取公开行情或本地样本，禁止连接交易账户或发单。\n约定品种、时间单位和过期阈值\n保存一份脱敏响应，映射报价与更新时间\n用固定样本分别演示正常、超时和缺字段\n附上调用次数与费用估算口径，列出数据局限\n模拟示例：快照表中，样本 A 的更新时间比观察时间早 75 秒。约定阈值为 60 秒，因此显示“已过期”。\n时间差与样本手算一致\n缺失报价显示未知且不填零\n演示无需密钥且没有交易操作"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://ai-for-money.psyverse.fun/"},{"@type":"ListItem","position":2,"name":"项目目录","item":"https://ai-for-money.psyverse.fun/project-library.html"},{"@type":"ListItem","position":3,"name":"交易工具接口研究","item":"https://ai-for-money.psyverse.fun/projects/readonly-market-api.html"}]}]}</script>
 </head><body><main class="reading project-guide">
-<nav aria-label="当前位置"><a class="brand" href="/">AI for Money</a> / <a href="/project-library.html#okx-ai-builder-agent">项目目录</a></nav>
+<nav aria-label="当前位置"><a class="brand" href="/">AI for Money</a> / <a href="/project-library.html#okx-ai-builder-agent">项目目录</a><a class="locale" href="/en/projects/readonly-market-api.html" lang="en" hreflang="en">English</a></nav>
 <h1>交易工具接口研究</h1>
 <p class="scope"><strong>交付物</strong>　只读接口演示与风险说明</p>
 <section id="need"><h2>具体需求</h2><p>数据团队想在看板上观察报价是否过期。只读取公开行情或本地样本，禁止连接交易账户或发单。</p>

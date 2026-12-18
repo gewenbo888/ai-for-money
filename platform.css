@@ -1367,3 +1367,10 @@ html[lang="en"] body.money {
 .film-shots .wizard-shot-media { aspect-ratio: 16/9; background: #090d14; color: white; }
 .film-shots[data-format="vertical"] .wizard-shot-media { aspect-ratio: 9/16; max-width: 210px; margin: 0 auto; }
 .film-shots[data-fit="cover"] :is(img,video) { object-fit: cover; }
+
+.wizard-card textarea[data-task="title"] {
+  field-sizing: content;
+  min-height: 3.25rem;
+  line-height: 1.5;
+  resize: vertical;
+}

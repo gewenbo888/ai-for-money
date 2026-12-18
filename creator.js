@@ -280,7 +280,7 @@ function planPanel() {
   const items = blue
     ? project.shots.filter((x) => !x.archived)
     : project.tasks.filter((x) => !x.archived);
-  return `${receivedFilmLink()}<div class="wizard-heading"><h1>${tr(blue ? "把故事，拆成看得见的镜头。" : "把目标，变成能完成的任务。", blue ? "Shape the story into shots." : "Turn the goal into clear tasks.")}</h1><p>${tr("直接修改下面的草稿。已有内容会随时保存。", "Edit the draft below. Your changes are saved as you go.")}</p></div><div class="wizard-actions">${!blue&&chosen==="tool"?techLink():""}<button class="button" data-action="ai-plan">${tr(blue ? "用 AI 帮我拆分镜" : "用 AI 完善计划", blue ? "Plan shots with AI" : "Refine plan with AI")}</button>${blue ? `<button class="text-button" data-action="add-shot">${icon("plus")}${tr("添加镜头", "Add shot")}</button>` : ""}</div><div class="wizard-plan">${items.map((s, i) => (blue ? `<article class="wizard-card" data-id="${s.id}"><div class="wizard-card-head"><b>${String(i + 1).padStart(2, "0")}</b><label class="sr-only" for="title-${s.id}">${tr("镜头名称", "Shot name")}</label><input id="title-${s.id}" data-shot="title" data-id="${s.id}" value="${esc(s.title)}" maxlength="200"></div><div class="grid"><label class="wide">${tr("画面描述", "Visual description")}<textarea data-shot="description" data-id="${s.id}" maxlength="3000">${esc(s.description)}</textarea></label><label>${tr("画面字幕", "Caption")}<textarea data-shot="narration" data-id="${s.id}" maxlength="350">${esc(s.narration)}</textarea></label><label>${tr("秒数", "Seconds")}<input data-shot="duration" data-id="${s.id}" type="number" min="0.5" max="30" step="0.5" value="${s.duration}"></label></div><button class="text-button" data-action="remove-shot" data-id="${s.id}" ${items.length < 2 ? "disabled" : ""}>${tr("移除镜头", "Remove shot")}</button></article>` : `<article class="wizard-card"><label>${tr("任务", "Task")} ${i + 1}<input data-task="title" data-id="${s.id}" value="${esc(s.title)}" maxlength="300"></label><label>${tr("完成记录或证据", "Completion notes or evidence")}<textarea data-task="evidence" data-id="${s.id}" maxlength="3000">${esc(s.evidence)}</textarea></label><label class="check"><input type="checkbox" data-task-done="${s.id}" ${s.status === "done" ? "checked" : ""}>${tr("这一步已完成", "This task is complete")}</label></article>`)).join("")}</div>${actions()}`;
+  return `${receivedFilmLink()}<div class="wizard-heading"><h1>${tr(blue ? "把故事，拆成看得见的镜头。" : "把目标，变成能完成的任务。", blue ? "Shape the story into shots." : "Turn the goal into clear tasks.")}</h1><p>${tr("直接修改下面的草稿。已有内容会随时保存。", "Edit the draft below. Your changes are saved as you go.")}</p></div><div class="wizard-actions">${!blue&&chosen==="tool"?techLink():""}<button class="button" data-action="ai-plan">${tr(blue ? "用 AI 帮我拆分镜" : "用 AI 完善计划", blue ? "Plan shots with AI" : "Refine plan with AI")}</button>${blue ? `<button class="text-button" data-action="add-shot">${icon("plus")}${tr("添加镜头", "Add shot")}</button>` : ""}</div><div class="wizard-plan">${items.map((s, i) => (blue ? `<article class="wizard-card" data-id="${s.id}"><div class="wizard-card-head"><b>${String(i + 1).padStart(2, "0")}</b><label class="sr-only" for="title-${s.id}">${tr("镜头名称", "Shot name")}</label><input id="title-${s.id}" data-shot="title" data-id="${s.id}" value="${esc(s.title)}" maxlength="200"></div><div class="grid"><label class="wide">${tr("画面描述", "Visual description")}<textarea data-shot="description" data-id="${s.id}" maxlength="3000">${esc(s.description)}</textarea></label><label>${tr("画面字幕", "Caption")}<textarea data-shot="narration" data-id="${s.id}" maxlength="350">${esc(s.narration)}</textarea></label><label>${tr("秒数", "Seconds")}<input data-shot="duration" data-id="${s.id}" type="number" min="0.5" max="30" step="0.5" value="${s.duration}"></label></div><button class="text-button" data-action="remove-shot" data-id="${s.id}" ${items.length < 2 ? "disabled" : ""}>${tr("移除镜头", "Remove shot")}</button></article>` : `<article class="wizard-card"><label>${tr("任务", "Task")} ${i + 1}<textarea rows="3" data-task="title" data-id="${s.id}" maxlength="300">${esc(s.title)}</textarea></label><label>${tr("完成记录或证据", "Completion notes or evidence")}<textarea data-task="evidence" data-id="${s.id}" maxlength="3000">${esc(s.evidence)}</textarea></label><label class="check"><input type="checkbox" data-task-done="${s.id}" ${s.status === "done" ? "checked" : ""}>${tr("这一步已完成", "This task is complete")}</label></article>`)).join("")}</div>${actions()}`;
 }
 function briefSections() {
   return [
@@ -1619,7 +1619,27 @@ document.addEventListener("submit", async (e) => {
   await save();
   render();
 });
-window.addEventListener("platform-language", render);
+window.addEventListener("platform-language", async () => {
+  if (!project && recipe) {
+    const previous = recipe;
+    const target = lang;
+    try {
+      const next = await loadRecipe(target, previous.id);
+      if (project || target !== lang || previous !== recipe) return;
+      if (next) {
+        if (idea === (previous.need || previous.description)) idea = next.need || next.description;
+        recipe = next;
+      }
+    } catch {
+      notify(tr("项目翻译暂时无法加载。","Could not load the translated project."));
+    }
+  }
+  render();
+});
+async function loadRecipe(language, id) {
+  const response = await fetch(language === "en" ? "/recipes-en.json" : "/recipes.json");
+  return (await response.json()).find(item => item.id === id);
+}
 window.addEventListener("message", (e) => {
   if (
     bridge &&
@@ -1676,9 +1696,7 @@ async function init() {
     if (s) idea = s.t + "。" + s.syn;
   }
   if (query.get("recipe") && !blue) {
-    const r = await fetch(lang === "en" ? "/recipes-en.json" : "/recipes.json"),
-      d = await r.json();
-    recipe = d.find((t) => t.id === query.get("recipe"));
+    recipe = await loadRecipe(lang, query.get("recipe"));
     if (recipe) {
       idea = recipe.need || recipe.description;
       chosen =
