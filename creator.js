@@ -1,4 +1,5 @@
 import {
+  receiveFilm,
   zip,
   Store,
   createProject,
@@ -492,9 +493,9 @@ function filmPanel() {
       <button class="button primary" data-action="render-film">${tr("生成成片和 SRT 字幕","Render video & SRT")}</button>
     </div>
     <div id="recording" hidden><progress id="render-progress" max="1" value="0"></progress><p id="render-label" role="status"></p><button class="button" data-action="cancel-render">${tr("停止","Stop")}</button></div>
-    <small>${tr("录制时请保持前台。也可在蓝果另开项目，回传成片后补传对应的 SRT 字幕。","Stay in the foreground. Alternatively start a separate project in BlueFruit, return the video and attach its SRT.")}</small>
+    <small>${tr("也可打开蓝果制作台。请保留本页，录制完成后成片和 SRT 字幕会自动回到这里。","Keep this page open while recording in BlueFruit. The video and SRT will return automatically.")}</small>
     <div class="wizard-actions"><button class="button" data-action="blue-handoff">${tr("打开蓝果制作台 ↗","Open BlueFruit ↗")}</button>
-    <button class="button" data-action="attach-srt">${tr("补传 SRT 字幕","Attach SRT")}</button></div>
+    <button class="button" data-action="attach-srt">${tr("手动添加字幕（备用）","Attach SRT (optional)")}</button></div>
   </section>`;
 }
 
@@ -1091,6 +1092,7 @@ function handoff() {
       title: project.title,
       goal: project.goal,
       scope: project.scope,
+      autoReturnPair: true,
       sourceProjectId: project.id,
       checks: project.checks.filter((c) => !c.archived).map((c) => c.title),
     };
@@ -1120,67 +1122,21 @@ function handoff() {
         ),
       );
     if (e.data.type === "BLUEFRUIT_RESULT") {
-      const output = e.data.output;
-      if (
-        e.data.sourceProjectId !== sourceId ||
-        !(output?.blob instanceof Blob) ||
-        output.blob.size > 80 * 1024 * 1024 ||
-        !/^video\/(mp4|webm)/.test(output.mime || "") ||
-        typeof output.id !== "string"
-      )
-        return;
+      const {output, sourceProjectId}=e.data;
+      if (sourceProjectId!==sourceId || !output?.id) return;
+      const reply = type => child.postMessage({type, nonce, outputId:output.id, paired:true},origin);
       try {
-        const freshStore = new Store("money"),
-          target = await freshStore.get("projects", sourceId);
-        if (!target || target.archived) return;
-        if (!target.outputs.some((o) => o.sourceOutputId === output.id)) {
-          const asset = await addAsset(
-            new File(
-              [output.blob],
-              String(output.name || "BlueFruit.mp4").slice(0, 200),
-              { type: output.mime },
-            ),
-            freshStore,
-            80,
-          );
-          target.outputs.push({
-            id: uid(),
-            name: asset.name,
-            assetId: asset.id,
-            url: "",
-            sourceOutputId: output.id,
-            created: new Date().toISOString(),
-            archived: false,
-          });
-          target.updated = new Date().toISOString();
-          reopen(target);
-          target.makerDirty=false;
-          target.checks.forEach(c=>c.done=false);
-          await freshStore.put("projects", target);
-          await store.put("projects", target);
-          if (project?.id === sourceId) {
-            project = target;
-            render();
-            $("#maker-result")?.scrollIntoView({block:"center"});
-          }
+        const target=await receiveFilm(store,sourceId,output);
+        reply("MONEY_RESULT_SAVED");
+        if (target && project?.id===sourceId) {
+          project=target;
+          render();
+          $("#maker-result")?.scrollIntoView({block:"center"});
         }
-        child.postMessage(
-          { type: "MONEY_RESULT_SAVED", nonce, outputId: output.id },
-          origin,
-        );
-        notify(
-          tr(
-            "蓝果成片已保存在原交付项目中。",
-            "The BlueFruit film is saved in the original delivery project.",
-          ),
-        );
+        notify(tr("成片和 SRT 字幕已保存到原项目。","Video and SRT saved in the original project."));
       } catch {
-        notify(
-          tr(
-            "成片未能保存，请在蓝果备份后重试。",
-            "Could not save the film. Back up in BlueFruit and try again.",
-          ),
-        );
+        reply("MONEY_RESULT_FAILED");
+        notify(tr("成片与字幕未能一起保存，请检查空间和项目状态，再从蓝果重试。","Could not save the pair. Check storage and project status, then retry from BlueFruit."));
       }
     }
   };

@@ -46,3 +46,62 @@ export function readiness(p){const problems=[];if(!p.goal.trim())problems.push('
  }
  if (!p.recipeId && p.templateId==='tool') valid=linked||files.some(o=>o.assetId && /\.(zip|html?)$/i.test(o.name));
  if(!valid||p.makerDirty) problems.push('output');if(p.tasks.some(t=>!t.archived&&t.status!=='done'))problems.push('tasks')}return problems}
+
+// Read the latest project and commit its two files in one IndexedDB transaction.
+// A second message with the same render ID cannot create a second pair.
+export function filmPair(output) {
+  if (!/^[a-zA-Z0-9_-]{1,80}$/.test(output?.id || "") ||
+      typeof output.id !== "string" || !(output.blob instanceof Blob) ||
+      !output.blob.size || output.blob.size > 80 * 1024 * 1024) throw Error("media");
+  const mime = output.blob.type.split(";")[0];
+  if (!["video/mp4","video/webm"].includes(mime)) throw Error("media");
+  const captions = output.srt;
+  if (typeof captions !== "string" || captions.length > 250000 ||
+      !/^1\r?\n\d{2}:\d{2}:\d{2},\d{3} --> \d{2}:\d{2}:\d{2},\d{3}\r?\n\S/.test(captions))
+    throw Error("captions");
+  const stem = text(output.name, 200).replace(/\.(mp4|webm)$/i,"")
+    .replace(/[\\/:*?"<>|\x00-\x1f]/g,"-").slice(0,190) || "BlueFruit";
+  const created = new Date().toISOString();
+  return [
+    {id:uid(),name:stem+"."+mime.slice(6),mime,blob:output.blob,created},
+    {id:uid(),name:stem+".srt",mime:"text/plain",blob:new Blob([captions],{type:"text/plain;charset=utf-8"}),created}
+  ];
+}
+
+export async function receiveFilm(store, projectId, output) {
+  const files = filmPair(output);
+  await store.ready;
+  if (!store.healthy || !store.db) throw Error("storage");
+  return new Promise((resolve,reject)=>{
+    const tx=store.db.transaction(["projects","assets"],"readwrite");
+    const projects=tx.objectStore("projects");
+    const read=projects.get(projectId);
+    let updated;
+    tx.onabort=()=>reject(tx.error || Error("storage"));
+    tx.oncomplete=()=>{
+      if (updated) {
+        store.memory.projects.set(projectId,structuredClone(updated));
+        for (const file of files) store.memory.assets.set(file.id,file);
+      }
+      resolve(updated);
+    };
+    read.onsuccess=()=>{
+      const target=read.result;
+      if (!target || target.kind!=="money" || target.archived) return tx.abort();
+      const prior=target.outputs.filter(o=>o.sourceOutputId===output.id);
+      if (prior.length===2 && prior.every(o=>!o.archived)) return;
+      if (prior.length || target.outputs.length+2>40) return tx.abort();
+      for (const file of files) {
+        tx.objectStore("assets").add(file);
+        target.outputs.push({id:uid(),name:file.name,assetId:file.id,url:"",
+          sourceOutputId:output.id,created:file.created,archived:false});
+      }
+      target.updated=files[0].created;
+      reopen(target);
+      target.makerDirty=false;
+      target.checks.forEach(c=>c.done=false);
+      projects.put(target);
+      updated=target;
+    };
+  });
+}
