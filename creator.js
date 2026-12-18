@@ -1,4 +1,5 @@
 import {
+  zip,
   Store,
   createProject,
   uid,
@@ -10,6 +11,7 @@ import {
   safeURL,
   readiness, reopen, markSent,
 } from "./workspace-core.js";
+import { tools, buildTool } from "./tool-maker.js";
 import { renderVideo } from "./workspace-render.js";
 import {
   esc,
@@ -132,8 +134,8 @@ const tasks = () => ({
       "Turn one repetitive task into a tool someone can try.",
     ),
     output: tr(
-      "可试用链接、使用说明与测试记录",
-      "Working link, instructions and test notes",
+      "离线工具或试用链接、使用说明与测试记录",
+      "Offline tool or demo link, instructions and test notes",
     ),
     steps: [
       tr(
@@ -345,9 +347,10 @@ function deliveryPanel() {
   const total = income => new Intl.NumberFormat(lang,{style:"currency",currency:project.currency}).format(
     entries.reduce((v,e)=>v+((e.type==="income")===income?e.amount:0),0));
   const ledger = type => link("/projects.html?project="+encodeURIComponent(project.id)+"&tab=ledger&type="+type);
-  const results = project.outputs.filter(o=>!o.archived);
+  const results = project.outputs.filter(o=>!o.archived).reverse();
   return `<section class="afm-panel">
     <h2>${esc(project.title)}</h2>
+    ${project.makerDirty?`<p>${tr("有尚未导出的修改，请返回制作成果。","Export your latest changes before delivery.")}</p>`:""}
     <p>${sent ? (project.acceptedAt ? tr("已记录客户验收","Acceptance recorded") : tr("已交付 · 待确认验收","Delivered · awaiting acceptance")) : project.phase==="ready" ? tr("已自检 · 待发送","Checked · ready to send") : tr("请核对成果与验收标准","Review outputs and checks")}</p>
     ${project.firstDeliveredAt ? `<small>${tr("首次交付","First delivery")} · ${esc(new Date(project.firstDeliveredAt).toLocaleString(lang))}</small>` : ""}
     ${results.map(o=>o.url ? `<a href="${esc(safeURL(o.url))}" target="_blank" rel="noopener noreferrer">${esc(o.name)} ↗</a>` : `<button class="text-button" data-action="download-output" data-id="${esc(o.id)}">↓ ${esc(o.name)}</button>`).join("")}
@@ -365,9 +368,173 @@ function deliveryAction() {
   return `<button class="button primary" data-action="${action}">${label}</button>`;
 }
 
+function makerType(p) {
+  return !blue && !p.recipeId ? p.templateId : "";
+}
+
+function toolPanel() {
+  const t = buildTool(project,lang);
+  const passed = t.tests.filter(test=>test.pass).length;
+  return `<section class="afm-panel">
+    <h1>${tr("制作离线小工具","Build an offline tool")}</h1>
+    <p>${esc(project.goal)}</p>
+    <div class="maker-grid">
+      <div class="maker-settings">
+        <label>${tr("功能","Function")}<select data-project="toolKind">
+          ${Object.entries(tools).map(([id,tool])=>`<option value="${id}" ${project.toolKind===id?"selected":""}>${tool[lang][0]}</option>`).join("")}
+        </select></label>
+        ${input("toolTitle",project.toolTitle,{label:tr("工具名称（留空使用默认名称）","Title (optional)"),max:80})}
+        ${input("toolHelp",project.toolHelp,{area:true,label:tr("给使用者的说明（选填）","Extra instructions (optional)"),max:500})}
+        <details><summary>${tr("内置测试","Built-in tests")} · ${passed} / ${t.tests.length}</summary>
+        ${t.tests.map(test=>`<p>${test.pass?"✓":"×"} ${esc(JSON.stringify(test.input))} → ${esc(JSON.stringify(test.actual))}</p>`).join("")}</details>
+        <p>${tr("在预览里试用。交付包包含离线网页、说明和测试记录，不含试用输入。","Try the preview. The ZIP includes the offline page, instructions and tests, excluding your trial input.")}</p>
+        <button class="button primary" data-action="publish-tool">${tr("保存并下载工具包","Save & download ZIP")}</button>
+      </div>
+      <iframe id="tool-preview" sandbox="allow-scripts" title="${tr("工具试用","Tool preview")}" srcdoc="${esc(t.html)}"></iframe>
+    </div>
+  </section>`;
+}
+
+async function publishTool() {
+  const p=project;
+  const t=buildTool(p,lang);
+  if (!t.tests.every(test=>test.pass)) throw Error("tests");
+  setBusy(true);
+  try {
+    const files = [
+      {name:"index.html",blob:new Blob([t.html])},
+      {name:"README.txt",blob:new Blob([t.readme])},
+      {name:"tests.json",blob:new Blob([JSON.stringify(t.tests,null,2)])},
+    ];
+    const blob=await zip(files);
+    const name="tool-v"+(p.outputs.length+1)+".zip";
+    await publishFiles(p,[{name,blob}]);
+    download(blob,name);
+    notify(tr("已保存工具包，可进入检查交付。","Tool saved. Continue to review."));
+  } finally { setBusy(false); }
+}
+
+async function publishFiles(p,files) {
+  if (p.outputs.length+files.length>40) throw Error("size");
+  const created=new Date().toISOString();
+  const records=[];
+  for (const {name,blob} of files) {
+    if (!blob.size || blob.size>80*1024*1024) throw Error("size");
+    const assetId=uid();
+    await store.put("assets",{id:assetId,name,blob,mime:blob.type,created});
+    records.push({id:uid(),name,assetId,url:"",created,archived:false});
+  }
+  const updated=structuredClone(p);
+  updated.outputs.push(...records);
+  if (makerType(p)==="tool" && p.title===tasks().tool.title && p.toolTitle?.trim()) {
+    updated.title=p.toolTitle.trim();
+  }
+  updated.makerDirty=false;
+  updated.checks.forEach(c=>c.done=false);
+  await save(updated);
+  if (project===p) {
+    project=updated;
+    render();
+    $("#maker-result")?.scrollIntoView({block:"center"});
+  }
+}
+function initialShots() {
+    const names = [
+      tr("开场", "Opening"),
+      tr("转折", "Turning point"),
+      tr("结尾", "Ending"),
+    ];
+    return names.map((title) => ({
+      id: uid(),
+      title,
+      description: "",
+      narration: "",
+      duration: 3,
+      assetId: "",
+      assetHistory: [],
+      characterId: "",
+      archived: false,
+    }));
+}
+
+function makerResults() {
+  const files=project.outputs.filter(o=>!o.archived&&o.assetId).reverse();
+  const video=files.find(o=>/\.(mp4|webm)$/i.test(o.name));
+  return `<section id="maker-result" class="afm-panel">
+    <h2>${tr("已保存的成果","Saved outputs")}</h2>
+    ${video?`<div class="wizard-result" data-result="${esc(video.assetId)}"></div>`:""}
+    ${files.map(o=>`<button class="text-button" data-action="download-output" data-id="${esc(o.id)}">↓ ${esc(o.name)}</button>`).join("") || tr("还没有成果","No outputs yet")}
+    ${files.length?`<button class="button primary" data-action="next">${tr("检查交付","Review delivery")}</button>`:""}
+  </section><h2>${tr("或添加已有成果","Or attach existing work")}</h2>`;
+}
+function filmPanel() {
+  if (!project.shots.length) project.shots=initialShots();
+  return `<section class="afm-panel">
+    <h1>${tr("蓝果 · 三镜头短片","BlueFruit · Three-shot film")}</h1>
+    <p>${esc(project.goal)}</p>
+    <p>${tr("每个镜头添加一张图片或视频，填入字幕。视频原声不混入，可单独添加有授权的音乐或旁白。","Add media and captions to every shot. Clip audio is muted. Add licensed music or narration separately.")}</p>
+    <label>${tr("画幅","Format")}<select data-project="ratio"><option value="16:9">16:9 · 1280 × 720</option><option value="9:16" ${project.ratio==="9:16"?"selected":""}>9:16 · 720 × 1280</option></select></label>
+    <label>${tr("素材适配","Media fit")}<select data-project="filmFit">
+      <option value="contain">${tr("保留完整画面，允许留边","Show full frame with borders")}</option>
+      <option value="cover" ${project.filmFit==="cover"?"selected":""}>${tr("居中裁切，铺满画面","Center crop to fill")}</option>
+    </select></label>
+    <div class="film-shots" data-fit="${project.filmFit==="cover"?"cover":"contain"}" data-format="${project.ratio==="9:16"?"vertical":"wide"}">${project.shots.filter(s=>!s.archived).map((s,i)=>`
+      <article class="maker-settings">
+        <strong>0${i+1} · ${esc(s.title)}</strong>
+        <div class="wizard-shot-media" data-asset="${esc(s.assetId)}">${tr("等待素材","No media")}</div>
+        <button class="button" data-action="upload-shot" data-id="${esc(s.id)}">${tr("选择图片或视频","Choose media")}</button>
+        <label>${tr("字幕","Caption")}<textarea maxlength="48" data-shot="narration" data-id="${esc(s.id)}">${esc(s.narration)}</textarea></label>
+        <label>${tr("秒数","Seconds")}<input type="number" min="0.5" max="30" step="0.5" data-shot="duration" data-id="${esc(s.id)}" value="${s.duration}"></label>
+      </article>`).join("")}</div>
+    ${project.audioAssetId?`<div data-asset="${esc(project.audioAssetId)}"></div><button class="text-button" data-action="remove-audio">${tr("移除音轨","Remove audio")}</button>`:""}
+    <div class="wizard-actions">
+      <button class="button" data-action="upload-audio">${tr("添加音乐或旁白","Add audio")}</button>
+      <button class="button primary" data-action="render-film">${tr("生成成片和 SRT 字幕","Render video & SRT")}</button>
+    </div>
+    <div id="recording" hidden><progress id="render-progress" max="1" value="0"></progress><p id="render-label" role="status"></p><button class="button" data-action="cancel-render">${tr("停止","Stop")}</button></div>
+    <small>${tr("录制时请保持前台。也可在蓝果另开项目，回传成片后补传对应的 SRT 字幕。","Stay in the foreground. Alternatively start a separate project in BlueFruit, return the video and attach its SRT.")}</small>
+    <div class="wizard-actions"><button class="button" data-action="blue-handoff">${tr("打开蓝果制作台 ↗","Open BlueFruit ↗")}</button>
+    <button class="button" data-action="attach-srt">${tr("补传 SRT 字幕","Attach SRT")}</button></div>
+  </section>`;
+}
+
+async function renderFilmPair() {
+  const p=project;
+  const shots=p.shots.filter(s=>!s.archived);
+  if (!shots.length || shots.some(s=>!s.assetId || !s.narration.trim() || s.narration.split("\n").length>3)) {
+    notify(tr("请补齐每个镜头的素材与字幕，每条字幕最多三行。","Provide media and up to three lines of captions per shot."));
+    return;
+  }
+  setBusy(true);
+  abort=new AbortController();
+  $("#recording").hidden=false;
+  try {
+    const snapshot=structuredClone(p);
+    const result=await renderVideo(snapshot,id=>store.get("assets",id),{
+      signal:abort.signal,
+      onProgress:v=>{
+        $("#render-progress").value=v;
+        $("#render-label").textContent=tr("蓝果录制中 ","Rendering ")+Math.round(100*v)+"%";
+      },
+    });
+    const stem="film-v"+(1+p.outputs.filter(o=>/\.(mp4|webm)$/i.test(o.name)).length);
+    await publishFiles(p,[
+      {name:stem+"."+result.extension,blob:result.blob},
+      {name:stem+".srt",blob:new Blob([srt(snapshot)],{type:"text/plain;charset=utf-8"})},
+    ]);
+    notify(tr("成片和字幕已保存，请播放核对。","Video and captions saved. Check playback."));
+  } finally {
+    abort=null;
+    setBusy(false);
+    if ($("#recording")) $("#recording").hidden=true;
+  }
+}
+
 function mediaPanel() {
+  const maker=makerType(project);
+  const editor=maker==="tool"?toolPanel():maker==="short"?filmPanel():"";
   const writing = !blue && chosen==="research" && !project.recipeId;
-  return `${writing ? `<div class="wizard-heading"><h1>${tr("整理证据，写下结论。","Turn evidence into a brief.")}</h1><p>${tr("保存简报后即可下载。已有文档也可以在下方上传或添加链接。","Save to download, or attach an existing document below.")}</p></div>` : `<div class="wizard-heading"><h1>${tr(blue ? "给每个镜头，配上画面与声音。" : "把做出的成果，放进这个项目。", blue ? "Add the visuals and sound." : "Keep the result with your project.")}</h1><p>${blue ? tr("上传图片或短视频。示例素材可以直接使用，也可以替换。", "Upload images or video clips. Keep the example assets or replace them.") : tr("可以上传文件，或保存一个可访问的成果链接。", "Upload a file or save an accessible link.")}</p></div>`}${
+  return `${editor ? editor : writing ? `<div class="wizard-heading"><h1>${tr("整理证据，写下结论。","Turn evidence into a brief.")}</h1><p>${tr("保存简报后即可下载。已有文档也可以在下方上传或添加链接。","Save to download, or attach an existing document below.")}</p></div>` : `<div class="wizard-heading"><h1>${tr(blue ? "给每个镜头，配上画面与声音。" : "把做出的成果，放进这个项目。", blue ? "Add the visuals and sound." : "Keep the result with your project.")}</h1><p>${blue ? tr("上传图片或短视频。示例素材可以直接使用，也可以替换。", "Upload images or video clips. Keep the example assets or replace them.") : tr("可以上传文件，或保存一个可访问的成果链接。", "Upload a file or save an accessible link.")}</p></div>`}${
     blue
       ? `<div class="wizard-media-grid">${project.shots
           .filter((s) => !s.archived)
@@ -378,8 +545,8 @@ function mediaPanel() {
           .join(
             "",
           )}</div><div class="wizard-audio"><button class="button" data-action="upload-audio">${tr(project.audioAssetId ? "替换配音或音乐" : "添加配音或音乐（选填）", project.audioAssetId ? "Replace narration or music" : "Add narration or music (optional)")}</button>${project.audioAssetId ? `<div data-asset="${project.audioAssetId}"></div><button class="text-button" data-action="remove-audio">${tr("移除音轨", "Remove audio")}</button>` : ""}</div><p class="wizard-help">${tr("示例包含原创氛围音轨。视频片段原声不会自动混入；可以单独上传配音或音乐。", "The example includes an original ambient track. Source clip audio is not mixed automatically; upload narration or music if needed.")}</p>`
-      : `${briefEditor()}<form id="output-link-form" class="grid"><label>${tr("成果名称", "Deliverable name")}<input name="name" required maxlength="200" value="${esc(outputDraft.name ?? project.scope ?? tasks()[chosen]?.output ?? project.title)}"></label><label>${tr("成果链接", "Deliverable link")}<input name="url" type="url" placeholder="https://" value="${esc(outputDraft.url)}" required></label><button class="button primary">${tr("保存链接", "Save link")}</button></form><div class="wizard-actions"><button class="button" data-action="upload-output">${tr("上传成果文件", "Upload a deliverable")}</button>${chosen === "short" || recipe?.id === "languo-short-drama" ? `<button class="button" data-action="blue-handoff">${tr("在蓝果制作短片", "Make the film in BlueFruit")}${icon("arrow")}</button>` : ""}</div><div class="wizard-plan">${project.outputs
-          .filter((o) => !o.archived)
+      : `${briefEditor()}${editor ? makerResults():""}<form id="output-link-form" class="grid"><label>${tr("成果名称", "Deliverable name")}<input name="name" required maxlength="200" value="${esc(outputDraft.name ?? project.scope ?? tasks()[chosen]?.output ?? project.title)}"></label><label>${tr("成果链接", "Deliverable link")}<input name="url" type="url" placeholder="https://" value="${esc(outputDraft.url)}" required></label><button class="button primary">${tr("保存链接", "Save link")}</button></form><div class="wizard-actions"><button class="button" data-action="upload-output">${tr("上传成果文件", "Upload a deliverable")}</button>${maker!=="short" && (chosen === "short" || project.recipeId === "languo-short-drama") ? `<button class="button" data-action="blue-handoff">${tr("在蓝果制作短片", "Make the film in BlueFruit")}${icon("arrow")}</button>` : ""}</div><div class="wizard-plan">${project.outputs
+          .filter((o) => !o.archived && (!editor || !o.assetId))
           .map(
             (o) =>
               `<article class="wizard-card"><strong>${esc(o.name)}</strong>${o.url ? `<p><a href="${esc(safeURL(o.url))}" target="_blank" rel="noopener noreferrer">${tr("打开成果", "Open result")}${icon("arrow")}</a></p>` : `<div class="wizard-shot-media" data-asset="${o.assetId}"></div>`}</article>`,
@@ -583,32 +750,25 @@ async function makeProject(demo = false) {
             "The result follows the original story",
           ),
         ]
-      : recipe?.checks || [
+      : recipe?.checks || (chosen==="short" ? [
+          tr("已播放成片并核对画幅、声音和字幕时间","Checked playback, framing, audio and caption timing"),
+          tr("交付包含视频和对应字幕，或可访问两者的链接","Included video and matching captions or a link to both"),
+          tr("已核对品牌信息和素材授权","Checked brand details and media rights"),
+        ] : chosen==="tool" ? [
+          tr("已打开交付包或试用链接并核对说明","Opened the package or demo and checked instructions"),
+          tr("已用正常输入与边界情况验证结果","Tested ordinary and boundary inputs"),
+          tr("已核对测试记录，移除敏感数据","Reviewed test records and removed private data"),
+        ] : [
           tr("成果能够打开并使用", "The result opens and works"),
           tr(
             "已按需求检查内容或功能",
             "Content or functionality has been checked",
           ),
           tr("已检查授权与敏感信息", "Checked permissions and sensitive information"),
-        ]
+        ])
   ).map((title) => ({ id: uid(), title, done: false, archived: false }));
-  if (blue) {
-    const names = [
-      tr("开场", "Opening"),
-      tr("转折", "Turning point"),
-      tr("结尾", "Ending"),
-    ];
-    p.shots = names.map((title) => ({
-      id: uid(),
-      title,
-      description: "",
-      narration: "",
-      duration: 3,
-      assetId: "",
-      assetHistory: [],
-      characterId: "",
-      archived: false,
-    }));
+  if (blue || makerType(p)==="short") {
+    p.shots = initialShots();
     if (demo) {
       const items = demoShots();
       for (let i = 0; i < items.length; i++) {
@@ -639,7 +799,8 @@ async function makeProject(demo = false) {
         "Three shots: beyond the horizon, the archive, a story begins.",
       );
     }
-  } else {
+  }
+  if (!blue) {
     p.scope = recipe?.deliverable || tasks()[chosen].output;
     p.tasks = (recipe?.steps || tasks()[chosen].steps).map((title) => ({
       id: uid(),
@@ -992,13 +1153,15 @@ function handoff() {
             archived: false,
           });
           target.updated = new Date().toISOString();
-          if (["ready", "delivered"].includes(target.phase))
-            target.phase = "active";
+          reopen(target);
+          target.makerDirty=false;
+          target.checks.forEach(c=>c.done=false);
           await freshStore.put("projects", target);
           await store.put("projects", target);
           if (project?.id === sourceId) {
             project = target;
             render();
+            $("#maker-result")?.scrollIntoView({block:"center"});
           }
         }
         child.postMessage(
@@ -1169,6 +1332,15 @@ document.addEventListener("click", async (e) => {
         await save();
         render();
         break;
+      case "publish-tool":
+        await publishTool();
+        break;
+      case "render-film":
+        await renderFilmPair();
+        break;
+      case "attach-srt":
+        pick({type:"srt"},".srt");
+        break;
       case "upload-shot":
         pick(
           { type: "shot", id: b.dataset.id },
@@ -1182,6 +1354,7 @@ document.addEventListener("click", async (e) => {
         );
         break;
       case "remove-audio":
+        if (!blue) project.makerDirty=true;
         project.audioAssetId = "";
         await save();
         render();
@@ -1189,7 +1362,7 @@ document.addEventListener("click", async (e) => {
       case "upload-output":
         pick(
           { type: "output" },
-          "image/png,image/jpeg,image/webp,video/mp4,video/webm,application/pdf,text/plain,application/json",
+          makerType(project)==="tool"?".html,.htm,.zip":makerType(project)==="short"?"video/mp4,video/webm":"image/png,image/jpeg,image/webp,video/mp4,video/webm,application/pdf,text/plain,application/json",
         );
         break;
       case "render":
@@ -1294,6 +1467,10 @@ document.addEventListener("click", async (e) => {
         break;
       case "review":
       case "complete":
+        if (readiness(project).includes("output") && ["short","tool"].includes(makerType(project))) {
+          notify(chosen==="short"?tr("请生成成片和字幕，或提供完整成果链接。","Render video and captions or provide a complete link."):tr("请保存最新工具包或提供试用链接。","Save the current tool or add a demo link."));
+          return;
+        }
         if (readiness(project).length) {
           notify(
             tr(
@@ -1331,11 +1508,16 @@ document.addEventListener("input", (e) => {
   if (!project) return;
   if (el.dataset.project) {
     project[el.dataset.project] = el.value;
+    if (["toolTitle","toolHelp","toolKind","ratio","filmFit"].includes(el.dataset.project)) {
+      project.makerDirty=true;
+      if ($("#tool-preview")) $("#tool-preview").srcdoc=buildTool(project,lang).html;
+    }
     if(el.dataset.project==="goal") idea=el.value;
     if ($("#brief-preview")) $("#brief-preview").innerHTML = briefPreview();
     save(project,{keepPhase:el.dataset.project==="feedback"}).catch(() => {});
   }
   if (el.dataset.shot) {
+    if (!blue) project.makerDirty=true;
     const s = project.shots.find((s) => s.id === el.dataset.id);
     s[el.dataset.shot] =
       el.dataset.shot === "duration"
@@ -1352,6 +1534,14 @@ document.addEventListener("input", (e) => {
 document.addEventListener("change", async (e) => {
   const el = e.target;
   try {
+    if (["ratio","filmFit"].includes(el.dataset.project) && $(".film-shots")) {
+      $(".film-shots").dataset.format=project.ratio==="9:16"?"vertical":"wide";
+      $(".film-shots").dataset.fit=project.filmFit || "contain";
+    }
+    if (el.dataset.project==="toolKind") {
+      render();
+      return;
+    }
     if (el.id === "client-template") {
       chosen=el.value;
       render();
@@ -1367,15 +1557,44 @@ document.addEventListener("change", async (e) => {
         context = uploadTarget;
       el.value = "";
       if (!f || !context || context.projectId !== project?.id) return;
+      if (context.type==="srt") {
+        if (!project.outputs.some(o=>!o.archived && o.assetId && /\.(mp4|webm)$/i.test(o.name))) {
+          notify(tr("请先添加或回传成片","Attach or return a video first"));
+          return;
+        }
+        if (!/\.srt$/i.test(f.name) || f.size>1000000 || !/\d{2}:\d{2}:\d{2},\d{3} --> \d{2}:\d{2}:\d{2},\d{3}/.test(await f.text())) {
+          notify(tr("请上传有效的 SRT 字幕","Choose a valid SRT file"));
+          return;
+        }
+        await publishFiles(project,[{name:f.name,blob:new Blob([f],{type:"text/plain"})}]);
+        return;
+      }
       const allowed =
         context.type === "audio"
           ? /^audio\/(mpeg|wav|x-wav|mp4|x-m4a|aac|ogg)$/
           : context.type === "shot"
             ? /^(image\/(png|jpeg|webp)|video\/(mp4|webm))$/
             : /^(image\/(png|jpeg|webp)|video\/(mp4|webm)|application\/(pdf|json)|text\/plain)$/;
+      if (context.type==="output" && makerType(project)==="tool") {
+        if (!/\.(html?|zip)$/i.test(f.name) || !f.size || f.size>25*1024*1024) {
+          notify(tr("请上传 HTML 或 ZIP 工具包","Upload an HTML or ZIP tool"));
+          return;
+        }
+        await publishFiles(project,[{name:f.name,blob:new Blob([f],{type:"application/octet-stream"})}]);
+        return;
+      }
+      if (context.type==="output" && makerType(project)==="short") {
+        if (!/^video\/(mp4|webm)$/.test(f.type) || !/\.(mp4|webm)$/i.test(f.name)) {
+          notify(tr("请上传 MP4 或 WebM 成片","Upload MP4 or WebM video"));
+          return;
+        }
+        await publishFiles(project,[{name:f.name,blob:f}]);
+        return;
+      }
       if (!allowed.test(f.type)) throw Error("media");
       const p = project,
         a = await addAsset(f, store);
+      if (!blue && context.type!=="output") p.makerDirty=true;
       if (context.type === "shot") {
         const s = p.shots.find((s) => s.id === context.id);
         s.assetId = a.id;
@@ -1420,6 +1639,7 @@ document.addEventListener("submit", async (e) => {
     notify(tr("请使用 HTTPS 成果链接。", "Use an HTTPS link."));
     return;
   }
+  project.makerDirty=false;
   project.outputs.push({
     id: uid(),
     name: String(d.get("name")).slice(0, 200),
