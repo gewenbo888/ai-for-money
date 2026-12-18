@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>电商商品助手｜制作步骤、交付示例与验收标准 | AI for Money</title>
+<meta name="description" content="跨境店铺上新前，按商品、颜色和尺码整理变体，筛出货号重复、缺图和价格异常的记录。 交付物包括候选商品 CSV、异常明细和核对说明。">
+<link rel="alternate" hreflang="zh-CN" href="https://ai-for-money.psyverse.fun/projects/catalog-audit.html"><link rel="alternate" hreflang="en" href="https://ai-for-money.psyverse.fun/en/projects/catalog-audit.html"><link rel="alternate" hreflang="x-default" href="https://ai-for-money.psyverse.fun/projects/catalog-audit.html"><link rel="canonical" href="https://ai-for-money.psyverse.fun/projects/catalog-audit.html"><link rel="stylesheet" href="/workbench.css">
+<meta property="og:type" content="article"><meta property="og:url" content="https://ai-for-money.psyverse.fun/projects/catalog-audit.html">
+<meta property="og:title" content="电商商品助手｜制作步骤、交付示例与验收标准"><meta property="og:description" content="跨境店铺上新前，按商品、颜色和尺码整理变体，筛出货号重复、缺图和价格异常的记录。 交付物包括候选商品 CSV、异常明细和核对说明。">
+<meta property="og:image" content="https://ai-for-money.psyverse.fun/og.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","url":"https://ai-for-money.psyverse.fun/projects/catalog-audit.html","headline":"电商商品助手｜制作步骤、交付示例与验收标准","description":"跨境店铺上新前，按商品、颜色和尺码整理变体，筛出货号重复、缺图和价格异常的记录。 交付物包括候选商品 CSV、异常明细和核对说明。","inLanguage":"zh-CN","image":"https://ai-for-money.psyverse.fun/og.png","about":"电商商品助手","articleSection":["具体需求","制作步骤","交付示例","验收标准"],"articleBody":"跨境店铺上新前，按商品、颜色和尺码整理变体，筛出货号重复、缺图和价格异常的记录。\n导入 UTF-8 CSV，列名依次为 Product, Color, Size, SKU, Price, Image。下载 ZIP 中的候选表 candidates.csv 和复核表 review.csv。图片能否访问及店铺导入格式需另行核对。\n从商家导出表映射商品、颜色、尺码、SKU、价格和图片六列\n导入单行单变体 CSV，核对币种和小数格式\n检查重复货号与规格组合，向商家确认缺失值\n修正源表后重新运行，交付候选表和待处理清单\n模拟示例：八行模拟商品中，两件黑色上衣共用货号，另有缺图等问题。七行留待确认，一行进入候选表。\n候选行与待处理行合计等于输入行数\n重复组所有成员都已隔离，价格没有被猜测或补写\n图片字段已核查空值，商家已知需另行验证图片和平台导入格式"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://ai-for-money.psyverse.fun/"},{"@type":"ListItem","position":2,"name":"项目目录","item":"https://ai-for-money.psyverse.fun/project-library.html"},{"@type":"ListItem","position":3,"name":"电商商品助手","item":"https://ai-for-money.psyverse.fun/projects/catalog-audit.html"}]}]}</script>
+</head><body><main class="reading project-guide">
+<nav aria-label="当前位置"><a class="brand" href="/">AI for Money</a> / <a href="/project-library.html#catalog-audit">项目目录</a><a class="locale" href="/en/projects/catalog-audit.html" lang="en" hreflang="en">English</a></nav>
+<h1>电商商品助手</h1>
+<p class="scope"><strong>交付物</strong>　候选商品 CSV、异常明细和核对说明</p>
+<section id="need"><h2>具体需求</h2><p>跨境店铺上新前，按商品、颜色和尺码整理变体，筛出货号重复、缺图和价格异常的记录。</p>
+<a class="button primary" href="/start.html?recipe=catalog-audit&amp;lang=zh">开始制作此项目 →</a><small>打开后可修改需求，再创建项目。</small></section>
+<section id="tool"><h2>工具怎么用？</h2><p>导入 UTF-8 CSV，列名依次为 Product, Color, Size, SKU, Price, Image。下载 ZIP 中的候选表 candidates.csv 和复核表 review.csv。图片能否访问及店铺导入格式需另行核对。</p><p>在第三步载入模拟样例或导入脱敏数据。工具在浏览器本地运行，最多处理 1000 条记录。完成自检后自行发送，收到反馈后记录验收和实际收支。</p></section>
+<section id="steps"><h2>制作步骤</h2><ol><li>从商家导出表映射商品、颜色、尺码、SKU、价格和图片六列</li>
+<li>导入单行单变体 CSV，核对币种和小数格式</li>
+<li>检查重复货号与规格组合，向商家确认缺失值</li>
+<li>修正源表后重新运行，交付候选表和待处理清单</li></ol></section>
+<section id="example"><h2>交付示例 <small>模拟样例</small></h2><p>八行模拟商品中，两件黑色上衣共用货号，另有缺图等问题。七行留待确认，一行进入候选表。</p></section>
+<section id="acceptance"><h2>验收标准</h2><ul><li>候选行与待处理行合计等于输入行数</li>
+<li>重复组所有成员都已隔离，价格没有被猜测或补写</li>
+<li>图片字段已核查空值，商家已知需另行验证图片和平台导入格式</li></ul><a class="button primary" href="/start.html?recipe=catalog-audit&amp;lang=zh">开始制作此项目 →</a></section>
+<nav class="guide-links" aria-label="相关项目"><a href="/projects/review-analysis.html">电商评价研究</a> <a href="/projects/print-sample.html">按需印刷项目验证</a><a href="/project-library.html">全部项目 →</a></nav>
+</main></body></html>

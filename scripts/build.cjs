@@ -31,6 +31,7 @@ const files = [
   "creator.js",
   "film-inbox.js",
   "tool-maker.js",
+  "service-tools.js",
   "platform.css",
   "platform-common.js",
   "platform-cloud.js",

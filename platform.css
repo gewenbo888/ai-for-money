@@ -1374,3 +1374,10 @@ html[lang="en"] body.money {
   line-height: 1.5;
   resize: vertical;
 }
+
+.service, .service label, #service-preview { min-width: 0; overflow-wrap: anywhere; }
+.service input, .service textarea { box-sizing: border-box; width: 100%; min-width: 0; }
+.service textarea, .service pre { font: 14px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+.service pre { max-height: 20rem; overflow: auto; }
+#service-preview:not(:empty) { display: grid; gap: 14px; background: #eff6f1; padding: 18px; border-radius: 14px; color: #214532; }
+#service-preview .button { justify-self: start; }

@@ -73,5 +73,5 @@ test("Language sitemaps partition the public URLs without changing the original 
   const zh=locations("sitemap-zh.xml"),en=locations("sitemap-en.xml");
   assert.deepEqual(zh.concat(en),locations("sitemap.xml"));
   assert.deepEqual(en,zh.map(url=>url.replace(base,base+"en/")));
-  assert.equal(new Set([...zh,...en]).size,68);
+  assert.equal(new Set([...zh,...en]).size,74);
 });

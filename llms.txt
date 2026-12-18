@@ -6,7 +6,7 @@
 ## 中文指南
 
 - [首页](https://ai-for-money.psyverse.fun/)
-- [AI 项目目录与交付物清单](https://ai-for-money.psyverse.fun/project-library.html): AI for Money 收录 29 个项目方向。按交付物选择一个可验证的任务，再与使用者确认验收条件。目录不代表在招订单或收益预测。
+- [AI 项目目录与交付物清单](https://ai-for-money.psyverse.fun/project-library.html): AI for Money 收录 32 个项目方向。按交付物选择一个可验证的任务，再与使用者确认验收条件。目录不代表在招订单或收益预测。
 - [如何用 AI 整理一份可核查的研究简报](https://ai-for-money.psyverse.fun/research-brief.html): 交付一份研究简报，读者应能从结论追溯到原始证据。用 AI for Money 整理问题、事实、来源与建议，保存为 Markdown，也可以打印成 PDF。
 - [如何制作并验收一个离线 HTML 小工具](https://ai-for-money.psyverse.fun/offline-tool.html): 在 AI for Money 选择清单去重或文案字数统计，导出可离线打开的 HTML 工具，附上使用说明和测试记录。
 - [如何用蓝果制作品牌短片并交付 SRT 字幕](https://ai-for-money.psyverse.fun/brand-video.html): 从 AI for Money 将短片需求传给蓝果，制作完成后在原项目接收视频和 SRT 字幕。自动恢复需要同一设备、同一浏览器并保留两个站点的数据。
@@ -42,11 +42,14 @@
 - [开源企业文档解析 MCP 接单方案](https://ai-for-money.psyverse.fun/projects/document-parsing.html): 档案团队需要将一批获授权的 PDF 报表转为可检索文件，重点保留表头、行列关系和页码。 本地/自托管 Docling MCP 服务、批量解析脚本与客户交付单页
 - [开源网页抓取与 x402 按次收费 API 方案](https://ai-for-money.psyverse.fun/projects/web-data-api.html): 文档维护者希望把自有站点的更新日志整理为可查询的版本清单，用测试请求验证访问流程。 自托管 Crawl4AI Docker 服务、结构化提取脚本与 x402/0% 抽成交付单页
 - [开源 AI 浏览器自动化与 RPA 替代方案](https://ai-for-money.psyverse.fun/projects/browser-automation.html): 运营团队希望在自有测试后台自动导出周报，遇到登录失效或页面变化时停止并提醒人工处理。 可复现 Python/MCP 自动化脚本、本地 Chrome 运行配置与客户交付单页
+- [电商商品助手](https://ai-for-money.psyverse.fun/projects/catalog-audit.html): 跨境店铺上新前，按商品、颜色和尺码整理变体，筛出货号重复、缺图和价格异常的记录。 候选商品 CSV、异常明细和核对说明 · 导入 UTF-8 CSV，列名依次为 Product, Color, Size, SKU, Price, Image。下载 ZIP 中的候选表 candidates.csv 和复核表 review.csv。图片能否访问及店铺导入格式需另行核对。
+- [企业客户跟进自动化](https://ai-for-money.psyverse.fun/projects/lead-follow-up.html): 服务团队需要把已获联系许可的询盘变成跟进日程，拦截重复、未授权和退订记录，逐条审核回复。 跟进队列、回复草稿、日历提醒和拦截清单 · 导入 CSV，列名依次为 ID, Request, Consent, Date。许可填 yes 才能生成草稿。ZIP 包含 queue.csv、follow-up.ics 和 review.csv。请人工审核发送，无需连接 CRM，也不会自动发信。
+- [AI 应用测试](https://ai-for-money.psyverse.fun/projects/ai-app-qa.html): 对话产品发布前，需要批量对照测试输入、预期关键词、禁用语和真实回复，整理可复测的缺陷。 逐例测试报告、缺陷复测表和结果摘要 · 导入 CSV，列名依次为 ID, Steps, Required, Forbidden, Reply, Severity。多词用 | 分隔。ZIP 包含 results.csv 和 review.csv。按字面匹配已有回复，不调用模型或自动扫描网站。
 
 ## English guides
 
 - [Home](https://ai-for-money.psyverse.fun/en/)
-- [AI project ideas and deliverables](https://ai-for-money.psyverse.fun/en/project-library.html): Explore 29 project ideas in AI for Money. Choose a deliverable and agree on acceptance criteria with the user. These examples are not job listings or income forecasts.
+- [AI project ideas and deliverables](https://ai-for-money.psyverse.fun/en/project-library.html): Explore 32 project ideas in AI for Money. Choose a deliverable and agree on acceptance criteria with the user. These examples are not job listings or income forecasts.
 - [How to write a research brief with verifiable sources](https://ai-for-money.psyverse.fun/en/research-brief.html): Help a reader trace each recommendation to evidence. Use AI for Money to organize the question, findings, sources and next steps, then download Markdown or print to PDF.
 - [How to build and test an offline HTML tool](https://ai-for-money.psyverse.fun/en/offline-tool.html): Choose a list cleaner or character counter in AI for Money. Package an offline HTML file with instructions and test notes that another person can follow.
 - [How to make a brand video in BlueFruit and deliver SRT captions](https://ai-for-money.psyverse.fun/en/brand-video.html): Send a brief from AI for Money to BlueFruit and retrieve the video and SRT captions in the original project. Automatic recovery requires the same device and browser with storage retained for both sites.
@@ -82,6 +85,9 @@
 - [Open-source Docling MCP document pipeline](https://ai-for-money.psyverse.fun/en/projects/document-parsing.html): An archive team wants approved PDF reports converted to searchable files while preserving headers, table cells and page references. Self-hosted Docling MCP service, batch parser script and client checkout page
 - [Self-hosted Crawl4AI & x402 pay-per-call API](https://ai-for-money.psyverse.fun/en/projects/web-data-api.html): A documentation team needs a searchable release list from its own website and a simulated access test. Self-hosted Crawl4AI Docker service, structured extraction script and x402/0%-fee checkout page
 - [Open-source Browser Use RPA & B2B automation](https://ai-for-money.psyverse.fun/en/projects/browser-automation.html): An operations team needs weekly exports from its own test dashboard. The script should stop for human review if login expires or the layout changes. Reproducible Python/MCP automation script, local Chrome CDP config and client checkout page
+- [Ecommerce catalog assistant](https://ai-for-money.psyverse.fun/en/projects/catalog-audit.html): Before a store launches a collection, check variant rows for duplicate SKUs, missing images and malformed prices. Candidate CSV, issue log and review notes · Import a UTF-8 CSV with Product, Color, Size, SKU, Price, Image. Download a ZIP with candidates.csv and review.csv. Image availability and store-specific imports need separate checks.
+- [Business lead follow-up automation](https://ai-for-money.psyverse.fun/en/projects/lead-follow-up.html): Turn opted-in inquiries into a follow-up schedule with draft replies. Hold duplicates, missing consent and opt-outs for review. Follow-up queue, reply drafts, calendar reminders and hold list · Import ID, Request, Consent, Date as CSV. Only yes authorizes a draft. Download queue.csv, follow-up.ics and review.csv in a ZIP. Review before sending. No CRM connection or automatic messages.
+- [AI application testing](https://ai-for-money.psyverse.fun/en/projects/ai-app-qa.html): Check recorded assistant responses against required and forbidden phrases before release and build a reproducible regression report. Case results, defect retest sheet and summary · Import ID, Steps, Required, Forbidden, Reply, Severity as CSV. Separate phrases with |. Download results.csv and review.csv in a ZIP. Checks use literal phrases on supplied replies. No model calls or automated site scans.
 
 ## Project data / 项目资料
 

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>企业客户跟进自动化｜制作步骤、交付示例与验收标准 | AI for Money</title>
+<meta name="description" content="服务团队需要把已获联系许可的询盘变成跟进日程，拦截重复、未授权和退订记录，逐条审核回复。 交付物包括跟进队列、回复草稿、日历提醒和拦截清单。">
+<link rel="alternate" hreflang="zh-CN" href="https://ai-for-money.psyverse.fun/projects/lead-follow-up.html"><link rel="alternate" hreflang="en" href="https://ai-for-money.psyverse.fun/en/projects/lead-follow-up.html"><link rel="alternate" hreflang="x-default" href="https://ai-for-money.psyverse.fun/projects/lead-follow-up.html"><link rel="canonical" href="https://ai-for-money.psyverse.fun/projects/lead-follow-up.html"><link rel="stylesheet" href="/workbench.css">
+<meta property="og:type" content="article"><meta property="og:url" content="https://ai-for-money.psyverse.fun/projects/lead-follow-up.html">
+<meta property="og:title" content="企业客户跟进自动化｜制作步骤、交付示例与验收标准"><meta property="og:description" content="服务团队需要把已获联系许可的询盘变成跟进日程，拦截重复、未授权和退订记录，逐条审核回复。 交付物包括跟进队列、回复草稿、日历提醒和拦截清单。">
+<meta property="og:image" content="https://ai-for-money.psyverse.fun/og.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","url":"https://ai-for-money.psyverse.fun/projects/lead-follow-up.html","headline":"企业客户跟进自动化｜制作步骤、交付示例与验收标准","description":"服务团队需要把已获联系许可的询盘变成跟进日程，拦截重复、未授权和退订记录，逐条审核回复。 交付物包括跟进队列、回复草稿、日历提醒和拦截清单。","inLanguage":"zh-CN","image":"https://ai-for-money.psyverse.fun/og.png","about":"企业客户跟进自动化","articleSection":["具体需求","制作步骤","交付示例","验收标准"],"articleBody":"服务团队需要把已获联系许可的询盘变成跟进日程，拦截重复、未授权和退订记录，逐条审核回复。\n导入 CSV，列名依次为 ID, Request, Consent, Date。许可填 yes 才能生成草稿。ZIP 包含 queue.csv、follow-up.ics 和 review.csv。请人工审核发送，无需连接 CRM，也不会自动发信。\n用代号整理询盘、需求、联系许可和下次跟进日期\n导入 CSV，用重复代号和退订样例测试拦截\n逐条复核日期和草稿，确认联系人授权仍有效\n将 ICS 导入测试日历，交付队列并说明人工发送流程\n模拟示例：模拟询盘 L01 咨询试用，生成一条日历提醒和回复草稿。L02 已退订，不加入日程。\n只有明确允许联系且日期有效的唯一代号进入队列\n重复与退订记录无提醒、无草稿，原因可查\n日历事件数量与队列一致，草稿未经审核不会发出"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://ai-for-money.psyverse.fun/"},{"@type":"ListItem","position":2,"name":"项目目录","item":"https://ai-for-money.psyverse.fun/project-library.html"},{"@type":"ListItem","position":3,"name":"企业客户跟进自动化","item":"https://ai-for-money.psyverse.fun/projects/lead-follow-up.html"}]}]}</script>
+</head><body><main class="reading project-guide">
+<nav aria-label="当前位置"><a class="brand" href="/">AI for Money</a> / <a href="/project-library.html#lead-follow-up">项目目录</a><a class="locale" href="/en/projects/lead-follow-up.html" lang="en" hreflang="en">English</a></nav>
+<h1>企业客户跟进自动化</h1>
+<p class="scope"><strong>交付物</strong>　跟进队列、回复草稿、日历提醒和拦截清单</p>
+<section id="need"><h2>具体需求</h2><p>服务团队需要把已获联系许可的询盘变成跟进日程，拦截重复、未授权和退订记录，逐条审核回复。</p>
+<a class="button primary" href="/start.html?recipe=lead-follow-up&amp;lang=zh">开始制作此项目 →</a><small>打开后可修改需求，再创建项目。</small></section>
+<section id="tool"><h2>工具怎么用？</h2><p>导入 CSV，列名依次为 ID, Request, Consent, Date。许可填 yes 才能生成草稿。ZIP 包含 queue.csv、follow-up.ics 和 review.csv。请人工审核发送，无需连接 CRM，也不会自动发信。</p><p>在第三步载入模拟样例或导入脱敏数据。工具在浏览器本地运行，最多处理 1000 条记录。完成自检后自行发送，收到反馈后记录验收和实际收支。</p></section>
+<section id="steps"><h2>制作步骤</h2><ol><li>用代号整理询盘、需求、联系许可和下次跟进日期</li>
+<li>导入 CSV，用重复代号和退订样例测试拦截</li>
+<li>逐条复核日期和草稿，确认联系人授权仍有效</li>
+<li>将 ICS 导入测试日历，交付队列并说明人工发送流程</li></ol></section>
+<section id="example"><h2>交付示例 <small>模拟样例</small></h2><p>模拟询盘 L01 咨询试用，生成一条日历提醒和回复草稿。L02 已退订，不加入日程。</p></section>
+<section id="acceptance"><h2>验收标准</h2><ul><li>只有明确允许联系且日期有效的唯一代号进入队列</li>
+<li>重复与退订记录无提醒、无草稿，原因可查</li>
+<li>日历事件数量与队列一致，草稿未经审核不会发出</li></ul><a class="button primary" href="/start.html?recipe=lead-follow-up&amp;lang=zh">开始制作此项目 →</a></section>
+<nav class="guide-links" aria-label="相关项目"><a href="/projects/readonly-market-api.html">交易工具接口研究</a> <a href="/projects/review-analysis.html">电商评价研究</a><a href="/project-library.html">全部项目 →</a></nav>
+</main></body></html>

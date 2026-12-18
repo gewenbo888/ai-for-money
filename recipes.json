@@ -1361,5 +1361,143 @@
       "无数据与登录失效有不同结果",
       "运行说明可复现且不保存账号凭据"
     ]
+  },
+  {
+    "id": "catalog-audit",
+    "title": "电商商品助手",
+    "category": "other",
+    "description": "跨境店铺上新前，按商品、颜色和尺码整理变体，筛出货号重复、缺图和价格异常的记录。",
+    "deliverable": "候选商品 CSV、异常明细和核对说明",
+    "tags": [
+      "SKU",
+      "CSV",
+      "Shopify"
+    ],
+    "reference": "https://ai-for-money.psyverse.fun/projects/catalog-audit.html",
+    "verification": "本地 CSV 工具",
+    "steps": [
+      "从商家导出表映射商品、颜色、尺码、SKU、价格和图片六列",
+      "导入单行单变体 CSV，核对币种和小数格式",
+      "检查重复货号与规格组合，向商家确认缺失值",
+      "修正源表后重新运行，交付候选表和待处理清单"
+    ],
+    "checks": [
+      "候选行与待处理行合计等于输入行数",
+      "重复组所有成员都已隔离，价格没有被猜测或补写",
+      "图片字段已核查空值，商家已知需另行验证图片和平台导入格式"
+    ],
+    "type": "ecommerce",
+    "difficulty": "no-code",
+    "currencies": [
+      "usd",
+      "cny"
+    ],
+    "model": "once",
+    "searchTags": [
+      "SKU",
+      "CSV",
+      "Shopify"
+    ],
+    "slug": "catalog-audit",
+    "need": "跨境店铺上新前，按商品、颜色和尺码整理变体，筛出货号重复、缺图和价格异常的记录。",
+    "example": "八行模拟商品中，两件黑色上衣共用货号，另有缺图等问题。七行留待确认，一行进入候选表。",
+    "acceptance": [
+      "候选行与待处理行合计等于输入行数",
+      "重复组所有成员都已隔离，价格没有被猜测或补写",
+      "图片字段已核查空值，商家已知需另行验证图片和平台导入格式"
+    ],
+    "toolGuide": "导入 UTF-8 CSV，列名依次为 Product, Color, Size, SKU, Price, Image。下载 ZIP 中的候选表 candidates.csv 和复核表 review.csv。图片能否访问及店铺导入格式需另行核对。"
+  },
+  {
+    "id": "lead-follow-up",
+    "title": "企业客户跟进自动化",
+    "category": "other",
+    "description": "服务团队需要把已获联系许可的询盘变成跟进日程，拦截重复、未授权和退订记录，逐条审核回复。",
+    "deliverable": "跟进队列、回复草稿、日历提醒和拦截清单",
+    "tags": [
+      "CRM",
+      "CSV",
+      "iCalendar"
+    ],
+    "reference": "https://ai-for-money.psyverse.fun/projects/lead-follow-up.html",
+    "verification": "本地 CSV 工具",
+    "steps": [
+      "用代号整理询盘、需求、联系许可和下次跟进日期",
+      "导入 CSV，用重复代号和退订样例测试拦截",
+      "逐条复核日期和草稿，确认联系人授权仍有效",
+      "将 ICS 导入测试日历，交付队列并说明人工发送流程"
+    ],
+    "checks": [
+      "只有明确允许联系且日期有效的唯一代号进入队列",
+      "重复与退订记录无提醒、无草稿，原因可查",
+      "日历事件数量与队列一致，草稿未经审核不会发出"
+    ],
+    "type": "consulting",
+    "difficulty": "no-code",
+    "currencies": [
+      "usd",
+      "cny"
+    ],
+    "model": "once",
+    "searchTags": [
+      "CRM",
+      "CSV",
+      "iCalendar"
+    ],
+    "slug": "lead-follow-up",
+    "need": "服务团队需要把已获联系许可的询盘变成跟进日程，拦截重复、未授权和退订记录，逐条审核回复。",
+    "example": "模拟询盘 L01 咨询试用，生成一条日历提醒和回复草稿。L02 已退订，不加入日程。",
+    "acceptance": [
+      "只有明确允许联系且日期有效的唯一代号进入队列",
+      "重复与退订记录无提醒、无草稿，原因可查",
+      "日历事件数量与队列一致，草稿未经审核不会发出"
+    ],
+    "toolGuide": "导入 CSV，列名依次为 ID, Request, Consent, Date。许可填 yes 才能生成草稿。ZIP 包含 queue.csv、follow-up.ics 和 review.csv。请人工审核发送，无需连接 CRM，也不会自动发信。"
+  },
+  {
+    "id": "ai-app-qa",
+    "title": "AI 应用测试",
+    "category": "tech",
+    "description": "对话产品发布前，需要批量对照测试输入、预期关键词、禁用语和真实回复，整理可复测的缺陷。",
+    "deliverable": "逐例测试报告、缺陷复测表和结果摘要",
+    "tags": [
+      "QA",
+      "LLM",
+      "CSV"
+    ],
+    "reference": "https://ai-for-money.psyverse.fun/projects/ai-app-qa.html",
+    "verification": "本地 CSV 工具",
+    "steps": [
+      "确定测试版本、设备与复现步骤，为每例分配唯一编号",
+      "在授权测试环境运行用例，粘贴脱敏回复和匹配规则",
+      "核对漏答、禁用语及空回复，人工复核语义和严重程度",
+      "替换修复后的回复再次运行，比较同一编号的两次报告"
+    ],
+    "checks": [
+      "每个编号都能追溯到操作步骤和原始回复",
+      "空回复、缺词与禁用语均可复现，规则通过仍需人工复核",
+      "缺陷按严重程度记录，复测可按编号与旧版对照"
+    ],
+    "type": "dev",
+    "difficulty": "no-code",
+    "currencies": [
+      "usd",
+      "cny"
+    ],
+    "model": "once",
+    "searchTags": [
+      "QA",
+      "LLM",
+      "CSV"
+    ],
+    "slug": "ai-app-qa",
+    "need": "对话产品发布前，需要批量对照测试输入、预期关键词、禁用语和真实回复，整理可复测的缺陷。",
+    "example": "退款助手应提示提供订单号，却声称保证退款。报告同时标出缺词和禁用语，并保留复现步骤。",
+    "acceptance": [
+      "每个编号都能追溯到操作步骤和原始回复",
+      "空回复、缺词与禁用语均可复现，规则通过仍需人工复核",
+      "缺陷按严重程度记录，复测可按编号与旧版对照"
+    ],
+    "toolGuide": "导入 CSV，列名依次为 ID, Steps, Required, Forbidden, Reply, Severity。多词用 | 分隔。ZIP 包含 results.csv 和 review.csv。按字面匹配已有回复，不调用模型或自动扫描网站。"
   }
 ]

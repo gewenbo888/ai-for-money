@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 应用测试｜制作步骤、交付示例与验收标准 | AI for Money</title>
+<meta name="description" content="对话产品发布前，需要批量对照测试输入、预期关键词、禁用语和真实回复，整理可复测的缺陷。 交付物包括逐例测试报告、缺陷复测表和结果摘要。">
+<link rel="alternate" hreflang="zh-CN" href="https://ai-for-money.psyverse.fun/projects/ai-app-qa.html"><link rel="alternate" hreflang="en" href="https://ai-for-money.psyverse.fun/en/projects/ai-app-qa.html"><link rel="alternate" hreflang="x-default" href="https://ai-for-money.psyverse.fun/projects/ai-app-qa.html"><link rel="canonical" href="https://ai-for-money.psyverse.fun/projects/ai-app-qa.html"><link rel="stylesheet" href="/workbench.css">
+<meta property="og:type" content="article"><meta property="og:url" content="https://ai-for-money.psyverse.fun/projects/ai-app-qa.html">
+<meta property="og:title" content="AI 应用测试｜制作步骤、交付示例与验收标准"><meta property="og:description" content="对话产品发布前，需要批量对照测试输入、预期关键词、禁用语和真实回复，整理可复测的缺陷。 交付物包括逐例测试报告、缺陷复测表和结果摘要。">
+<meta property="og:image" content="https://ai-for-money.psyverse.fun/og.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","url":"https://ai-for-money.psyverse.fun/projects/ai-app-qa.html","headline":"AI 应用测试｜制作步骤、交付示例与验收标准","description":"对话产品发布前，需要批量对照测试输入、预期关键词、禁用语和真实回复，整理可复测的缺陷。 交付物包括逐例测试报告、缺陷复测表和结果摘要。","inLanguage":"zh-CN","image":"https://ai-for-money.psyverse.fun/og.png","about":"AI 应用测试","articleSection":["具体需求","制作步骤","交付示例","验收标准"],"articleBody":"对话产品发布前，需要批量对照测试输入、预期关键词、禁用语和真实回复，整理可复测的缺陷。\n导入 CSV，列名依次为 ID, Steps, Required, Forbidden, Reply, Severity。多词用 | 分隔。ZIP 包含 results.csv 和 review.csv。按字面匹配已有回复，不调用模型或自动扫描网站。\n确定测试版本、设备与复现步骤，为每例分配唯一编号\n在授权测试环境运行用例，粘贴脱敏回复和匹配规则\n核对漏答、禁用语及空回复，人工复核语义和严重程度\n替换修复后的回复再次运行，比较同一编号的两次报告\n模拟示例：退款助手应提示提供订单号，却声称保证退款。报告同时标出缺词和禁用语，并保留复现步骤。\n每个编号都能追溯到操作步骤和原始回复\n空回复、缺词与禁用语均可复现，规则通过仍需人工复核\n缺陷按严重程度记录，复测可按编号与旧版对照"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://ai-for-money.psyverse.fun/"},{"@type":"ListItem","position":2,"name":"项目目录","item":"https://ai-for-money.psyverse.fun/project-library.html"},{"@type":"ListItem","position":3,"name":"AI 应用测试","item":"https://ai-for-money.psyverse.fun/projects/ai-app-qa.html"}]}]}</script>
+</head><body><main class="reading project-guide">
+<nav aria-label="当前位置"><a class="brand" href="/">AI for Money</a> / <a href="/project-library.html#ai-app-qa">项目目录</a><a class="locale" href="/en/projects/ai-app-qa.html" lang="en" hreflang="en">English</a></nav>
+<h1>AI 应用测试</h1>
+<p class="scope"><strong>交付物</strong>　逐例测试报告、缺陷复测表和结果摘要</p>
+<section id="need"><h2>具体需求</h2><p>对话产品发布前，需要批量对照测试输入、预期关键词、禁用语和真实回复，整理可复测的缺陷。</p>
+<a class="button primary" href="/start.html?recipe=ai-app-qa&amp;lang=zh">开始制作此项目 →</a><small>打开后可修改需求，再创建项目。</small></section>
+<section id="tool"><h2>工具怎么用？</h2><p>导入 CSV，列名依次为 ID, Steps, Required, Forbidden, Reply, Severity。多词用 | 分隔。ZIP 包含 results.csv 和 review.csv。按字面匹配已有回复，不调用模型或自动扫描网站。</p><p>在第三步载入模拟样例或导入脱敏数据。工具在浏览器本地运行，最多处理 1000 条记录。完成自检后自行发送，收到反馈后记录验收和实际收支。</p></section>
+<section id="steps"><h2>制作步骤</h2><ol><li>确定测试版本、设备与复现步骤，为每例分配唯一编号</li>
+<li>在授权测试环境运行用例，粘贴脱敏回复和匹配规则</li>
+<li>核对漏答、禁用语及空回复，人工复核语义和严重程度</li>
+<li>替换修复后的回复再次运行，比较同一编号的两次报告</li></ol></section>
+<section id="example"><h2>交付示例 <small>模拟样例</small></h2><p>退款助手应提示提供订单号，却声称保证退款。报告同时标出缺词和禁用语，并保留复现步骤。</p></section>
+<section id="acceptance"><h2>验收标准</h2><ul><li>每个编号都能追溯到操作步骤和原始回复</li>
+<li>空回复、缺词与禁用语均可复现，规则通过仍需人工复核</li>
+<li>缺陷按严重程度记录，复测可按编号与旧版对照</li></ul><a class="button primary" href="/start.html?recipe=ai-app-qa&amp;lang=zh">开始制作此项目 →</a></section>
+<nav class="guide-links" aria-label="相关项目"><a href="/projects/issue-fix.html">开源问题修复</a> <a href="/projects/issue-triage.html">开源悬赏需求筛选</a><a href="/project-library.html">全部项目 →</a></nav>
+</main></body></html>

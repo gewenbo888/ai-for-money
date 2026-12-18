@@ -13,6 +13,7 @@ import {
   safeURL,
   readiness, reopen, markSent,
 } from "./workspace-core.js";
+import {services, template, analyze, preview, bundle, servicePanel} from "./service-tools.js";
 import { tools, buildTool } from "./tool-maker.js";
 import { renderVideo } from "./workspace-render.js";
 import {
@@ -236,7 +237,7 @@ function startPanel() {
       <a href="${link("/start.html")}">${tr("选择其他方向","Other templates")}</a></aside></div>`;
   }
   if (!blue && (recipe || project)) {
-    const tool = chosen==="tool";
+    const tool = chosen==="tool" && !services.has(project?.recipeId || recipe?.id);
     return `<div class="wizard-columns"><div>
       <div class="wizard-heading"><h1>${esc(project?.title || recipe.title)}</h1><p>${tr("交付物","Deliverable")} · ${esc(project?.scope || recipe?.deliverable || tasks()[chosen]?.output)}</p></div>
       ${input("goal",idea,{area:true,label:tr("这次要解决的问题","What problem will you solve?")})}
@@ -280,7 +281,8 @@ function planPanel() {
   const items = blue
     ? project.shots.filter((x) => !x.archived)
     : project.tasks.filter((x) => !x.archived);
-  return `${receivedFilmLink()}<div class="wizard-heading"><h1>${tr(blue ? "把故事，拆成看得见的镜头。" : "把目标，变成能完成的任务。", blue ? "Shape the story into shots." : "Turn the goal into clear tasks.")}</h1><p>${tr("直接修改下面的草稿。已有内容会随时保存。", "Edit the draft below. Your changes are saved as you go.")}</p></div><div class="wizard-actions">${!blue&&chosen==="tool"?techLink():""}<button class="button" data-action="ai-plan">${tr(blue ? "用 AI 帮我拆分镜" : "用 AI 完善计划", blue ? "Plan shots with AI" : "Refine plan with AI")}</button>${blue ? `<button class="text-button" data-action="add-shot">${icon("plus")}${tr("添加镜头", "Add shot")}</button>` : ""}</div><div class="wizard-plan">${items.map((s, i) => (blue ? `<article class="wizard-card" data-id="${s.id}"><div class="wizard-card-head"><b>${String(i + 1).padStart(2, "0")}</b><label class="sr-only" for="title-${s.id}">${tr("镜头名称", "Shot name")}</label><input id="title-${s.id}" data-shot="title" data-id="${s.id}" value="${esc(s.title)}" maxlength="200"></div><div class="grid"><label class="wide">${tr("画面描述", "Visual description")}<textarea data-shot="description" data-id="${s.id}" maxlength="3000">${esc(s.description)}</textarea></label><label>${tr("画面字幕", "Caption")}<textarea data-shot="narration" data-id="${s.id}" maxlength="350">${esc(s.narration)}</textarea></label><label>${tr("秒数", "Seconds")}<input data-shot="duration" data-id="${s.id}" type="number" min="0.5" max="30" step="0.5" value="${s.duration}"></label></div><button class="text-button" data-action="remove-shot" data-id="${s.id}" ${items.length < 2 ? "disabled" : ""}>${tr("移除镜头", "Remove shot")}</button></article>` : `<article class="wizard-card"><label>${tr("任务", "Task")} ${i + 1}<textarea rows="3" data-task="title" data-id="${s.id}" maxlength="300">${esc(s.title)}</textarea></label><label>${tr("完成记录或证据", "Completion notes or evidence")}<textarea data-task="evidence" data-id="${s.id}" maxlength="3000">${esc(s.evidence)}</textarea></label><label class="check"><input type="checkbox" data-task-done="${s.id}" ${s.status === "done" ? "checked" : ""}>${tr("这一步已完成", "This task is complete")}</label></article>`)).join("")}</div>${actions()}`;
+  const runTool=services.has(project.recipeId)?`<button class="button primary" data-action="next">${tr("打开工具，完成后再勾选任务","Open tool and confirm tasks afterward")}</button>`:"";
+  return `${receivedFilmLink()}<div class="wizard-heading"><h1>${tr(blue ? "把故事，拆成看得见的镜头。" : "把目标，变成能完成的任务。", blue ? "Shape the story into shots." : "Turn the goal into clear tasks.")}</h1><p>${tr("直接修改下面的草稿。已有内容会随时保存。", "Edit the draft below. Your changes are saved as you go.")}</p></div><div class="wizard-actions">${runTool}${!blue&&chosen==="tool"&&!services.has(project.recipeId)?techLink():""}<button class="button" data-action="ai-plan">${tr(blue ? "用 AI 帮我拆分镜" : "用 AI 完善计划", blue ? "Plan shots with AI" : "Refine plan with AI")}</button>${blue ? `<button class="text-button" data-action="add-shot">${icon("plus")}${tr("添加镜头", "Add shot")}</button>` : ""}</div><div class="wizard-plan">${items.map((s, i) => (blue ? `<article class="wizard-card" data-id="${s.id}"><div class="wizard-card-head"><b>${String(i + 1).padStart(2, "0")}</b><label class="sr-only" for="title-${s.id}">${tr("镜头名称", "Shot name")}</label><input id="title-${s.id}" data-shot="title" data-id="${s.id}" value="${esc(s.title)}" maxlength="200"></div><div class="grid"><label class="wide">${tr("画面描述", "Visual description")}<textarea data-shot="description" data-id="${s.id}" maxlength="3000">${esc(s.description)}</textarea></label><label>${tr("画面字幕", "Caption")}<textarea data-shot="narration" data-id="${s.id}" maxlength="350">${esc(s.narration)}</textarea></label><label>${tr("秒数", "Seconds")}<input data-shot="duration" data-id="${s.id}" type="number" min="0.5" max="30" step="0.5" value="${s.duration}"></label></div><button class="text-button" data-action="remove-shot" data-id="${s.id}" ${items.length < 2 ? "disabled" : ""}>${tr("移除镜头", "Remove shot")}</button></article>` : `<article class="wizard-card"><label>${tr("任务", "Task")} ${i + 1}<textarea rows="3" data-task="title" data-id="${s.id}" maxlength="300">${esc(s.title)}</textarea></label><label>${tr("完成记录或证据", "Completion notes or evidence")}<textarea data-task="evidence" data-id="${s.id}" maxlength="3000">${esc(s.evidence)}</textarea></label><label class="check"><input type="checkbox" data-task-done="${s.id}" ${s.status === "done" ? "checked" : ""}>${tr("这一步已完成", "This task is complete")}</label></article>`)).join("")}</div>${actions()}`;
 }
 function briefSections() {
   return [
@@ -361,6 +363,7 @@ function deliveryPanel() {
     <p>${sent ? (project.acceptedAt ? tr("已记录客户验收","Acceptance recorded") : tr("已交付 · 待确认验收","Delivered · awaiting acceptance")) : project.phase==="ready" ? tr("已自检 · 待发送","Checked · ready to send") : tr("请核对成果与验收标准","Review outputs and checks")}</p>
     ${project.firstDeliveredAt ? `<small>${tr("首次交付","First delivery")} · ${esc(new Date(project.firstDeliveredAt).toLocaleString(lang))}</small>` : ""}
     ${results.map(o=>o.url ? `<a href="${esc(safeURL(o.url))}" target="_blank" rel="noopener noreferrer">${esc(o.name)} ↗</a>` : `<button class="text-button" data-action="download-output" data-id="${esc(o.id)}">↓ ${esc(o.name)}</button>`).join("")}
+    ${services.has(project.recipeId)&&project.tasks.some(t=>!t.archived&&t.status!=="done")?`<button class="button" data-step="1">${tr("返回确认已完成的任务","Return to confirm completed tasks")}</button>`:""}
     <p>${tr("已收款","Received")} ${total(true)} · ${tr("支出与退款","Costs and refunds")} ${total(false)}</p>
     <div class="wizard-actions"><a class="button" href="${ledger("expense")}">${tr("记录成本","Log cost")}</a><a class="button" href="${ledger("income")}">${tr("记录收款","Log payment")}</a></div>
     <small>${tr("暂未收款可跳过。只记录实际发生的金额。","Skip if unpaid. Record actual amounts only.")}</small>
@@ -432,6 +435,11 @@ async function publishFiles(p,files) {
     records.push({id:uid(),name,assetId,url:"",created,archived:false});
   }
   const updated=structuredClone(p);
+  if (services.has(p.recipeId)) {
+    for (const old of updated.outputs) {
+      if (old.name.startsWith(p.recipeId+"-v") && old.assetId) old.archived=true;
+    }
+  }
   updated.outputs.push(...records);
   if (makerType(p)==="tool" && p.title===tasks().tool.title && p.toolTitle?.trim()) {
     updated.title=p.toolTitle.trim();
@@ -539,7 +547,7 @@ async function renderFilmPair() {
 
 function mediaPanel() {
   const maker=makerType(project);
-  const editor=maker==="tool"?toolPanel():maker==="short"?filmPanel():"";
+  const editor=!blue && services.has(project.recipeId)?servicePanel(project,tr):maker==="tool"?toolPanel():maker==="short"?filmPanel():"";
   const writing = !blue && chosen==="research" && !project.recipeId;
   return `${editor ? editor : writing ? `<div class="wizard-heading"><h1>${tr("整理证据，写下结论。","Turn evidence into a brief.")}</h1><p>${tr("保存简报后即可下载。已有文档也可以在下方上传或添加链接。","Save to download, or attach an existing document below.")}</p></div>` : `<div class="wizard-heading"><h1>${tr(blue ? "给每个镜头，配上画面与声音。" : "把做出的成果，放进这个项目。", blue ? "Add the visuals and sound." : "Keep the result with your project.")}</h1><p>${blue ? tr("上传图片或短视频。示例素材可以直接使用，也可以替换。", "Upload images or video clips. Keep the example assets or replace them.") : tr("可以上传文件，或保存一个可访问的成果链接。", "Upload a file or save an accessible link.")}</p></div>`}${
     blue
@@ -1239,6 +1247,24 @@ document.addEventListener("click", async (e) => {
     const a = b.dataset.action;
     if (!a || (working && a !== "cancel-render")) return;
     switch (a) {
+      case "service-template":
+        download(new Blob(["\uFEFF",template(project.recipeId,tr)],{type:"text/csv"}),project.recipeId+".csv");
+        break;
+      case "service-example":
+        if (project.serviceCSV && !confirm(tr("用模拟数据替换当前表格？","Replace current data with the sample?"))) return;
+        $("#service-data").value=template(project.recipeId,tr);
+        $("#service-data").dispatchEvent(new Event("input",{bubbles:true}));
+        break;
+      case "service-save": {
+        const p=project;
+        setBusy(true);
+        try {
+          const {files}=analyze(p.recipeId,p.serviceCSV,tr,p.id);
+          const blob=await bundle(files);
+          await publishFiles(p,[{name:p.recipeId+"-v"+(p.outputs.length+1)+".zip",blob}]);
+        } finally {setBusy(false)}
+        break;
+      }
       case "next":
         if (!step) {
           setBusy(true);
@@ -1434,6 +1460,10 @@ document.addEventListener("click", async (e) => {
         break;
       case "review":
       case "complete":
+        if (services.has(project.recipeId) && project.makerDirty) {
+          notify(tr("请返回制作成果，保存最新交付包。","Save the latest delivery ZIP before review."));
+          return;
+        }
         if (readiness(project).includes("output") && ["short","tool"].includes(makerType(project))) {
           notify(chosen==="short"?tr("请生成成片和字幕，或提供完整成果链接。","Render video and captions or provide a complete link."):tr("请保存最新工具包或提供试用链接。","Save the current tool or add a demo link."));
           return;
@@ -1458,8 +1488,33 @@ document.addEventListener("click", async (e) => {
     fail(err);
   }
 });
+let pendingDraft=0;
+window.addEventListener("beforeunload",event=>{
+  if (!pendingDraft) return;
+  event.preventDefault();
+  event.returnValue=true;
+});
 document.addEventListener("input", (e) => {
   const el = e.target;
+  if (el.id==="service-data") {
+    project.serviceCSV=el.value;
+    project.makerDirty=true;
+    project.checks.forEach(c=>c.done=false);
+    $("#service-preview").innerHTML=preview(project,tr);
+    const status=$("#service-status");
+    const revision=++pendingDraft;
+    status.textContent=tr("正在保存，请稍候…","Saving draft…");
+    save().then(()=>{
+      if (pendingDraft!==revision) return;
+      pendingDraft=0;
+      status.textContent=tr("已保存到本浏览器","Saved in this browser");
+      status.dataset.saved="yes";
+    }).catch(()=>{
+      status.textContent=tr("保存失败，请先复制表格。","Save failed. Copy the table before leaving.");
+    });
+    delete status.dataset.saved;
+    return;
+  }
   if (el.form?.id === "output-link-form") {
     outputDraft[el.name] = el.value;
     return;
@@ -1513,6 +1568,21 @@ document.addEventListener("change", async (e) => {
       chosen=el.value;
       render();
       $("#client-template").focus();
+      return;
+    }
+    if (el.id==="service-file" && el.files[0]) {
+      const file=el.files[0], field=$("#service-data");
+      el.value="";
+      if(file.size>800000) throw Error("size");
+      const data=await file.text();
+      if(!field.isConnected) return;
+      if(data.length>200000 || data.includes("\uFFFD") || !data.trim()){
+        notify(tr("请使用非空 UTF-8 CSV，最多 20 万字符。","Use nonempty UTF-8 CSV up to 200,000 characters."));
+        return;
+      }
+      if(field.value && !confirm(tr("替换当前表格？","Replace current data?"))) return;
+      field.value=data;
+      field.dispatchEvent(new Event("input",{bubbles:true}));
       return;
     }
     if (el.id === "owner-file" && el.files[0]) {
@@ -1606,7 +1676,7 @@ document.addEventListener("submit", async (e) => {
     notify(tr("请使用 HTTPS 成果链接。", "Use an HTTPS link."));
     return;
   }
-  project.makerDirty=false;
+  if (!services.has(project.recipeId)) project.makerDirty=false;
   project.outputs.push({
     id: uid(),
     name: String(d.get("name")).slice(0, 200),

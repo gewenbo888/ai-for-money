@@ -95,7 +95,7 @@ ${pages.map(p=>`- [${p.title}](${url(p)}): ${p.summary}`).join("\n")}
 
 ## ${en?"English project briefs and examples":"项目详情（模拟需求与交付示例）"}
 
-${recipes.map(r=>`- [${r.title}](${base}${link(r)}): ${r.need} ${r.deliverable}`).join("\n")}`);
+${recipes.map(r=>`- [${r.title}](${base}${link(r)}): ${r.need} ${r.deliverable}${r.toolGuide?" · "+r.toolGuide:""}`).join("\n")}`);
   }
   function writeMap(name, entries) {
     fs.writeFileSync(path.join(dir,name), `<?xml version="1.0" encoding="UTF-8"?>

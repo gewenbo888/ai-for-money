@@ -1358,5 +1358,143 @@
       "Empty reports and expired sessions produce distinct outcomes",
       "The instructions reproduce the run without saving credentials"
     ]
+  },
+  {
+    "id": "catalog-audit",
+    "title": "Ecommerce catalog assistant",
+    "category": "other",
+    "description": "Before a store launches a collection, check variant rows for duplicate SKUs, missing images and malformed prices.",
+    "deliverable": "Candidate CSV, issue log and review notes",
+    "tags": [
+      "SKU",
+      "CSV",
+      "Shopify"
+    ],
+    "reference": "https://ai-for-money.psyverse.fun/en/projects/catalog-audit.html",
+    "verification": "Local CSV tool",
+    "steps": [
+      "Map product, color, size, SKU, price and image fields from the store export",
+      "Import one variant per row and confirm currency and decimal format",
+      "Review duplicate SKUs and option combinations with the merchant",
+      "Rerun corrected data and hand over candidates and exceptions"
+    ],
+    "checks": [
+      "Candidates and flagged rows account for every input row",
+      "All duplicate members are held and no prices were guessed",
+      "Empty image fields were checked and the merchant knows to verify images and map store fields separately"
+    ],
+    "type": "ecommerce",
+    "difficulty": "no-code",
+    "currencies": [
+      "usd",
+      "cny"
+    ],
+    "model": "once",
+    "searchTags": [
+      "SKU",
+      "CSV",
+      "Shopify"
+    ],
+    "slug": "catalog-audit",
+    "need": "Before a store launches a collection, check variant rows for duplicate SKUs, missing images and malformed prices.",
+    "example": "In eight sample rows, two black shirts share a SKU. With other issues included, seven rows need review and one is a candidate.",
+    "acceptance": [
+      "Candidates and flagged rows account for every input row",
+      "All duplicate members are held and no prices were guessed",
+      "Empty image fields were checked and the merchant knows to verify images and map store fields separately"
+    ],
+    "toolGuide": "Import a UTF-8 CSV with Product, Color, Size, SKU, Price, Image. Download a ZIP with candidates.csv and review.csv. Image availability and store-specific imports need separate checks."
+  },
+  {
+    "id": "lead-follow-up",
+    "title": "Business lead follow-up automation",
+    "category": "other",
+    "description": "Turn opted-in inquiries into a follow-up schedule with draft replies. Hold duplicates, missing consent and opt-outs for review.",
+    "deliverable": "Follow-up queue, reply drafts, calendar reminders and hold list",
+    "tags": [
+      "CRM",
+      "CSV",
+      "iCalendar"
+    ],
+    "reference": "https://ai-for-money.psyverse.fun/en/projects/lead-follow-up.html",
+    "verification": "Local CSV tool",
+    "steps": [
+      "Prepare aliases, requests, contact permission and next contact dates",
+      "Import CSV and test duplicate IDs and opt-outs",
+      "Review dates and draft wording and reconfirm permission",
+      "Import ICS into a test calendar and explain manual sending at handover"
+    ],
+    "checks": [
+      "Only unique IDs with explicit permission and valid dates enter the queue",
+      "Duplicates and opt-outs have reasons and no drafts or reminders",
+      "Calendar count matches the queue and drafts require human approval"
+    ],
+    "type": "consulting",
+    "difficulty": "no-code",
+    "currencies": [
+      "usd",
+      "cny"
+    ],
+    "model": "once",
+    "searchTags": [
+      "CRM",
+      "CSV",
+      "iCalendar"
+    ],
+    "slug": "lead-follow-up",
+    "need": "Turn opted-in inquiries into a follow-up schedule with draft replies. Hold duplicates, missing consent and opt-outs for review.",
+    "example": "Sample lead L01 asks for a trial and gets a reminder and a draft. L02 opted out and has no event.",
+    "acceptance": [
+      "Only unique IDs with explicit permission and valid dates enter the queue",
+      "Duplicates and opt-outs have reasons and no drafts or reminders",
+      "Calendar count matches the queue and drafts require human approval"
+    ],
+    "toolGuide": "Import ID, Request, Consent, Date as CSV. Only yes authorizes a draft. Download queue.csv, follow-up.ics and review.csv in a ZIP. Review before sending. No CRM connection or automatic messages."
+  },
+  {
+    "id": "ai-app-qa",
+    "title": "AI application testing",
+    "category": "tech",
+    "description": "Check recorded assistant responses against required and forbidden phrases before release and build a reproducible regression report.",
+    "deliverable": "Case results, defect retest sheet and summary",
+    "tags": [
+      "QA",
+      "LLM",
+      "CSV"
+    ],
+    "reference": "https://ai-for-money.psyverse.fun/en/projects/ai-app-qa.html",
+    "verification": "Local CSV tool",
+    "steps": [
+      "Record build, device and reproduction steps with unique case IDs",
+      "Run cases in an authorized test environment and paste redacted replies and rules",
+      "Review empty replies, missing phrases and forbidden claims for meaning and severity",
+      "Rerun with corrected replies and compare matching IDs across reports"
+    ],
+    "checks": [
+      "Every ID has reproducible steps and a recorded reply field",
+      "Empty replies and both phrase rules are reproducible and matches still get human review",
+      "Defects retain severity and stable IDs across retests"
+    ],
+    "type": "dev",
+    "difficulty": "no-code",
+    "currencies": [
+      "usd",
+      "cny"
+    ],
+    "model": "once",
+    "searchTags": [
+      "QA",
+      "LLM",
+      "CSV"
+    ],
+    "slug": "ai-app-qa",
+    "need": "Check recorded assistant responses against required and forbidden phrases before release and build a reproducible regression report.",
+    "example": "A refund assistant promises a guaranteed refund instead of asking for an order ID. The report shows both rule violations and the steps.",
+    "acceptance": [
+      "Every ID has reproducible steps and a recorded reply field",
+      "Empty replies and both phrase rules are reproducible and matches still get human review",
+      "Defects retain severity and stable IDs across retests"
+    ],
+    "toolGuide": "Import ID, Steps, Required, Forbidden, Reply, Severity as CSV. Separate phrases with |. Download results.csv and review.csv in a ZIP. Checks use literal phrases on supplied replies. No model calls or automated site scans."
   }
 ]

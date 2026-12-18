@@ -18,7 +18,7 @@ function renderProjects(dir, base, recipes, en) {
       "@context":"https://schema.org","@graph":[
         {"@type":"TechArticle",url,headline:title,description,inLanguage:lang,
           image:base+"og.png",about:r.title,articleSection:en ? ["Project brief","Production steps","Example deliverable","Acceptance criteria"] : ["具体需求","制作步骤","交付示例","验收标准"],
-          articleBody:[r.need,...r.steps,t("模拟示例：","Illustrative example. ")+r.example,...r.acceptance].join("\n")},
+          articleBody:[r.need,...(r.toolGuide?[r.toolGuide]:[]),...r.steps,t("模拟示例：","Illustrative example. ")+r.example,...r.acceptance].join("\n")},
         {"@type":"BreadcrumbList",itemListElement:crumbs.map(([name,item],i)=>({
           "@type":"ListItem",position:i+1,name,item
         }))}
@@ -44,7 +44,7 @@ ${alternates(link(r))}<link rel="canonical" href="${url}"><link rel="stylesheet"
 <p class="scope"><strong>${t("交付物","Deliverables")}</strong>　${esc(r.deliverable)}</p>
 <section id="need"><h2>${t("具体需求","Project brief")}</h2><p>${esc(r.need)}</p>
 ${start}<small>${t("打开后可修改需求，再创建项目。","Edit the brief before creating your project.")}</small></section>
-<section id="steps"><h2>${t("制作步骤","Production steps")}</h2><ol>${items(r.steps)}</ol></section>
+${r.toolGuide?`<section id="tool"><h2>${t("工具怎么用？","How to use the tool")}</h2><p>${esc(r.toolGuide)}</p><p>${t("在第三步载入模拟样例或导入脱敏数据。工具在浏览器本地运行，最多处理 1000 条记录。完成自检后自行发送，收到反馈后记录验收和实际收支。","In step three, load the sample or import redacted data. The tool runs locally in your browser with up to 1,000 records. Review and send the work yourself, then record acceptance and actual costs and payments.")}</p></section>\n`:""}<section id="steps"><h2>${t("制作步骤","Production steps")}</h2><ol>${items(r.steps)}</ol></section>
 <section id="example"><h2>${t("交付示例","Example deliverable")} <small>${t("模拟样例","Illustrative only")}</small></h2><p>${esc(r.example)}</p></section>
 <section id="acceptance"><h2>${t("验收标准","Acceptance criteria")}</h2><ul>${items(r.acceptance)}</ul>${start}</section>
 <nav class="guide-links" aria-label="${t("相关项目","Related projects")}">${related.map(o=>`<a href="${root}${link(o)}">${esc(o.title)}</a>`).join(" ")}<a href="${root}project-library.html">${t("全部项目","All projects")} →</a></nav>
