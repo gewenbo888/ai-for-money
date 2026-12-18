@@ -764,7 +764,7 @@ async function makeProject(demo = false) {
             "The result follows the original story",
           ),
         ]
-      : recipe?.checks || (chosen==="short" ? [
+      : recipe?.acceptance || recipe?.checks || (chosen==="short" ? [
           tr("已播放成片并核对画幅、声音和字幕时间","Checked playback, framing, audio and caption timing"),
           tr("交付包含视频和对应字幕，或可访问两者的链接","Included video and matching captions or a link to both"),
           tr("已核对品牌信息和素材授权","Checked brand details and media rights"),
@@ -1680,7 +1680,7 @@ async function init() {
       d = await r.json();
     recipe = d.find((t) => t.id === query.get("recipe"));
     if (recipe) {
-      idea = recipe.description;
+      idea = recipe.need || recipe.description;
       chosen =
         recipe.id === "languo-short-drama"
           ? "short"

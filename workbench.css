@@ -29,3 +29,13 @@ html{overflow-anchor:none}
 .reading h2 {font-size:21px;margin-bottom:8px}
 .reading p {margin:8px 0 18px}
 .reading section,.reading article {border-top:1px solid var(--line);padding:20px 0}
+
+.project-guide {overflow-wrap:anywhere}
+.project-guide nav:first-child {display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:var(--green)}
+.project-guide .scope,.project-guide #example {background:#e9f1ec;padding:18px 22px;border:0;border-radius:10px;color:#214c3d}
+.project-guide ol,.project-guide ul {padding-left:1.5em;margin:12px 0}
+.project-guide li {padding:5px 0 5px 6px}
+.project-guide li::marker {color:var(--green);font-weight:700}
+.project-guide small {display:inline-block;font-size:13px;color:#52675d;font-weight:400;margin:6px 10px}
+.project-guide #acceptance {border:0}
+.project-guide #acceptance .button {margin-top:12px}

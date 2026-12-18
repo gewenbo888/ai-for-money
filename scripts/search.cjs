@@ -1,4 +1,5 @@
 const fs = require("node:fs");
+const {renderProjects, link} = require("./project-pages.cjs");
 const recipes = require("../recipes.json");
 const base = "https://ai-for-money.psyverse.fun/";
 const guides = [
@@ -44,6 +45,7 @@ const url = p => base + p.slug + ".html";
 const esc = s => s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll('"',"&quot;");
 const nav = pages.map(p => `<a href="/${p.slug}.html">${p.name}</a>`).join(" ");
 function render(dir) {
+  renderProjects(dir,base);
   const write = (file, data) => fs.writeFileSync(dir + "/" + file, data);
   for (const p of pages) {
     const list = p === catalog;
@@ -51,12 +53,12 @@ function render(dir) {
       "@context": "https://schema.org", "@type": list ? "CollectionPage" : "TechArticle",
       url: url(p), name:p.title, description:p.summary, inLanguage:"zh-CN",
       ...(list ? {mainEntity: {"@type":"ItemList", itemListElement:recipes.map((r,i)=>({
-        "@type":"ListItem",position:i+1,name:r.title,url:url(p)+"#"+r.id
+        "@type":"ListItem",position:i+1,name:r.title,url:base+link(r)
       }))}} : {headline:p.title, image:base+"og.png"})
     };
-    const body = list ? recipes.map(r => `<article id="${esc(r.id)}"><h2>${esc(r.title)}</h2>
+    const body = list ? recipes.map(r => `<article id="${esc(r.id)}"><h2><a href="/${link(r)}">${esc(r.title)}</a></h2>
 <p>${esc(r.description)}</p><strong>交付物 · ${esc(r.deliverable)}</strong>
-<p><a href="/start.html?recipe=${encodeURIComponent(r.id)}">开始「${esc(r.title)}」 →</a></p></article>`).join("\n")
+<p><a href="/${link(r)}">查看步骤与验收标准</a>　<a href="/start.html?recipe=${encodeURIComponent(r.id)}">开始「${esc(r.title)}」 →</a></p></article>`).join("\n")
       : p.steps.map(([title,text],i)=>`<section><h2>${i+1}. ${title}</h2><p>${text}</p></section>`).join("\n") +
       `<section><h2>交付前如何验收？</h2><p>${p.check}</p>
 <p>客户确认后记录反馈，按实际发生的金额分别登记收入、支出和退款。</p>
@@ -75,7 +77,7 @@ ${body}<nav class="guide-links"><a href="/#library">返回项目筛选</a>${nav}
   }
   write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[base,...pages.map(url)].map(u=>`  <url><loc>${u}</loc></url>`).join("\n")}
+${[base,...pages.map(url),...recipes.map(r=>base+link(r))].map(u=>`  <url><loc>${u}</loc></url>`).join("\n")}
 </urlset>\n`);
   write("llms.txt", `# AI for Money
 
@@ -85,6 +87,10 @@ ${[base,...pages.map(url)].map(u=>`  <url><loc>${u}</loc></url>`).join("\n")}
 
 - [首页](${base})
 ${pages.map(p=>`- [${p.title}](${url(p)}): ${p.summary}`).join("\n")}
+
+## 项目详情（模拟需求与交付示例）
+
+${recipes.map(r=>`- [${r.title}](${base}${link(r)}): ${r.need} 交付物包括${r.deliverable}。`).join("\n")}
 
 ## 项目资料
 

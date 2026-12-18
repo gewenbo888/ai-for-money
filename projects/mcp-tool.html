@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>制作并测试 x402/MCP 微工具｜制作步骤、交付示例与验收标准 | AI for Money</title>
+<meta name="description" content="开发团队需要一个按输入文本统计非空白字符的 MCP 工具，先模拟 x402 访问流程，不发生真实扣款。 交付物包括测试端点、使用说明与测试记录。">
+<link rel="canonical" href="https://ai-for-money.psyverse.fun/projects/mcp-tool.html"><link rel="stylesheet" href="/workbench.css">
+<meta property="og:type" content="article"><meta property="og:url" content="https://ai-for-money.psyverse.fun/projects/mcp-tool.html">
+<meta property="og:title" content="制作并测试 x402/MCP 微工具｜制作步骤、交付示例与验收标准"><meta property="og:description" content="开发团队需要一个按输入文本统计非空白字符的 MCP 工具，先模拟 x402 访问流程，不发生真实扣款。 交付物包括测试端点、使用说明与测试记录。">
+<meta property="og:image" content="https://ai-for-money.psyverse.fun/og.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","url":"https://ai-for-money.psyverse.fun/projects/mcp-tool.html","headline":"制作并测试 x402/MCP 微工具｜制作步骤、交付示例与验收标准","description":"开发团队需要一个按输入文本统计非空白字符的 MCP 工具，先模拟 x402 访问流程，不发生真实扣款。 交付物包括测试端点、使用说明与测试记录。","inLanguage":"zh-CN","image":"https://ai-for-money.psyverse.fun/og.png","about":"制作并测试 x402/MCP 微工具","articleSection":["具体需求","制作步骤","交付示例","验收标准"],"articleBody":"开发团队需要一个按输入文本统计非空白字符的 MCP 工具，先模拟 x402 访问流程，不发生真实扣款。\n约定输入长度、计数规则与模拟调用上限\n实现测试工具并用固定样例校验返回字段\n模拟无凭据、无效参数和通过验证三条路径\n交付调用说明、预期响应和测试日志\n模拟示例：输入“甲 乙”预期返回 count 为 2。模拟凭据缺失时只返回访问提示，不执行统计。\n有效请求返回约定计数\n错误输入返回可识别原因\n日志不含密钥且未发起真实付款"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://ai-for-money.psyverse.fun/"},{"@type":"ListItem","position":2,"name":"项目目录","item":"https://ai-for-money.psyverse.fun/project-library.html"},{"@type":"ListItem","position":3,"name":"制作并测试 x402/MCP 微工具","item":"https://ai-for-money.psyverse.fun/projects/mcp-tool.html"}]}]}</script>
+</head><body><main class="reading project-guide">
+<nav aria-label="当前位置"><a class="brand" href="/">AI for Money</a> / <a href="/project-library.html#sovereign-ai-stack">项目目录</a></nav>
+<h1>制作并测试 x402/MCP 微工具</h1>
+<p class="scope"><strong>交付物</strong>　测试端点、使用说明与测试记录</p>
+<section id="need"><h2>具体需求</h2><p>开发团队需要一个按输入文本统计非空白字符的 MCP 工具，先模拟 x402 访问流程，不发生真实扣款。</p>
+<a class="button primary" href="/start.html?recipe=sovereign-ai-stack&amp;lang=zh">开始制作此项目 →</a><small>打开后可修改需求，再创建项目。</small></section>
+<section id="steps"><h2>制作步骤</h2><ol><li>约定输入长度、计数规则与模拟调用上限</li>
+<li>实现测试工具并用固定样例校验返回字段</li>
+<li>模拟无凭据、无效参数和通过验证三条路径</li>
+<li>交付调用说明、预期响应和测试日志</li></ol></section>
+<section id="example"><h2>交付示例 <small>模拟样例</small></h2><p>输入“甲 乙”预期返回 count 为 2。模拟凭据缺失时只返回访问提示，不执行统计。</p></section>
+<section id="acceptance"><h2>验收标准</h2><ul><li>有效请求返回约定计数</li>
+<li>错误输入返回可识别原因</li>
+<li>日志不含密钥且未发起真实付款</li></ul><a class="button primary" href="/start.html?recipe=sovereign-ai-stack&amp;lang=zh">开始制作此项目 →</a></section>
+<nav class="guide-links" aria-label="相关项目"><a href="/projects/saas-prototype.html">小型 SaaS 需求验证</a> <a href="/projects/localization.html">多语言网站本地化</a><a href="/project-library.html">全部项目 →</a></nav>
+</main></body></html>
