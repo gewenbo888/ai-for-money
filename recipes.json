@@ -968,10 +968,10 @@
   },
   {
     "id": "sovereign-ai-stack",
-    "title": "x402/MCP 微工具与 64 件套变现闭环",
+    "title": "制作并测试 x402/MCP 微工具",
     "category": "tech",
-    "description": "复用 Sovereign AI Hub 的 66 款免费诊断工具与 0% 抽成链上/PayPal 自动交付引擎，15 分钟上线可按次收费（x402）与打包售卖（$59）的开发者工具站。",
-    "deliverable": "在线工具站点、Remote MCP 端点与链上自动交付包",
+    "description": "选择一个具体接口，在测试环境用模拟请求验证访问流程。可选用 Sovereign AI 做诊断。",
+    "deliverable": "测试端点、使用说明与测试记录",
     "tags": [
       "API",
       "MCP",
@@ -980,16 +980,16 @@
     "reference": "https://sovereign-ai.psyverse.fun/",
     "verification": "已上线 66 工具 + Official MCP Registry 收录 (2026-12)",
     "steps": [
-      "用 PayRail Radar 与 TokenMargin Radar 测算支付通道与 LLM API 抽成漏损",
-      "用 x402 LaunchKit 与 MCP Shield 自检 402-first 头部、Bazaar Schema 与工具注解",
-      "接入 5 链 USDC/USDT 验签与 PayPal 结账，部署至 *.psyverse.fun 并挂载 tracker.js",
-      "提交至 Official MCP Registry、x402scan 与 PayAPI Market 获取 Agent 与开发者自然调用"
+      "明确输入、输出和成本上限",
+      "在测试环境实现一个工具接口",
+      "模拟缺少凭据、错误输入和正常响应，记录结果",
+      "整理可复现的调用示例与测试报告"
     ],
     "checks": [
       "已明确任务和验收标准",
       "已完成交付物并自查",
-      "已记录目标用户反馈",
-      "已记录成本与结果"
+      "已记录测试结果与限制",
+      "已检查使用说明不含密钥"
     ],
     "type": "saas",
     "difficulty": "low-code",

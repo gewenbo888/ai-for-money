@@ -968,10 +968,10 @@
   },
   {
     "id": "sovereign-ai-stack",
-    "title": "x402/MCP micro-tools & $59 64-kit bundle",
+    "title": "Build and test an x402/MCP tool",
     "category": "tech",
-    "description": "Use Sovereign AI Hub's 66 live diagnostic tools and 0%-fee USDC/PayPal delivery engine to launch pay-per-call x402/MCP APIs and $19-$59 developer kits.",
-    "deliverable": "Live web tool, Remote MCP endpoint and automated ZIP delivery",
+    "description": "Define a single endpoint and test access with simulated requests. Sovereign AI diagnostics are optional.",
+    "deliverable": "A test endpoint, usage guide and test log",
     "tags": [
       "API",
       "MCP",
@@ -980,16 +980,16 @@
     "reference": "https://sovereign-ai.psyverse.fun/",
     "verification": "Live 66-tool suite + Official MCP Registry (2026-12)",
     "steps": [
-      "Benchmark payment rail and LLM token leakage with PayRail Radar and TokenMargin Radar",
-      "Validate 402-first headers, Bazaar schemas and tool annotations via x402 LaunchKit and MCP Shield",
-      "Attach 5-chain USDC/USDT verification plus PayPal checkout and mount on *.psyverse.fun",
-      "Submit to Official MCP Registry, x402scan and PayAPI Market for autonomous agent discovery"
+      "Define inputs, outputs and a cost ceiling",
+      "Build one tool in a test environment",
+      "Test missing credentials, invalid input and successful responses with mock data",
+      "Share reproducible steps and a test report"
     ],
     "checks": [
       "Defined the task and acceptance criteria",
       "Completed and checked the deliverable",
-      "Recorded target-user feedback",
-      "Recorded costs and results"
+      "Recorded limitations and test results",
+      "Checked the guide for secrets"
     ],
     "type": "saas",
     "difficulty": "low-code",

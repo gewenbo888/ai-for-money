@@ -8,7 +8,7 @@ import {
   restorePackage,
   srt,
   safeURL,
-  readiness,
+  readiness, reopen, markSent,
 } from "./workspace-core.js";
 import { renderVideo } from "./workspace-render.js";
 import {
@@ -208,6 +208,42 @@ function actions() {
   return `<div class="wizard-actions">${step ? `<button class="button" data-action="back">${icon("back")}${tr("上一步", "Back")}</button>` : ""}${step < 3 ? `<button class="button primary" data-action="next">${step === 0 ? tr(blue ? "创建我的故事" : "开始这个项目", blue ? "Create my story" : "Start this project") : tr("下一步", "Next")}${icon("arrow")}</button>` : ""}${step === 0 && blue ? `<button class="button" data-action="demo">${tr("用示例试一试", "Try a complete example")}</button>` : ""}</div>`;
 }
 function startPanel() {
+  if (!blue && !recipe && !project && query.get("mode")==="client") {
+    return `<div class="wizard-columns"><div>
+      <div class="wizard-heading"><h1>${tr("明确这次交付","Define the delivery")}</h1>
+      <p>${tr("写下收件人需要什么、如何验收。请隐去客户隐私。","Describe the deliverable and acceptance criteria. Omit private details.")}</p></div>
+      <label>${tr("交付类型","Deliverable type")}
+        <select id="client-template">${Object.entries(tasks()).map(([id,t])=>
+          `<option value="${id}" ${chosen===id?"selected":""}>${t.title}</option>`).join("")}</select>
+      </label>
+      ${input("goal",idea,{area:true,label:tr("客户需求与验收标准","Client request and acceptance criteria")})}
+      ${actions()}</div>
+      <aside class="afm-panel"><h2>${tasks()[chosen].output}</h2>
+      <ol>${tasks()[chosen].steps.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></aside></div>`;
+  }
+  if (!blue && !recipe && !project && query.get("template")==="research") {
+    return `<div class="wizard-columns"><div><div class="wizard-heading">
+      <h1>${tr("完成第一份研究简报","Create your first research brief")}</h1>
+      <p>${tr("写下读者需要做的决定。接下来整理事实、核对来源，导出 Markdown 或打印成 PDF。","Describe the reader’s decision. Check sources and export Markdown or print to PDF.")}</p></div>
+      ${input("goal",idea,{area:true,label:tr("研究问题","Research question")})}
+      ${actions()}</div><aside class="afm-panel"><h2>${tr("示例问题","Example question")}</h2>
+      <p>${tr("小团队需要共享会议纪要，应该选 Markdown 还是 PDF？","Should a small team share meeting notes as Markdown or PDF?")}</p>
+      <button class="button" data-action="example-question">${tr("填入示例","Use example")}</button>
+      <a href="${link("/start.html")}">${tr("选择其他方向","Other templates")}</a></aside></div>`;
+  }
+  if (!blue && (recipe || project)) {
+    const tool = chosen==="tool";
+    return `<div class="wizard-columns"><div>
+      <div class="wizard-heading"><h1>${esc(project?.title || recipe.title)}</h1><p>${tr("交付物","Deliverable")} · ${esc(project?.scope || recipe?.deliverable || tasks()[chosen]?.output)}</p></div>
+      ${input("goal",idea,{area:true,label:tr("这次要解决的问题","What problem will you solve?")})}
+      ${actions()}
+      <a href="${link("/#library")}">${tr("更换项目","Choose another project")}</a>
+    </div><aside class="afm-panel">
+      <h2>${tr("工作计划","Work plan")}</h2>
+      <ol>${(project ? project.tasks.filter(t=>!t.archived).map(t=>t.title) : recipe.steps).map(t=>`<li>${esc(t)}</li>`).join("")}</ol>
+      ${tool ? techLink() : ""}
+    </aside></div>`;
+  }
   return `<div class="wizard-columns"><div><div class="wizard-heading"><h1>${modeTitle()}</h1><p>${blue ? tr("写一句想法，或从一份完整示例开始。", "Write an idea, or start with a complete example.") : tr("选一个方向。每一步都有具体任务和完成标准。", "Choose a direction, then follow concrete tasks and acceptance criteria.")}</p></div>${
     blue
       ? `<label class="idea-label">${tr("故事想法", "Story idea")}<textarea id="idea" maxlength="3000" placeholder="${tr("例如：一个能回收记忆的人，收到了来自明天的委托。", "An archivist who recycles memories receives a request from tomorrow.")}">${esc(idea)}</textarea></label><div class="choice-group"><span>${tr("画幅", "Format")}</span><div role="group" aria-label="${tr("选择画幅", "Choose format")}">${["16:9", "9:16"].map((v) => `<button data-ratio="${v}" aria-pressed="${ratio === v}">${v === "16:9" ? tr("横屏 16:9", "Landscape 16:9") : tr("竖屏 9:16", "Portrait 9:16")}</button>`).join("")}</div></div><div class="choice-group"><span>${tr("风格", "Style")}</span><div role="group" aria-label="${tr("选择风格", "Choose style")}">${Object.entries(
@@ -228,14 +264,110 @@ function startPanel() {
           )}</div>${input("goal", idea || tasks()[chosen].goal, { area: true, label: tr("你想解决什么问题？", "What do you want to solve?") })}`
   }${actions()}<p class="wizard-help">${tr("先体验，再完善。随时可以进入完整编辑器。", "Try it first. Refine as you go, or open the full editor anytime.")}</p></div><aside class="wizard-preview">${blue ? `<img src="/assets/hero-concept.jpg" width="1672" height="941" alt="${tr("示例使用的行星概念画面", "Planet concept artwork used in the example")}"><div><h2>${tr("6 秒品牌短片", "A six-second brand short")}</h2><p>${tr("含三张画面、字幕和原创氛围音轨。无需连接生成服务，即可编辑并导出。", "Three visuals, captions and an original ambient soundtrack. Edit and export without connecting a generation service.")}</p><button class="text-button" data-action="demo">${icon("play")}${tr("打开完整示例", "Open complete example")}</button></div>` : `<div class="sample-delivery"><span>${icon("check")}</span><h2>${tr("完成什么，一眼就知道", "Know what done looks like")}</h2><p>${tr("目标、三项任务、一份成果。先跑通一次，再考虑规模。", "One goal, three tasks, one deliverable. Complete the first cycle before scaling.")}</p><a href="${link("/#library")}">${tr("返回完整分类筛选", "Browse all project filters")}</a></div>`}</aside></div>`;
 }
+function techLink() {
+  return `<a href="https://sovereign-ai.psyverse.fun/" target="_blank" rel="noopener noreferrer">${tr("可选工具 · Sovereign AI 免费诊断 ↗","Optional · Sovereign AI diagnostics ↗")}</a>`;
+}
 function planPanel() {
   const items = blue
     ? project.shots.filter((x) => !x.archived)
     : project.tasks.filter((x) => !x.archived);
-  return `<div class="wizard-heading"><h1>${tr(blue ? "把故事，拆成看得见的镜头。" : "把目标，变成能完成的任务。", blue ? "Shape the story into shots." : "Turn the goal into clear tasks.")}</h1><p>${tr("直接修改下面的草稿。已有内容会随时保存。", "Edit the draft below. Your changes are saved as you go.")}</p></div><div class="wizard-actions"><button class="button" data-action="ai-plan">${tr(blue ? "用 AI 帮我拆分镜" : "用 AI 完善计划", blue ? "Plan shots with AI" : "Refine plan with AI")}</button>${blue ? `<button class="text-button" data-action="add-shot">${icon("plus")}${tr("添加镜头", "Add shot")}</button>` : ""}</div><div class="wizard-plan">${items.map((s, i) => (blue ? `<article class="wizard-card" data-id="${s.id}"><div class="wizard-card-head"><b>${String(i + 1).padStart(2, "0")}</b><label class="sr-only" for="title-${s.id}">${tr("镜头名称", "Shot name")}</label><input id="title-${s.id}" data-shot="title" data-id="${s.id}" value="${esc(s.title)}" maxlength="200"></div><div class="grid"><label class="wide">${tr("画面描述", "Visual description")}<textarea data-shot="description" data-id="${s.id}" maxlength="3000">${esc(s.description)}</textarea></label><label>${tr("画面字幕", "Caption")}<textarea data-shot="narration" data-id="${s.id}" maxlength="350">${esc(s.narration)}</textarea></label><label>${tr("秒数", "Seconds")}<input data-shot="duration" data-id="${s.id}" type="number" min="0.5" max="30" step="0.5" value="${s.duration}"></label></div><button class="text-button" data-action="remove-shot" data-id="${s.id}" ${items.length < 2 ? "disabled" : ""}>${tr("移除镜头", "Remove shot")}</button></article>` : `<article class="wizard-card"><label>${tr("任务", "Task")} ${i + 1}<input data-task="title" data-id="${s.id}" value="${esc(s.title)}" maxlength="300"></label><label>${tr("完成记录或证据", "Completion notes or evidence")}<textarea data-task="evidence" data-id="${s.id}" maxlength="3000">${esc(s.evidence)}</textarea></label><label class="check"><input type="checkbox" data-task-done="${s.id}" ${s.status === "done" ? "checked" : ""}>${tr("这一步已完成", "This task is complete")}</label></article>`)).join("")}</div>${actions()}`;
+  return `<div class="wizard-heading"><h1>${tr(blue ? "把故事，拆成看得见的镜头。" : "把目标，变成能完成的任务。", blue ? "Shape the story into shots." : "Turn the goal into clear tasks.")}</h1><p>${tr("直接修改下面的草稿。已有内容会随时保存。", "Edit the draft below. Your changes are saved as you go.")}</p></div><div class="wizard-actions">${!blue&&chosen==="tool"?techLink():""}<button class="button" data-action="ai-plan">${tr(blue ? "用 AI 帮我拆分镜" : "用 AI 完善计划", blue ? "Plan shots with AI" : "Refine plan with AI")}</button>${blue ? `<button class="text-button" data-action="add-shot">${icon("plus")}${tr("添加镜头", "Add shot")}</button>` : ""}</div><div class="wizard-plan">${items.map((s, i) => (blue ? `<article class="wizard-card" data-id="${s.id}"><div class="wizard-card-head"><b>${String(i + 1).padStart(2, "0")}</b><label class="sr-only" for="title-${s.id}">${tr("镜头名称", "Shot name")}</label><input id="title-${s.id}" data-shot="title" data-id="${s.id}" value="${esc(s.title)}" maxlength="200"></div><div class="grid"><label class="wide">${tr("画面描述", "Visual description")}<textarea data-shot="description" data-id="${s.id}" maxlength="3000">${esc(s.description)}</textarea></label><label>${tr("画面字幕", "Caption")}<textarea data-shot="narration" data-id="${s.id}" maxlength="350">${esc(s.narration)}</textarea></label><label>${tr("秒数", "Seconds")}<input data-shot="duration" data-id="${s.id}" type="number" min="0.5" max="30" step="0.5" value="${s.duration}"></label></div><button class="text-button" data-action="remove-shot" data-id="${s.id}" ${items.length < 2 ? "disabled" : ""}>${tr("移除镜头", "Remove shot")}</button></article>` : `<article class="wizard-card"><label>${tr("任务", "Task")} ${i + 1}<input data-task="title" data-id="${s.id}" value="${esc(s.title)}" maxlength="300"></label><label>${tr("完成记录或证据", "Completion notes or evidence")}<textarea data-task="evidence" data-id="${s.id}" maxlength="3000">${esc(s.evidence)}</textarea></label><label class="check"><input type="checkbox" data-task-done="${s.id}" ${s.status === "done" ? "checked" : ""}>${tr("这一步已完成", "This task is complete")}</label></article>`)).join("")}</div>${actions()}`;
 }
+function briefSections() {
+  return [
+    ["briefTitle", tr("简报标题", "Brief title")],
+    ["audience", tr("读者与决策问题", "Audience and decision")],
+    ["findings", tr("核实的事实与局限", "Evidence and limitations")],
+    ["sources", tr("来源（每行一个 HTTPS 链接）", "Sources (one HTTPS URL per line)")],
+    ["conclusion", tr("结论与建议", "Conclusion and next steps")],
+  ];
+}
+function briefText() {
+  return briefSections().map(([key,label], i) =>
+    i ? "## " + (key==="sources"?tr("参考来源","References"):label) + "\n\n" + (project[key] || "").trim()
+      : "# " + (project[key] || "").trim()
+  ).join("\n\n") + "\n";
+}
+function briefPreview() {
+  return briefSections().map(([key,label],i)=>{
+    const value=esc(project[key]?.trim());
+    if (!i) return `<h2>${value || label}</h2>`;
+    return `<h3>${key==="sources"?tr("参考来源","References"):label}</h3><p>${value}</p>`;
+  }).join("");
+}
+function briefEditor() {
+  if (chosen !== "research" || project.recipeId) return "";
+  return `<section class="afm-panel">
+    <h2>${tr("起草研究简报", "Write a research brief")}</h2>
+    <p>${esc(project.goal)}</p>
+    ${briefSections().map(([key,label],i)=>input(key,project[key],{label,area:i>0,max:i?10000:120})).join("")}
+    <details open><summary>${tr("交付预览","Preview")}</summary><article id="brief-preview">${briefPreview()}</article></details>
+    <div class="wizard-actions">
+      <button class="button primary" data-action="publish-brief">${tr("保存为成果并下载 Markdown","Save and download Markdown")}</button>
+      <button class="button" data-action="print-brief">${tr("打印 / 另存 PDF","Print / Save PDF")}</button>
+    </div>
+    <small>${tr("每次保存成果都会保留一个版本。仅打印不会添加成果。","Each save keeps a version. Printing alone does not attach an output.")}</small>
+  </section>`;
+}
+async function exportBrief(printOnly) {
+  const missing = briefSections().find(([key])=>!project[key]?.trim());
+  const invalid = project.sources?.trim().split(/\r?\n/).some(s=>!safeURL(s.trim()) || /\s/.test(s.trim()));
+  if (missing || invalid) {
+    const key = missing?.[0] || "sources";
+    $(`[data-project="${key}"]`).focus();
+    notify(missing ? tr("请填写","Please complete ") + missing[1] : tr("请每行填写一个 HTTPS 链接","Enter one HTTPS URL per line"));
+    return;
+  }
+  if (printOnly) {
+    $("#brief-preview").parentElement.open = true;
+    window.print();
+    return;
+  }
+  const p = project;
+  if (p.title===tasks().research.title) p.title=p.briefTitle.trim();
+  const name = p.briefTitle.trim().replace(/[\\/:*?"<>|]/g,"-") + "-v" + (p.outputs.length+1) + ".md";
+  const blob = new Blob([briefText()],{type:"text/markdown;charset=utf-8"});
+  const asset = {id:uid(),name,blob,mime:blob.type,created:new Date().toISOString()};
+  setBusy(true);
+  try {
+    await store.put("assets",asset);
+    p.outputs.push({id:uid(),name,assetId:asset.id,url:"",created:asset.created,archived:false});
+    await save(p);
+    download(blob,name);
+    render();
+    $('[data-action="publish-brief"]').focus();
+    notify(tr("已添加成果，请核对文件后进入检查交付。","Saved. Verify the file before reviewing delivery."));
+  } finally { setBusy(false); }
+}
+function deliveryPanel() {
+  const sent = project.phase === "delivered";
+  const entries = project.ledger.filter(e=>!e.archived);
+  const total = income => new Intl.NumberFormat(lang,{style:"currency",currency:project.currency}).format(
+    entries.reduce((v,e)=>v+((e.type==="income")===income?e.amount:0),0));
+  const ledger = type => link("/projects.html?project="+encodeURIComponent(project.id)+"&tab=ledger&type="+type);
+  const results = project.outputs.filter(o=>!o.archived);
+  return `<section class="afm-panel">
+    <h2>${esc(project.title)}</h2>
+    <p>${sent ? (project.acceptedAt ? tr("已记录客户验收","Acceptance recorded") : tr("已交付 · 待确认验收","Delivered · awaiting acceptance")) : project.phase==="ready" ? tr("已自检 · 待发送","Checked · ready to send") : tr("请核对成果与验收标准","Review outputs and checks")}</p>
+    ${project.firstDeliveredAt ? `<small>${tr("首次交付","First delivery")} · ${esc(new Date(project.firstDeliveredAt).toLocaleString(lang))}</small>` : ""}
+    ${results.map(o=>o.url ? `<a href="${esc(safeURL(o.url))}" target="_blank" rel="noopener noreferrer">${esc(o.name)} ↗</a>` : `<button class="text-button" data-action="download-output" data-id="${esc(o.id)}">↓ ${esc(o.name)}</button>`).join("")}
+    <p>${tr("已收款","Received")} ${total(true)} · ${tr("支出与退款","Costs and refunds")} ${total(false)}</p>
+    <div class="wizard-actions"><a class="button" href="${ledger("expense")}">${tr("记录成本","Log cost")}</a><a class="button" href="${ledger("income")}">${tr("记录收款","Log payment")}</a></div>
+    <small>${tr("暂未收款可跳过。只记录实际发生的金额。","Skip if unpaid. Record actual amounts only.")}</small>
+    ${sent ? `<a href="https://psyverse.fun/pay" target="_blank" rel="noopener noreferrer">${tr("项目复盘 · 了解《现实主权》（可选购书）","Reflect on the project · Reality Sovereignty (optional purchase)")} ↗</a>` : ""}
+  </section>`;
+}
+function deliveryAction() {
+  if (project.phase==="delivered" && project.acceptedAt) return "";
+  const [action,label] = project.phase==="delivered" ? ["accept",tr("客户已验收，记录反馈","Record customer acceptance")] :
+    project.phase==="ready" ? ["complete",tr("我已自行发送，记录交付","I sent the work · record delivery")] :
+    ["review",tr("完成自检","Check readiness")];
+  return `<button class="button primary" data-action="${action}">${label}</button>`;
+}
+
 function mediaPanel() {
-  return `<div class="wizard-heading"><h1>${tr(blue ? "给每个镜头，配上画面与声音。" : "把做出的成果，放进这个项目。", blue ? "Add the visuals and sound." : "Keep the result with your project.")}</h1><p>${blue ? tr("上传图片或短视频。示例素材可以直接使用，也可以替换。", "Upload images or video clips. Keep the example assets or replace them.") : tr("可以上传文件，或保存一个可访问的成果链接。", "Upload a file or save an accessible link.")}</p></div>${
+  const writing = !blue && chosen==="research" && !project.recipeId;
+  return `${writing ? `<div class="wizard-heading"><h1>${tr("整理证据，写下结论。","Turn evidence into a brief.")}</h1><p>${tr("保存简报后即可下载。已有文档也可以在下方上传或添加链接。","Save to download, or attach an existing document below.")}</p></div>` : `<div class="wizard-heading"><h1>${tr(blue ? "给每个镜头，配上画面与声音。" : "把做出的成果，放进这个项目。", blue ? "Add the visuals and sound." : "Keep the result with your project.")}</h1><p>${blue ? tr("上传图片或短视频。示例素材可以直接使用，也可以替换。", "Upload images or video clips. Keep the example assets or replace them.") : tr("可以上传文件，或保存一个可访问的成果链接。", "Upload a file or save an accessible link.")}</p></div>`}${
     blue
       ? `<div class="wizard-media-grid">${project.shots
           .filter((s) => !s.archived)
@@ -246,7 +378,7 @@ function mediaPanel() {
           .join(
             "",
           )}</div><div class="wizard-audio"><button class="button" data-action="upload-audio">${tr(project.audioAssetId ? "替换配音或音乐" : "添加配音或音乐（选填）", project.audioAssetId ? "Replace narration or music" : "Add narration or music (optional)")}</button>${project.audioAssetId ? `<div data-asset="${project.audioAssetId}"></div><button class="text-button" data-action="remove-audio">${tr("移除音轨", "Remove audio")}</button>` : ""}</div><p class="wizard-help">${tr("示例包含原创氛围音轨。视频片段原声不会自动混入；可以单独上传配音或音乐。", "The example includes an original ambient track. Source clip audio is not mixed automatically; upload narration or music if needed.")}</p>`
-      : `<form id="output-link-form" class="grid"><label>${tr("成果名称", "Deliverable name")}<input name="name" required maxlength="200" value="${esc(outputDraft.name ?? tasks()[chosen]?.output ?? project.title)}"></label><label>${tr("成果链接", "Deliverable link")}<input name="url" type="url" placeholder="https://" value="${esc(outputDraft.url)}" required></label><button class="button primary">${tr("保存链接", "Save link")}</button></form><div class="wizard-actions"><button class="button" data-action="upload-output">${tr("上传成果文件", "Upload a deliverable")}</button>${chosen === "short" || recipe?.id === "languo-short-drama" ? `<button class="button" data-action="blue-handoff">${tr("在蓝果制作短片", "Make the film in BlueFruit")}${icon("arrow")}</button>` : ""}</div><div class="wizard-plan">${project.outputs
+      : `${briefEditor()}<form id="output-link-form" class="grid"><label>${tr("成果名称", "Deliverable name")}<input name="name" required maxlength="200" value="${esc(outputDraft.name ?? project.scope ?? tasks()[chosen]?.output ?? project.title)}"></label><label>${tr("成果链接", "Deliverable link")}<input name="url" type="url" placeholder="https://" value="${esc(outputDraft.url)}" required></label><button class="button primary">${tr("保存链接", "Save link")}</button></form><div class="wizard-actions"><button class="button" data-action="upload-output">${tr("上传成果文件", "Upload a deliverable")}</button>${chosen === "short" || recipe?.id === "languo-short-drama" ? `<button class="button" data-action="blue-handoff">${tr("在蓝果制作短片", "Make the film in BlueFruit")}${icon("arrow")}</button>` : ""}</div><div class="wizard-plan">${project.outputs
           .filter((o) => !o.archived)
           .map(
             (o) =>
@@ -266,8 +398,8 @@ function outputPanel() {
           .reduce((n, s) => n + s.duration, 0)
           .toFixed(
             1,
-          )}</strong> ${tr("秒", "seconds")} · ${project.ratio}</p>${last ? `<p class="wizard-help">${tr("最近保存的成片：", "Latest saved video: ")}${esc(last.name)}</p>` : ""}<div class="wizard-result">${last ? `<div data-result="${last.assetId}"></div>` : `<div class="cloud-status">${tr("画面就绪后，点击下方按钮录制成片。", "Once your visuals are ready, record the film below.")}</div>`}</div><div id="recording" hidden><progress id="render-progress" max="1" value="0"></progress><p id="render-label" role="status"></p><button class="button" data-action="cancel-render">${tr("停止录制", "Stop recording")}</button></div><div class="wizard-actions"><button class="button primary" data-action="render">${icon("play")}${tr(last ? "重新录制视频" : "录制并导出视频", last ? "Record a new version" : "Record & export video")}</button>${last ? `<button class="button" data-action="download-video" data-id="${last.id}">${tr("下载视频", "Download video")}</button>` : ""}${last && bridge ? `<button class="button" data-action="return-result">${tr("交回 AI for Money", "Return to AI for Money")}${icon("arrow")}</button>` : ""}<button class="button" data-action="srt">${tr("下载字幕", "Download captions")}</button><button class="button" data-action="backup">${tr("备份完整项目", "Back up project")}</button></div><p class="wizard-help">${tr("按实际时长录制，请保持本页在前台。最长 180 秒。", "Records in real time. Keep this page in the foreground. Maximum 180 seconds.")}</p><div class="wizard-actions"><button class="text-button" data-action="cloud-save">${tr("保存到账号", "Save to account")}</button>${last ? `<button class="text-button" data-action="submit">${tr("投稿到蓝果", "Submit to BlueFruit")}</button>` : ""}</div>`
-      : `<div class="wizard-plan"><h2>${tr("验收标准", "Acceptance criteria")}</h2>${project.checks
+          )}</strong> ${tr("秒", "seconds")} · ${project.ratio}</p>${last ? `<p class="wizard-help">${tr("最近保存的成片：", "Latest saved video: ")}${esc(last.name)}</p>` : ""}<div class="wizard-result">${last ? `<div data-result="${last.assetId}"></div>` : `<div class="cloud-status">${tr("画面就绪后，点击下方按钮录制成片。", "Once your visuals are ready, record the film below.")}</div>`}</div><div id="recording" hidden><progress id="render-progress" max="1" value="0"></progress><p id="render-label" role="status"></p><button class="button" data-action="cancel-render">${tr("停止录制", "Stop recording")}</button></div><div class="wizard-actions"><button class="button primary" data-action="render">${icon("play")}${tr(last ? "重新录制视频" : "录制并导出视频", last ? "Record a new version" : "Record & export video")}</button>${last ? `<button class="button" data-action="download-output" data-id="${last.id}">${tr("下载视频", "Download video")}</button>` : ""}${last && bridge ? `<button class="button" data-action="return-result">${tr("交回 AI for Money", "Return to AI for Money")}${icon("arrow")}</button>` : ""}<button class="button" data-action="srt">${tr("下载字幕", "Download captions")}</button><button class="button" data-action="backup">${tr("备份完整项目", "Back up project")}</button></div><p class="wizard-help">${tr("按实际时长录制，请保持本页在前台。最长 180 秒。", "Records in real time. Keep this page in the foreground. Maximum 180 seconds.")}</p><div class="wizard-actions"><button class="text-button" data-action="cloud-save">${tr("保存到账号", "Save to account")}</button>${last ? `<button class="text-button" data-action="submit">${tr("投稿到蓝果", "Submit to BlueFruit")}</button>` : ""}</div>`
+      : `${deliveryPanel()}<div class="wizard-plan"><h2>${tr("验收标准", "Acceptance criteria")}</h2>${project.checks
           .filter((c) => !c.archived)
           .map(
             (c) =>
@@ -275,7 +407,7 @@ function outputPanel() {
           )
           .join(
             "",
-          )}${input("feedback", project.feedback, { area: true, label: tr("试用或客户反馈", "Trial or client feedback") })}<p class="wizard-summary">${tr("已完成任务", "Completed tasks")}：${project.tasks.filter((t) => !t.archived && t.status === "done").length} / ${project.tasks.filter((t) => !t.archived).length} · ${tr("成果", "Outputs")}：${project.outputs.filter((o) => !o.archived).length}</p><div class="wizard-actions"><button class="button primary" data-action="complete">${tr("检查并记录交付", "Check & record delivery")}</button><button class="button" data-action="backup">${tr("备份项目", "Back up project")}</button><button class="button" data-action="cloud-save">${tr("保存到账号", "Save to account")}</button></div><p class="wizard-help">${tr("交付记录由你确认，不表示平台已核验收款。", "Delivery is confirmed by you. This does not verify payment.")}</p></div>`
+          )}${input("feedback", project.feedback, { area: true, label: tr("试用或客户反馈", "Trial or client feedback") })}<p class="wizard-summary">${tr("已完成任务", "Completed tasks")}：${project.tasks.filter((t) => !t.archived && t.status === "done").length} / ${project.tasks.filter((t) => !t.archived).length} · ${tr("成果", "Outputs")}：${project.outputs.filter((o) => !o.archived).length}</p><div class="wizard-actions">${deliveryAction()}<button class="button" data-action="backup">${tr("备份项目", "Back up project")}</button><button class="button" data-action="cloud-save">${tr("保存到账号", "Save to account")}</button></div><p class="wizard-help">${tr("请自行把上方成果发给收件人。此处仅记录状态，不会发送文件或核验收款。", "Send the file yourself. This record does not send files or verify payment.")}</p></div>`
   }${actions()}`;
 }
 function advanced() {
@@ -352,8 +484,7 @@ function fail(error) {
 async function save(target = project, { keepPhase = false } = {}) {
   if (!target) return;
   target.updated = new Date().toISOString();
-  if (!keepPhase && ["ready", "delivered"].includes(target.phase))
-    target.phase = "active";
+  if (!keepPhase) reopen(target);
   try {
     await store.put("projects", target);
     const el = $("#save-indicator");
@@ -368,6 +499,12 @@ function route() {
   const u = new URL(location.href);
   u.searchParams.set("project", project.id);
   u.searchParams.set("step", step);
+  u.searchParams.delete("template");
+  query.delete("template");
+  if (query.get("mode")==="client") {
+    query.delete("mode");
+    u.searchParams.delete("mode");
+  }
   u.searchParams.delete("story");
   u.searchParams.delete("recipe");
   u.searchParams.delete("demo");
@@ -391,7 +528,7 @@ async function makeProject(demo = false) {
     project.goal = idea.trim() || project.goal;
     project.ratio = ratio;
     if (styleChanged) project.style = currentStyle();
-    await save();
+    await save(project,{keepPhase:!blue});
     step = 1;
     route();
     render();
@@ -430,6 +567,7 @@ async function makeProject(demo = false) {
     : idea.trim();
   p.style = currentStyle();
   p.ratio = ratio;
+  p.recipeId = recipe?.id || "";
   p.templateId = blue ? "" : chosen;
   p.phase = "active";
   p.checks = (
@@ -451,7 +589,7 @@ async function makeProject(demo = false) {
             "已按需求检查内容或功能",
             "Content or functionality has been checked",
           ),
-          tr("已记录试用反馈", "Trial feedback has been recorded"),
+          tr("已检查授权与敏感信息", "Checked permissions and sensitive information"),
         ]
   ).map((title) => ({ id: uid(), title, done: false, archived: false }));
   if (blue) {
@@ -997,11 +1135,13 @@ document.addEventListener("click", async (e) => {
         }
         break;
       case "new":
+        recipe = null;
         project = null;
         idea = "";
         outputDraft = { name: null, url: "" };
         step = 0;
         const u = new URL(location.href);
+        u.searchParams.delete("recipe");
         u.searchParams.delete("project");
         u.searchParams.delete("step");
         history.replaceState(null, "", u);
@@ -1058,7 +1198,7 @@ document.addEventListener("click", async (e) => {
       case "cancel-render":
         abort?.abort();
         break;
-      case "download-video": {
+      case "download-output": {
         const o = project.outputs.find((o) => o.id === b.dataset.id),
           asset = await store.get("assets", o.assetId);
         if (!asset) throw Error("media");
@@ -1117,6 +1257,9 @@ document.addEventListener("click", async (e) => {
         await showCloudProjects(async (row) => {
           restoring = true;
           project = await loadCloud(row, store, kind);
+          chosen=project.templateId || "tool";
+          idea=project.goal;
+          recipe=null;
           await save(project, { keepPhase: true });
           step = 1;
           route();
@@ -1130,6 +1273,26 @@ document.addEventListener("click", async (e) => {
       case "blue-handoff":
         handoff();
         break;
+      case "example-question":
+        idea=b.previousElementSibling.textContent;
+        render();
+        $('[data-project="goal"]').focus();
+        break;
+      case "publish-brief":
+      case "print-brief":
+        await exportBrief(a === "print-brief");
+        break;
+      case "accept":
+        if (!project.feedback.trim()) {
+          $('[data-project="feedback"]').focus();
+          notify(tr("请先填写客户验收反馈","Enter acceptance feedback first"));
+          return;
+        }
+        project.acceptedAt = new Date().toISOString();
+        await save(project,{keepPhase:true});
+        changeStep(3);
+        break;
+      case "review":
       case "complete":
         if (readiness(project).length) {
           notify(
@@ -1140,9 +1303,10 @@ document.addEventListener("click", async (e) => {
           );
           return;
         }
-        project.phase = "delivered";
-        await store.put("projects", project);
-        notify(tr("已记录为交付完成", "Marked as delivered"));
+        if (a==="review") project.phase="ready";
+        else markSent(project);
+        await save(project,{keepPhase:true});
+        changeStep(3);
         break;
     }
   } catch (err) {
@@ -1167,7 +1331,9 @@ document.addEventListener("input", (e) => {
   if (!project) return;
   if (el.dataset.project) {
     project[el.dataset.project] = el.value;
-    save().catch(() => {});
+    if(el.dataset.project==="goal") idea=el.value;
+    if ($("#brief-preview")) $("#brief-preview").innerHTML = briefPreview();
+    save(project,{keepPhase:el.dataset.project==="feedback"}).catch(() => {});
   }
   if (el.dataset.shot) {
     const s = project.shots.find((s) => s.id === el.dataset.id);
@@ -1186,6 +1352,12 @@ document.addEventListener("input", (e) => {
 document.addEventListener("change", async (e) => {
   const el = e.target;
   try {
+    if (el.id === "client-template") {
+      chosen=el.value;
+      render();
+      $("#client-template").focus();
+      return;
+    }
     if (el.id === "owner-file" && el.files[0]) {
       await importOwner(el.files[0]);
       return;
@@ -1330,7 +1502,13 @@ async function init() {
             : "research";
     }
   }
-  if (!blue && !project && !recipe && !idea) idea = tasks()[chosen].goal;
+  if (!blue && !project && !recipe && (query.get("template")==="research" || query.get("mode")==="client")) {
+    chosen="research";
+    idea="";
+  } else if (!blue && !project && !recipe && !idea) {
+    idea = tasks()[chosen].goal;
+  }
+
   render();
   if (blue && query.get("demo") === "1" && !project) {
     setBusy(true);
@@ -1348,6 +1526,9 @@ async function init() {
     showCloudProjects(async (row) => {
       project = await loadCloud(row, store, kind);
       if (project) {
+        chosen=project.templateId || "tool";
+        recipe=null;
+        idea=project.goal;
         await save(project, { keepPhase: true });
         step = 1;
         route();

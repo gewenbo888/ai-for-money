@@ -1304,3 +1304,35 @@ body {
 html[lang="en"] body.money {
   --display: Georgia, serif;
 }
+
+.afm-panel {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  padding: clamp(16px, 3vw, 30px);
+  margin: 20px 0;
+  background: #edf4f1;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+.afm-panel :is(p,h2,.wizard-actions) { margin: 0; }
+.afm-panel ol { margin: 0; padding-left: 1.25em; }
+.afm-panel li + li { margin-top: 10px; }
+.afm-panel textarea { min-height: 96px; }
+.afm-panel summary { cursor: pointer; font-weight: 600; }
+.afm-panel a:not(.button) { color: #235741; text-decoration: underline; }
+#brief-preview { white-space: pre-wrap; font: inherit; padding: 18px; background: white; }
+@media print {
+  body:has(#brief-preview) *:not(:has(#brief-preview),#brief-preview,#brief-preview *) { display: none !important; }
+  body:has(#brief-preview) :is(#main,.wizard-form,.afm-panel,details,#brief-preview) {
+    display: block; margin: 0; padding: 0; background: white; color: black; overflow: visible;
+  }
+}
+#brief-preview h2 { font-size: 1.55em; }
+#brief-preview h3 { font-size: 1.05em; margin: 1.35em 0 .35em; break-after: avoid; }
+.afm-panel .text-button { justify-self: start; text-align: left; overflow-wrap: anywhere; }
+.afm-panel .wizard-actions { margin-top: 0; }
+@media print {
+  #brief-preview { font: 11pt/1.65 system-ui, sans-serif; }
+}
