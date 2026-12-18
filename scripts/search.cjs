@@ -97,10 +97,16 @@ ${pages.map(p=>`- [${p.title}](${url(p)}): ${p.summary}`).join("\n")}
 
 ${recipes.map(r=>`- [${r.title}](${base}${link(r)}): ${r.need} ${r.deliverable}`).join("\n")}`);
   }
-  fs.writeFileSync(path.join(dir,"sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+  function writeMap(name, entries) {
+    fs.writeFileSync(path.join(dir,name), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u=>`  <url><loc>${u}</loc></url>`).join("\n")}
+${entries.map(u=>`  <url><loc>${u}</loc></url>`).join("\n")}
 </urlset>\n`);
+  }
+  // Keep the existing feed stable for subscribers and allow independent fetches per language.
+  writeMap("sitemap.xml", urls);
+  writeMap("sitemap-en.xml", urls.filter(u=>u.startsWith(origin+"en/")));
+  writeMap("sitemap-zh.xml", urls.filter(u=>!u.startsWith(origin+"en/")));
   fs.writeFileSync(path.join(dir,"llms.txt"), `# AI for Money
 
 > AI for Money helps people choose projects, create deliverables and track acceptance and actual costs. Examples are illustrative, not offers of work or earnings forecasts.

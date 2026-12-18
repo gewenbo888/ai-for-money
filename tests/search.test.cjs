@@ -67,3 +67,11 @@ for (const lang of ["zh","en"]) test(lang+" recipes have distinct static briefs 
     assert.equal(body.split('href="/start.html?recipe='+r.id+'&amp;lang='+lang+'"').length,3);
   }
 });
+
+test("Language sitemaps partition the public URLs without changing the original feed",()=>{
+  const locations = name => [...read(name).matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
+  const zh=locations("sitemap-zh.xml"),en=locations("sitemap-en.xml");
+  assert.deepEqual(zh.concat(en),locations("sitemap.xml"));
+  assert.deepEqual(en,zh.map(url=>url.replace(base,base+"en/")));
+  assert.equal(new Set([...zh,...en]).size,68);
+});
