@@ -7,7 +7,22 @@ export class Store{
  constructor(kind){this.kind=kind;this.memory={projects:new Map(),assets:new Map()};this.healthy=true;this.ready=new Promise(resolve=>{let r;try{r=indexedDB.open('psy-'+kind+'-projects-v1',1)}catch{this.healthy=false;resolve();return}r.onupgradeneeded=()=>{for(const name of ['projects','assets'])r.result.createObjectStore(name,{keyPath:'id'})};r.onsuccess=()=>{this.db=r.result;this.db.onversionchange=()=>{this.db.close();this.healthy=false};resolve()};r.onerror=()=>{this.healthy=false;resolve()};r.onblocked=()=>{this.healthy=false;resolve()}})}
  async all(name){await this.ready;let items=[];if(this.db&&this.healthy)try{items=await new Promise((resolve,reject)=>{const r=this.db.transaction(name).objectStore(name).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}catch{this.healthy=false}for(const v of items){const current=this.memory[name].get(v.id);if(!current||(name==='projects'&&String(v.updated||'')>String(current.updated||'')))this.memory[name].set(v.id,v)}return [...this.memory[name].values()]}
  async get(name,id){await this.ready;if(this.memory[name].has(id))return this.memory[name].get(id);if(!this.db||!this.healthy)return null;try{const v=await new Promise((resolve,reject)=>{const r=this.db.transaction(name).objectStore(name).get(id);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});if(v)this.memory[name].set(id,v);return v}catch{this.healthy=false;return null}}
- async put(name,value){await this.ready;const snapshot=structuredClone(value);this.memory[name].set(snapshot.id,snapshot);if(!this.db||!this.healthy)throw Error('storage');try{await new Promise((resolve,reject)=>{const tx=this.db.transaction(name,'readwrite');tx.objectStore(name).put(snapshot);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}catch(e){this.healthy=false;throw e}}
+ async put(name,value){await this.ready;const snapshot=structuredClone(value);this.memory[name].set(snapshot.id,snapshot);if(!this.db||!this.healthy)throw Error('storage');try{await new Promise((resolve,reject)=>{const tx=this.db.transaction(name,'readwrite');const table=tx.objectStore(name);
+ if(name==='projects' && snapshot.kind==='money'){
+   const read=table.get(snapshot.id);
+   read.onsuccess=()=>{
+     // A stale tab saving a form must not erase a pair received by another tab.
+     const incoming=read.result?.outputs?.filter(o=>o.sourceOutputId &&
+       !snapshot.outputs.some(item=>item.id===o.id)) || [];
+     if(incoming.length){
+       snapshot.outputs.push(...incoming);
+       reopen(snapshot);
+       snapshot.checks.forEach(c=>c.done=false);
+     }
+     table.put(snapshot);
+   };
+ }else table.put(snapshot);
+ tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}catch(e){this.healthy=false;throw e}}
 }
 const crcTable=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0});
 function crc(data){let c=0xffffffff;for(const b of data)c=crcTable[(c^b)&255]^(c>>>8);return(c^0xffffffff)>>>0}
@@ -76,20 +91,26 @@ export async function receiveFilm(store, projectId, output) {
     const tx=store.db.transaction(["projects","assets"],"readwrite");
     const projects=tx.objectStore("projects");
     const read=projects.get(projectId);
-    let updated;
+    let updated, existing;
     tx.onabort=()=>reject(tx.error || Error("storage"));
     tx.oncomplete=()=>{
       if (updated) {
         store.memory.projects.set(projectId,structuredClone(updated));
         for (const file of files) store.memory.assets.set(file.id,file);
       }
-      resolve(updated);
+      if (existing) store.memory.projects.set(projectId,structuredClone(existing));
+      resolve(updated || existing);
     };
     read.onsuccess=()=>{
       const target=read.result;
       if (!target || target.kind!=="money" || target.archived) return tx.abort();
       const prior=target.outputs.filter(o=>o.sourceOutputId===output.id);
-      if (prior.length===2 && prior.every(o=>!o.archived)) return;
+      if (prior.length===2) {
+        // Another tab may have committed this version while this one was suspended.
+        const cached=store.memory.projects.get(projectId);
+        if (!cached?.outputs.some(o=>o.sourceOutputId===output.id)) existing=target;
+        return;
+      }
       if (prior.length || target.outputs.length+2>40) return tx.abort();
       for (const file of files) {
         tx.objectStore("assets").add(file);

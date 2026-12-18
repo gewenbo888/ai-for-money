@@ -1,3 +1,4 @@
+import { blueOrigin, filmInbox, filmKey } from "./film-inbox.js";
 import {
   receiveFilm,
   zip,
@@ -270,11 +271,16 @@ function startPanel() {
 function techLink() {
   return `<a href="https://sovereign-ai.psyverse.fun/" target="_blank" rel="noopener noreferrer">${tr("可选工具 · Sovereign AI 免费诊断 ↗","Optional · Sovereign AI diagnostics ↗")}</a>`;
 }
+function receivedFilmLink() {
+  if (blue || !project.outputs.some(o=>o.sourceOutputId && !o.archived && /\.srt$/i.test(o.name))) return "";
+  return `<div class="afm-panel"><strong>${tr("蓝果成片与字幕已保存","BlueFruit video and captions saved")}</strong>
+    <button class="button" data-action="view-film">${tr("查看成片与字幕","View video and captions")}</button></div>`;
+}
 function planPanel() {
   const items = blue
     ? project.shots.filter((x) => !x.archived)
     : project.tasks.filter((x) => !x.archived);
-  return `<div class="wizard-heading"><h1>${tr(blue ? "把故事，拆成看得见的镜头。" : "把目标，变成能完成的任务。", blue ? "Shape the story into shots." : "Turn the goal into clear tasks.")}</h1><p>${tr("直接修改下面的草稿。已有内容会随时保存。", "Edit the draft below. Your changes are saved as you go.")}</p></div><div class="wizard-actions">${!blue&&chosen==="tool"?techLink():""}<button class="button" data-action="ai-plan">${tr(blue ? "用 AI 帮我拆分镜" : "用 AI 完善计划", blue ? "Plan shots with AI" : "Refine plan with AI")}</button>${blue ? `<button class="text-button" data-action="add-shot">${icon("plus")}${tr("添加镜头", "Add shot")}</button>` : ""}</div><div class="wizard-plan">${items.map((s, i) => (blue ? `<article class="wizard-card" data-id="${s.id}"><div class="wizard-card-head"><b>${String(i + 1).padStart(2, "0")}</b><label class="sr-only" for="title-${s.id}">${tr("镜头名称", "Shot name")}</label><input id="title-${s.id}" data-shot="title" data-id="${s.id}" value="${esc(s.title)}" maxlength="200"></div><div class="grid"><label class="wide">${tr("画面描述", "Visual description")}<textarea data-shot="description" data-id="${s.id}" maxlength="3000">${esc(s.description)}</textarea></label><label>${tr("画面字幕", "Caption")}<textarea data-shot="narration" data-id="${s.id}" maxlength="350">${esc(s.narration)}</textarea></label><label>${tr("秒数", "Seconds")}<input data-shot="duration" data-id="${s.id}" type="number" min="0.5" max="30" step="0.5" value="${s.duration}"></label></div><button class="text-button" data-action="remove-shot" data-id="${s.id}" ${items.length < 2 ? "disabled" : ""}>${tr("移除镜头", "Remove shot")}</button></article>` : `<article class="wizard-card"><label>${tr("任务", "Task")} ${i + 1}<input data-task="title" data-id="${s.id}" value="${esc(s.title)}" maxlength="300"></label><label>${tr("完成记录或证据", "Completion notes or evidence")}<textarea data-task="evidence" data-id="${s.id}" maxlength="3000">${esc(s.evidence)}</textarea></label><label class="check"><input type="checkbox" data-task-done="${s.id}" ${s.status === "done" ? "checked" : ""}>${tr("这一步已完成", "This task is complete")}</label></article>`)).join("")}</div>${actions()}`;
+  return `${receivedFilmLink()}<div class="wizard-heading"><h1>${tr(blue ? "把故事，拆成看得见的镜头。" : "把目标，变成能完成的任务。", blue ? "Shape the story into shots." : "Turn the goal into clear tasks.")}</h1><p>${tr("直接修改下面的草稿。已有内容会随时保存。", "Edit the draft below. Your changes are saved as you go.")}</p></div><div class="wizard-actions">${!blue&&chosen==="tool"?techLink():""}<button class="button" data-action="ai-plan">${tr(blue ? "用 AI 帮我拆分镜" : "用 AI 完善计划", blue ? "Plan shots with AI" : "Refine plan with AI")}</button>${blue ? `<button class="text-button" data-action="add-shot">${icon("plus")}${tr("添加镜头", "Add shot")}</button>` : ""}</div><div class="wizard-plan">${items.map((s, i) => (blue ? `<article class="wizard-card" data-id="${s.id}"><div class="wizard-card-head"><b>${String(i + 1).padStart(2, "0")}</b><label class="sr-only" for="title-${s.id}">${tr("镜头名称", "Shot name")}</label><input id="title-${s.id}" data-shot="title" data-id="${s.id}" value="${esc(s.title)}" maxlength="200"></div><div class="grid"><label class="wide">${tr("画面描述", "Visual description")}<textarea data-shot="description" data-id="${s.id}" maxlength="3000">${esc(s.description)}</textarea></label><label>${tr("画面字幕", "Caption")}<textarea data-shot="narration" data-id="${s.id}" maxlength="350">${esc(s.narration)}</textarea></label><label>${tr("秒数", "Seconds")}<input data-shot="duration" data-id="${s.id}" type="number" min="0.5" max="30" step="0.5" value="${s.duration}"></label></div><button class="text-button" data-action="remove-shot" data-id="${s.id}" ${items.length < 2 ? "disabled" : ""}>${tr("移除镜头", "Remove shot")}</button></article>` : `<article class="wizard-card"><label>${tr("任务", "Task")} ${i + 1}<input data-task="title" data-id="${s.id}" value="${esc(s.title)}" maxlength="300"></label><label>${tr("完成记录或证据", "Completion notes or evidence")}<textarea data-task="evidence" data-id="${s.id}" maxlength="3000">${esc(s.evidence)}</textarea></label><label class="check"><input type="checkbox" data-task-done="${s.id}" ${s.status === "done" ? "checked" : ""}>${tr("这一步已完成", "This task is complete")}</label></article>`)).join("")}</div>${actions()}`;
 }
 function briefSections() {
   return [
@@ -493,7 +499,7 @@ function filmPanel() {
       <button class="button primary" data-action="render-film">${tr("生成成片和 SRT 字幕","Render video & SRT")}</button>
     </div>
     <div id="recording" hidden><progress id="render-progress" max="1" value="0"></progress><p id="render-label" role="status"></p><button class="button" data-action="cancel-render">${tr("停止","Stop")}</button></div>
-    <small>${tr("也可打开蓝果制作台。请保留本页，录制完成后成片和 SRT 字幕会自动回到这里。","Keep this page open while recording in BlueFruit. The video and SRT will return automatically.")}</small>
+    <small>${tr("蓝果收到简报后即可关闭本页。用同一浏览器重开原项目，会自动接收成片和 SRT 字幕。","Once BlueFruit receives your brief, you can close this page. Reopen the project in this browser to receive the video and SRT.")}</small>
     <div class="wizard-actions"><button class="button" data-action="blue-handoff">${tr("打开蓝果制作台 ↗","Open BlueFruit ↗")}</button>
     <button class="button" data-action="attach-srt">${tr("手动添加字幕（备用）","Attach SRT (optional)")}</button></div>
   </section>`;
@@ -581,7 +587,14 @@ function outputPanel() {
 function advanced() {
   return `<details class="wizard-advanced"><summary>${tr("更多设置与 AI 服务", "More settings & AI service")}</summary><p>${tr("生成只在你点击时调用。当前图片生成服务受限，上传与导出仍可使用。", "Generation runs only when requested. Image generation is currently limited; upload and export remain available.")}</p><button class="button" data-action="account">${tr("登录账号", "Sign in")}</button><button class="button" data-action="owner-connect">${tr("所有者：连接生成服务", "Owner: connect generation service")}</button><input id="owner-file" type="file" accept=".json" hidden></details>`;
 }
+const watchFilms = filmInbox(store,()=>project,updated=>{
+  if (project?.id!==updated.id) return;
+  project=updated;
+  render();
+  notify(tr("已从蓝果接收成片和 SRT 字幕。","Received the video and SRT from BlueFruit."));
+},()=>notify(tr("暂时无法接收蓝果成片，请确认站点存储可用后重新打开项目。","Check site storage and reopen the project to receive the film.")));
 function render() {
+  if (!blue) watchFilms();
   objectURLs.forEach((u) => URL.revokeObjectURL(u));
   objectURLs = [];
   document.title = blue
@@ -1079,13 +1092,8 @@ async function importOwner(file) {
     );
   }
 }
-function blueOrigin() {
-  return location.hostname === "127.0.0.1"
-    ? "http://127.0.0.1:4191"
-    : "https://bluefruit.psyverse.fun";
-}
 function handoff() {
-  const origin = blueOrigin(),
+  const origin = blueOrigin,
     nonce = uid(),
     sourceId = project.id,
     handoffBrief = {
@@ -1093,6 +1101,7 @@ function handoff() {
       goal: project.goal,
       scope: project.scope,
       autoReturnPair: true,
+      recoveryKey: filmKey(sourceId,true),
       sourceProjectId: project.id,
       checks: project.checks.filter((c) => !c.archived).map((c) => c.title),
     };
@@ -1103,6 +1112,7 @@ function handoff() {
       return;
     if (e.data.type === "BLUEFRUIT_READY") {
       ready = true;
+      watchFilms();
       child.postMessage(
         { type: "BLUEFRUIT_BRIEF", nonce, brief: handoffBrief },
         origin,
@@ -1115,12 +1125,9 @@ function handoff() {
       );
     }
     if (e.data.type === "BLUEFRUIT_BRIEF_SAVED")
-      notify(
-        tr(
-          "简报已在蓝果保存，可开始制作。",
-          "Your brief is saved in BlueFruit. Start creating there.",
-        ),
-      );
+      notify(e.data.recoverable
+        ? tr("简报已保存。可关闭本页，之后用同一浏览器重开原项目。","Brief saved. You may close this page and reopen this project in the same browser.")
+        : tr("简报已传递。自动恢复不可用，请保持本页打开。","Brief sent. Keep this page open because recovery is unavailable."));
     if (e.data.type === "BLUEFRUIT_RESULT") {
       const {output, sourceProjectId}=e.data;
       if (sourceProjectId!==sourceId || !output?.id) return;
@@ -1398,6 +1405,10 @@ document.addEventListener("click", async (e) => {
         break;
       case "submit":
         await submitFilm(project, store);
+        break;
+      case "view-film":
+        changeStep(2);
+        $("#maker-result")?.scrollIntoView({block:"center"});
         break;
       case "blue-handoff":
         handoff();
