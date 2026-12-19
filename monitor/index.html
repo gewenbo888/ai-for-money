@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>搜索与推荐 · AI for Money</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1130px;padding:32px 24px 72px;background:#f4f6f5;font:15px/1.6 system-ui;color:#192d28}
+header,nav,.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a{color:#116047}header{border-bottom:1px solid #d2dfd8;padding-bottom:16px}h1{font-size:32px;margin:24px 0 8px;letter-spacing:-1px}
+h2{font-size:20px;margin:0}p,small{color:#51685d;font-size:13px}section,.tile{background:white;border:1px solid #dce5e0;border-radius:12px;padding:20px;margin-top:16px}
+nav{justify-content:flex-start;gap:8px}select,button,input{border:1px solid #cddad2;border-radius:8px;background:white;padding:10px 12px;color:inherit;font:inherit;max-width:100%}
+button{cursor:pointer;background:#16543f;color:white}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile b{display:block;font-size:28px;font-variant-numeric:tabular-nums}.tile:first-child{background:#164e3c;color:white}.tile:first-child small{color:#ddf1e0}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:10px 6px;border-bottom:1px solid #e8eeea}
+th{color:#51685d;font-size:13px}td:first-child,th:first-child{text-align:left}td:first-child{overflow-wrap:anywhere}
+#requestRows td:nth-child(2){white-space:nowrap}#requestRows td:last-child{width:26%}#requestRows td:first-child{width:50%}#pages td:first-child{max-width:290px}summary{cursor:pointer}#mode{color:#82520a}
+@media(max-width:680px){body{padding:16px 12px}section,.tile{padding:14px}.grid{grid-template-columns:1fr 1fr;gap:8px}.tile{margin-top:8px}h1{font-size:26px}table{font-size:13px}th,td{padding:9px 3px}#pages tr{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;text-align:left;padding:10px 0}#pages td:first-child{grid-column:1/-1;max-width:none;font-weight:600}#pages thead{display:none}#pages td:not(:first-child):before{content:attr(data-label);display:block;font-size:11px;color:#51685d}}
+</style></head><body>
+<header><strong>AI for Money　/　效果监测</strong><a href="/">浏览网站</a></header>
+<h1>搜索与 AI 推荐</h1>
+<nav><select id="language" aria-label="落地页语言"><option value="">中英文全部</option><option value="zh">中文</option><option value="en">English</option></select>
+<select aria-label="站长平台" id="provider"><option>Google</option><option>Bing</option></select>
+<select aria-label="访问数据" id="data"><option value="">正式访问</option><option value="?local">本地测试</option></select>
+<button id="reload">刷新</button></nav>
+<p id="status"></p><p id="sitemap"></p>
+<div class="grid" id="metrics"></div>
+<section id="requests" hidden><h2>优先收录申请</h2>
+<p id="requestNote"></p><div id="requestRows"></div></section>
+<section id="legacy" hidden><h2>原有站点统计</h2><p id="historic"></p><details><summary>查看历史引荐来源</summary><div id="refs"></div></details></section>
+<section><h2>从落地页到创建项目</h2><p id="mode"></p>
+<div class="head"><select id="source" aria-label="推荐来源"><option value="">全部来源</option><option value="AI">仅 AI 来源</option></select><strong id="rate"></strong></div>
+<div id="channels"></div>
+<p>按首次落地页归因。同一标签页连续 30 分钟无活动后重新计数。进入率为成功打开工作台的访问占比，创建率按首次保存计算。AI 仅计可识别的引荐域名或来源标签，无法衡量未点击的引用。</p></section>
+<section><div class="head"><h2 id="heading">页面明细</h2><input id="filter" type="search" placeholder="筛选网址" aria-label="筛选网址"></div>
+<p>搜索指标按所选平台显示。来源筛选只影响站内访问、进入和创建。— 表示缺少数据。收录状态与曝光独立核算。</p>
+<div id="pages"></div></section>
+<section><details><summary>数据连接与统计口径</summary>
+<p><a href="/google/connect">Google 只读授权</a> · <a href="https://search.google.com/search-console/">Search Console</a> · <a href="https://www.bing.com/webmasters/">Bing Webmaster Tools</a></p>
+<p>在本地配置授权后运行 npm run monitor:sync。Google 展示截至三天前的 28 天数据及最近一次网址检查。Bing 展示热门页面接口返回的汇总，未返回的页面不按零计算。Bing 收录只使用独立核验结果。</p>
+<p>本地测试只包含当前服务进程内的模拟访问，不写入正式数据库。站长平台的快照不随访问数据切换。</p></details></section>
+<script>
+const $=s=>document.getElementById(s), ai=s=>!["Google","Bing","Direct","Other"].includes(s);
+let report;
+const sum=(rows,key)=>rows.reduce((n,r)=>n+r[key],0);
+const pct=(n,d)=>d?(100*n/d).toFixed(1)+"%":"—";
+function table(el,headers,rows){
+ const t=document.createElement("table"),head=t.createTHead().insertRow();
+ for(const h of headers){const th=document.createElement("th");th.textContent=h;head.append(th)}
+ const body=t.createTBody();
+ for(const row of rows){
+  const tr=body.insertRow();
+  row.forEach((v,i)=>{const td=tr.insertCell();td.dataset.label=headers[i];td.textContent=v??"—"})
+ }
+ $(el).replaceChildren(t);
+}
+function draw(){
+ if(!report)return;
+ const lang=$("language").value,k=$("provider").value,src=$("source").value;
+ const paths=report.pages.filter(p=>!lang||(p.startsWith("/en/")?"en":"zh")===lang);
+ const search=report.search[k], values=paths.map(p=>search.values[p]||{}), known=values.filter(v=>["已收录","未收录"].includes(v.index));
+ const rows=(report.rows||[]).filter(r=>paths.includes(r.path)&&(!src||(src==="AI"?ai(r.source):src===r.source)));
+ const measured=values.filter(v=>Number.isFinite(v.impressions));
+ const imp=sum(measured,"impressions"),clicks=sum(measured,"clicks");
+ $("status").textContent=[k,search.status,search.period,search.asOf&&new Date(search.asOf).toLocaleString(),"已核验 "+known.length+" / "+paths.length+" 页","已返回搜索数据 "+measured.length+" 页"].filter(Boolean).join(" · ");
+ $("sitemap").textContent=search.sitemap?"Sitemap · "+search.sitemap+(search.inspectionDate?" 核验快照 "+new Date(search.inspectionDate).toLocaleString():""):"";
+ function indexLabel(v){
+  if(v?.index)return v.index;
+  if(v?.previous)return "未复查（上次"+v.previous+"）";
+  return "未知";
+ }
+ const previous=values.filter(r=>r.previous);
+ if(previous.length)$("status").textContent+=" · "+previous.length+" 页沿用 "+new Date(previous[0].indexDate).toLocaleString()+" 的历史记录，未计入本次核验";
+ const queue=Object.entries(search.requests||{}).filter(([p])=>paths.includes(p));
+ $("requests").hidden=queue.length===0;
+ $("requestNote").textContent="平台已受理 "+queue.filter(([,s])=>s==="已受理").length+" / "+queue.length+" 项。受理仅代表进入处理队列，收录状态来自网址检查。";
+ table("requestRows",["网址","申请","收录"],queue.map(([p,s])=>[p,s,indexLabel(search.values[p])]));
+ const old=report.legacy;
+ $("legacy").hidden=!old||!!$("data").value;
+ if(old){
+  $("historic").textContent="全站累计 "+old.total+" 次浏览，近 "+old.days+" 天 "+old.views+" 次（截至 "+old.last+"）。旧统计无法按入口语言和制作阶段交叉归因，不受筛选影响。";
+  table("refs",["来源域名","累计浏览"],old.referrers.map(r=>[r.name,r.count]));
+ }
+ $("metrics").replaceChildren();
+ for(const [label,value] of [["已收录 / 已核验",known.length?known.filter(v=>v.index==="已收录").length+" / "+known.length:"—"],["搜索曝光",measured.length?imp:"—"],["搜索点击",measured.length?clicks:"—"],["搜索点击率",pct(clicks,imp)]]){
+  const tile=document.createElement("div");tile.className="tile";const text=document.createElement("small"),v=document.createElement("b");
+  text.textContent=label;v.textContent=value;tile.append(text,v);$("metrics").append(tile);
+ }
+ $("mode").textContent=report.mode;
+ const stats=rs=>report.rows?[sum(rs,"visits"),sum(rs,"starts"),sum(rs,"creates")]:[null,null,null];
+ const [v,s,c]=stats(rows);
+ $("rate").textContent="进入率 "+pct(s,v)+"　创建率 "+pct(c,v);
+ const groups=[...new Set(rows.map(r=>r.source+" · "+({referrer:"引荐",tag:"标签",none:"直接"}[r.via])))];
+ const names={Direct:"直接或未知",Other:"其他"};
+ table("channels",["来源","访问","进入","创建"],[["合计",v,s,c],...groups.map(g=>{
+  const [src,via]=g.split(" · ");
+  return [(names[src]||src)+(via==="标签"?" · 标签":""),...stats(rows.filter(r=>r.source===src&&({referrer:"引荐",tag:"标签",none:"直接"}[r.via]===via)))];
+ })]);
+ const visible=paths.filter(p=>p.includes($("filter").value.trim()));
+ $("heading").textContent="页面明细 · "+visible.length;
+ table("pages",["落地页","收录","曝光","点击","访问","进入","创建"],visible.map(p=>{
+  const val=search.values[p]||{};
+  return [p,indexLabel(val),val.impressions,val.clicks,...stats(rows.filter(r=>r.path===p))];
+ }));
+}
+let generation=0;
+async function load(){
+ const n=++generation;
+ try{
+  const res=await fetch("/report"+$("data").value);
+  const next=await res.json();
+  if(n!==generation)return;
+  report=next;
+  const select=$("source"),prev=select.value;
+  select.length=2;
+  for(const s of new Set((report.rows||[]).map(r=>r.source)))select.add(new Option(s,s));
+  select.value=prev;if(select.selectedIndex<0)select.selectedIndex=0;
+  draw();
+ }catch{if(n===generation){$("status").textContent="加载失败，请检查本地服务";report=null;for(const id of ["metrics","channels","pages","mode","rate","sitemap","historic","refs","requestRows","requestNote"])$(id).replaceChildren()}}
+}
+for(const id of ["language","provider","source","filter"])$(id).oninput=draw;
+$("reload").onclick=$("data").onchange=load;
+load();
+</script></body></html>

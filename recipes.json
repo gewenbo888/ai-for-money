@@ -1178,7 +1178,7 @@
       "链上收款"
     ],
     "reference": "https://sovereign-ai.psyverse.fun/",
-    "verification": "已上线 66 工具 + Official MCP Registry 收录 (2026-12)",
+    "verification": "已上线 67 工具 + Official MCP Registry 收录 (2026-12)",
     "steps": [
       "约定输入长度、计数规则与模拟调用上限",
       "实现测试工具并用固定样例校验返回字段",

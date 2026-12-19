@@ -54,3 +54,13 @@ for (const d of ["assets", "output"])
   }
 require("./search.cjs")("public");
 fs.copyFileSync("en/index.html", "public/en/index.html");
+
+// Instrument public entry points only in built output. Load before creator.js on the editor.
+fs.copyFileSync("monitor/events.js","public/events.js");
+for (const route of [...require("../server/funnel").pages, "/start.html"]) {
+  const file = path.join("public", route, route.endsWith("/") ? "index.html" : "");
+  const html = fs.readFileSync(file,"utf8");
+  fs.writeFileSync(file,html.replace("</head>",'<script defer src="/events.js"></script></head>')
+    .replace('<script type="module" src="/creator.js"></script>',"")
+    .replace("</head>",route==="/start.html"?'<script type="module" src="/creator.js"></script></head>':"</head>"));
+}

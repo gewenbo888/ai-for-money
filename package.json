@@ -6,6 +6,8 @@
   "scripts": {
     "build": "node scripts/build.cjs",
     "test": "node --test tests/*.cjs",
-    "search": "node scripts/search.cjs"
+    "search": "node scripts/search.cjs",
+    "monitor": "node --env-file-if-exists=.env.monitor monitor/local.cjs",
+    "monitor:sync": "node --env-file-if-exists=.env.monitor monitor/sync.cjs"
   }
 }

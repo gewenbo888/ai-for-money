@@ -835,6 +835,7 @@ async function makeProject(demo = false) {
   project = p;
   idea = p.goal;
   await save();
+  if (!blue && !demo) window.dispatchEvent(new Event("afm:created"));
   step = 1;
   route();
   render();
@@ -1787,6 +1788,7 @@ async function init() {
   }
 
   render();
+  if (!blue && !project) window.dispatchEvent(new Event("afm:ready"));
   if (blue && query.get("demo") === "1" && !project) {
     setBusy(true);
     try {
