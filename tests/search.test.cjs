@@ -75,3 +75,38 @@ test("Language sitemaps partition the public URLs without changing the original 
   assert.deepEqual(en,zh.map(url=>url.replace(base,base+"en/")));
   assert.equal(new Set([...zh,...en]).size,74);
 });
+
+test("All indexed pages have a resolvable preview and cite visible project content", () => {
+  const llms = read("llms.txt");
+  const image = base + "og.png";
+  assert.ok(fs.statSync("og.png").size > 0);
+  for (const [,url] of read("sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)) {
+    const file = url.slice(base.length);
+    const home = url.endsWith("/");
+    const html = read(home ? file+"index.html" : file);
+    const schema = JSON.parse(html.match(/ld\+json">(.*?)<\/script>/)[1]);
+    const page = schema["@graph"]?.[0] || schema;
+    assert.equal(page.image,image,url);
+    assert.ok(html.includes(`property="og:image" content="${image}"`),url);
+    assert.ok(html.includes(`name="twitter:image" content="${image}"`),url);
+    if (home) {
+      const recipes = require("../recipes.json");
+      assert.ok(html.includes(String(recipes.length)+" "),url);
+      const samples = [...html.matchAll(/href="\/([^"]+\.html)#example"/g)];
+      assert.ok(samples.length >= 3,url);
+      for (const [,target] of samples) {
+        assert.ok(target.startsWith(file+"projects/"),target);
+        assert.ok(read(target).includes('id="example"'),target);
+      }
+    } else if (page["@type"] === "CollectionPage") {
+      assert.equal(page.mainEntity.numberOfItems,page.mainEntity.itemListElement.length);
+    } else {
+      assert.equal(page.mainEntityOfPage,url);
+      assert.ok(page.articleBody,url);
+      for (const anchor of file.includes("projects/") ? ["example","acceptance"] : ["acceptance"]) {
+        assert.ok(llms.includes(`(${url}#${anchor})`),url);
+        assert.ok(html.includes(`<section id="${anchor}">`),url);
+      }
+    }
+  }
+});

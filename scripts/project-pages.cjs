@@ -1,6 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
-const {alternates,switcher} = require("./locale.cjs");
+const {alternates,switcher,social,pageInfo} = require("./locale.cjs");
 const esc = s => s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll('"',"&quot;");
 const link = r => "projects/" + r.slug + ".html";
 
@@ -12,13 +12,20 @@ function renderProjects(dir, base, recipes, en) {
   for (const r of recipes) {
     const url = base + link(r);
     const title = r.title + t("｜制作步骤、交付示例与验收标准", " | Steps, example and acceptance criteria");
-    const description = en ? r.need + " Follow the steps and review a sample deliverable." : r.need + " 交付物包括" + r.deliverable + "。";
+    const description = en ? r.deliverable + ". " + r.need : r.need + " 交付物包括" + r.deliverable + "。";
     const crumbs = [[t("首页","Home"),base],[t("项目目录","Project directory"),base+"project-library.html"],[r.title,url]];
+    const sections = [
+      ["need",t("具体需求","Project brief")],
+      ...(r.toolGuide ? [["tool",t("工具用法","Tool guide")]] : []),
+      ["steps",t("制作步骤","Production steps")],
+      ["example",t("交付示例","Example deliverable")],
+      ["acceptance",t("验收标准","Acceptance criteria")]
+    ];
     const schema = {
       "@context":"https://schema.org","@graph":[
         {"@type":"TechArticle",url,headline:title,description,inLanguage:lang,
-          image:base+"og.png",about:r.title,articleSection:en ? ["Project brief","Production steps","Example deliverable","Acceptance criteria"] : ["具体需求","制作步骤","交付示例","验收标准"],
-          articleBody:[r.need,...(r.toolGuide?[r.toolGuide]:[]),...r.steps,t("模拟示例：","Illustrative example. ")+r.example,...r.acceptance].join("\n")},
+          ...pageInfo(url), about:r.title, articleSection:sections.map(([,label])=>label),
+          articleBody:[r.deliverable,r.need,...(r.toolGuide?[r.toolGuide]:[]),...r.steps,t("模拟示例：","Illustrative example. ")+r.example,...r.acceptance].join("\n")},
         {"@type":"BreadcrumbList",itemListElement:crumbs.map(([name,item],i)=>({
           "@type":"ListItem",position:i+1,name,item
         }))}
@@ -36,12 +43,13 @@ function renderProjects(dir, base, recipes, en) {
 ${alternates(link(r))}<link rel="canonical" href="${url}"><link rel="stylesheet" href="/workbench.css">
 <meta property="og:type" content="article"><meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${base}og.png"><meta name="twitter:card" content="summary_large_image">
+${social(en)}
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll("<","\\u003c")}</script>
 </head><body><main class="reading project-guide">
 <nav aria-label="${t("当前位置","Breadcrumb")}"><a class="brand" href="${root}">AI for Money</a> / <a href="${root}project-library.html#${r.id}">${t("项目目录","Project directory")}</a>${switcher(link(r),en)}</nav>
 <h1>${esc(r.title)}</h1>
 <p class="scope"><strong>${t("交付物","Deliverables")}</strong>　${esc(r.deliverable)}</p>
+<nav class="guide-links" aria-label="${t("本页目录","On this page")}">${sections.map(([id,label])=>`<a href="#${id}">${label}</a>`).join(" ")}</nav>
 <section id="need"><h2>${t("具体需求","Project brief")}</h2><p>${esc(r.need)}</p>
 ${start}<small>${t("打开后可修改需求，再创建项目。","Edit the brief before creating your project.")}</small></section>
 ${r.toolGuide?`<section id="tool"><h2>${t("工具怎么用？","How to use the tool")}</h2><p>${esc(r.toolGuide)}</p><p>${t("在第三步载入模拟样例或导入脱敏数据。工具在浏览器本地运行，最多处理 1000 条记录。完成自检后自行发送，收到反馈后记录验收和实际收支。","In step three, load the sample or import redacted data. The tool runs locally in your browser with up to 1,000 records. Review and send the work yourself, then record acceptance and actual costs and payments.")}</p></section>\n`:""}<section id="steps"><h2>${t("制作步骤","Production steps")}</h2><ol>${items(r.steps)}</ol></section>

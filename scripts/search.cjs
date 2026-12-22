@@ -2,7 +2,7 @@ const path = require("node:path");
 const fs = require("node:fs");
 const {renderProjects, link} = require("./project-pages.cjs");
 
-const {base:origin,alternates,switcher} = require("./locale.cjs");
+const {base:origin,alternates,switcher,social,pageInfo} = require("./locale.cjs");
 const zhGuides = [
   {
     slug: "research-brief", name: "研究简报", template: "research",
@@ -63,16 +63,16 @@ const output = path.join(dir,root);
     const list = p === catalog;
     const schema = {
       "@context": "https://schema.org", "@type": list ? "CollectionPage" : "TechArticle",
-      url: url(p), name:p.title, description:p.summary, inLanguage:lang,
-      ...(list ? {mainEntity: {"@type":"ItemList", itemListElement:recipes.map((r,i)=>({
+      url: url(p), name:p.title, description:p.summary, inLanguage:lang, ...pageInfo(url(p)),
+      ...(list ? {mainEntity: {"@type":"ItemList", numberOfItems:recipes.length, itemListElement:recipes.map((r,i)=>({
         "@type":"ListItem",position:i+1,name:r.title,url:base+link(r)
-      }))}} : {headline:p.title, image:base+"og.png"})
+      }))}} : {headline:p.title, articleBody:[...p.steps.flat(), p.check].join("\n")})
     };
     const body = list ? recipes.map(r => `<article id="${esc(r.id)}"><h2><a href="${root}${link(r)}">${esc(r.title)}</a></h2>
 <p>${esc(r.description)}</p><strong>${en?"Deliverables":"交付物"} · ${esc(r.deliverable)}</strong>
 <p><a href="${root}${link(r)}">${en?"View steps and acceptance criteria":"查看步骤与验收标准"}</a>　<a href="/start.html?recipe=${encodeURIComponent(r.id)}&amp;lang=${en?"en":"zh"}">${en?"Start "+esc(r.title):"开始「"+esc(r.title)+"」"} →</a></p></article>`).join("\n")
-      : p.steps.map(([title,text],i)=>`<section><h2>${i+1}. ${title}</h2><p>${text}</p></section>`).join("\n") +
-      `<section><h2>${en?"How to check the deliverable":"交付前如何验收？"}</h2><p>${p.check}</p>
+      : p.steps.map(([title,text],i)=>`<section id="step-${i+1}"><h2>${i+1}. ${title}</h2><p>${text}</p></section>`).join("\n") +
+      `<section id="acceptance"><h2>${en?"How to check the deliverable":"交付前如何验收？"}</h2><p>${p.check}</p>
 <p>${en?"After acceptance, save the feedback and record actual income, expenses and refunds separately.":"客户确认后记录反馈，按实际发生的金额分别登记收入、支出和退款。"}</p>
 <a class="button primary" href="/start.html?template=${p.template}&amp;lang=${en?"en":"zh"}">${en?"Start this workflow":"开始制作"+p.name} →</a></section>`;
     write(p.slug+".html", `<!doctype html>
@@ -81,7 +81,7 @@ const output = path.join(dir,root);
 ${alternates(p.slug+".html")}<link rel="canonical" href="${url(p)}"><link rel="stylesheet" href="/workbench.css">
 <meta property="og:title" content="${p.title}"><meta property="og:description" content="${p.summary}">
 <meta property="og:type" content="${list?"website":"article"}"><meta property="og:url" content="${url(p)}">
-<meta property="og:image" content="${base}og.png"><meta name="twitter:card" content="summary_large_image">
+${social(en)}
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll("<","\\u003c")}</script></head>
 <body><main class="reading"><a class="brand" href="${root}">AI for Money</a>${switcher(p.slug+".html",en)}
 <nav class="guide-links" aria-label="${en?"Delivery guides":"交付指南"}">${nav}</nav><h1>${p.title}</h1><p>${p.summary}</p>
@@ -91,11 +91,11 @@ ${body}<nav class="guide-links"><a href="${root}#library">${en?"Browse project f
   sections.push(`## ${en?"English guides":"中文指南"}
 
 - [${en?"Home":"首页"}](${base})
-${pages.map(p=>`- [${p.title}](${url(p)}): ${p.summary}`).join("\n")}
+${pages.map(p=>`- [${p.title}](${url(p)}): ${p.summary}${p.check?` [${en?"Acceptance check":"交付验收"}](${url(p)}#acceptance)`:""}`).join("\n")}
 
 ## ${en?"English project briefs and examples":"项目详情（模拟需求与交付示例）"}
 
-${recipes.map(r=>`- [${r.title}](${base}${link(r)}): ${r.need} ${r.deliverable}${r.toolGuide?" · "+r.toolGuide:""}`).join("\n")}`);
+${recipes.map(r=>`- [${r.title}](${base}${link(r)}): ${r.need} ${r.deliverable}${r.toolGuide?" · "+r.toolGuide:""} [${en?"Sample":"示例"}](${base}${link(r)}#example) · [${en?"Acceptance":"验收"}](${base}${link(r)}#acceptance)`).join("\n")}`);
   }
   function writeMap(name, entries) {
     fs.writeFileSync(path.join(dir,name), `<?xml version="1.0" encoding="UTF-8"?>
