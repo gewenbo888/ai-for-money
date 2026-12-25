@@ -1175,7 +1175,7 @@
       "On-chain Pay"
     ],
     "reference": "https://sovereign-ai.psyverse.fun/",
-    "verification": "Live 78-tool suite + Official MCP Registry (2026-12)",
+    "verification": "Live 79-tool suite + Official MCP Registry (2026-12)",
     "steps": [
       "Define length limits, counting rules and a mock request budget",
       "Implement a test tool and verify fields against fixtures",
@@ -1357,6 +1357,55 @@
       "Exported dates match the selected range",
       "Empty reports and expired sessions produce distinct outcomes",
       "The instructions reproduce the run without saving credentials"
+    ]
+  },
+  {
+    "id": "activepieces-workflow-agency",
+    "title": "Open-source Activepieces workflow & MCP agency",
+    "category": "tech",
+    "description": "Replace metered Zapier or Make subscriptions with self-hosted Activepieces (MIT core v0.95.0 / ~400 MCPs) to deliver lead routing, sheet sync and alert automation.",
+    "deliverable": "Self-hosted Activepieces JSON flow template, webhook test fixture and client checkout page",
+    "tags": [
+      "Open-source tools",
+      "Automation",
+      "Workflow Automation"
+    ],
+    "reference": "https://github.com/activepieces/activepieces",
+    "verification": "Verified repo v0.95.0 & Docker Hub 2.61M+ pulls (2026-12)",
+    "steps": [
+      "Deploy Community Edition Activepieces via Docker under MIT core terms (excluding packages/ee) with redacted test forms and mock channels",
+      "Configure webhook triggers and field-validation steps to block missing fields, duplicates and malformed payloads",
+      "Replay valid, duplicate and timeout test payloads, logging execution runs, retries and alert outputs",
+      "Export the JSON flow template and self-hosting checklist with a 0%-fee checkout page for fixed-scope delivery"
+    ],
+    "checks": [
+      "Defined the task and acceptance criteria",
+      "Completed and checked the deliverable",
+      "Recorded target-user feedback",
+      "Recorded costs and results"
+    ],
+    "type": "consulting",
+    "difficulty": "low-code",
+    "currencies": [
+      "usd",
+      "cny"
+    ],
+    "model": "once",
+    "searchTags": [
+      "Activepieces",
+      "MIT License",
+      "Zapier Alternative",
+      "Make Alternative",
+      "MCP",
+      "Workflow Automation"
+    ],
+    "slug": "workflow-automation",
+    "need": "An operations team wants self-hosted workflow automation to replace metered Zapier tasks, syncing approved test inquiries to internal alerts and tables with a failure log.",
+    "example": "Test payload W01 contains a valid email and product name, writing one row and returning an acknowledgment; payload W02 misses the email and lands in the manual review log.",
+    "acceptance": [
+      "Replaying an identical payload does not create duplicate rows",
+      "Missing-field and timeout cases write distinct, traceable failure logs",
+      "Exported JSON templates and setup docs contain no plaintext secrets"
     ]
   },
   {

@@ -384,6 +384,8 @@
   "获取 75 件套合辑 ($59) ↗": "Get All-75-Kit Bundle ($59) ↗",
   "免费下载 6 文件样板 ZIP ↗": "Free 6-File Sample ZIP ↗",
   "试用 77 款在线工具 ↗": "Try 77 Live Tools ↗",
+  "Sovereign AI 77 件套 ($59)": "Sovereign AI All-77-Kit ($59)",
+  "已上线 79 工具 + Official MCP Registry 收录 (2026-12)": "Live 79-tool suite + Official MCP Registry (2026-12)",
   "Sovereign AI 75 件套 ($59)": "Sovereign AI All-75-Kit ($59)",
   "创建交付项目 →": "Create delivery project →",
   "链上收款": "On-chain Pay",
@@ -432,7 +434,19 @@
   "固定安装 uv tool install browser-use==1.0.12 或 pip install 'browser-use==1.0.12'，配置本地 Browser('chromium') 与自有兼容模型接口": "Pin browser-use==1.0.12 via uv tool or pip and configure local Browser('chromium') with your own OpenAI-compatible LLM endpoint",
   "按客户目标流程编写可复现的 CDP 执行脚本或通过 browser-use --mcp 暴露 browser_exec 工具，验证登录态与异常处理": "Build reproducible CDP automation scripts or expose browser_exec via browser-use --mcp, verifying session reuse and error recovery",
   "对比商业 RPA 订阅成本与单次运行耗时，导出结构化结果表（CSV/JSON）与录屏验收清单": "Benchmark SaaS RPA cost savings and runtime, exporting structured CSV/JSON outputs and a QA verification checklist",
-  "按固定项目报价或按月维护打包，生成 0% 抽成收款交付页承接竞品监控、后台填报与 QA 巡检需求": "Package fixed-fee delivery or monthly maintenance with a 0%-fee checkout page for price tracking, back-office entry and QA checks"
+  "按固定项目报价或按月维护打包，生成 0% 抽成收款交付页承接竞品监控、后台填报与 QA 巡检需求": "Package fixed-fee delivery or monthly maintenance with a 0%-fee checkout page for price tracking, back-office entry and QA checks",
+  "工作流编排": "Workflow Automation",
+  "开源工作流自动化与 MCP 编排代建方案": "Open-source Activepieces workflow & MCP agency",
+  "用 MIT 核心协议的 Activepieces (v0.95.0 / ~400 MCP) 替代按任务条数计费的 Zapier / Make，自托管交付线索分流、跨表同步与通知自动化工作流。": "Replace metered Zapier or Make subscriptions with self-hosted Activepieces (MIT core v0.95.0 / ~400 MCPs) to deliver lead routing, sheet sync and alert automation.",
+  "自托管 Activepieces Flow 导出模板、Webhook 校验脚本与客户交付单页": "Self-hosted Activepieces JSON flow template, webhook test fixture and client checkout page",
+  "已实测仓库 v0.95.0 与 Docker Hub 2.61M+ pulls (2026-12)": "Verified repo v0.95.0 & Docker Hub 2.61M+ pulls (2026-12)",
+  "按 MIT 协议范围部署社区版 Activepieces 容器（不含 packages/ee 商业目录），准备脱敏测试表单与模拟通知通道": "Deploy Community Edition Activepieces via Docker under MIT core terms (excluding packages/ee) with redacted test forms and mock channels",
+  "配置 Webhook 触发器与字段校验节点，拦截缺字段、重复提交与非预期负载": "Configure webhook triggers and field-validation steps to block missing fields, duplicates and malformed payloads",
+  "回放正常、重复与异常三组测试数据，记录流程执行日志、重试次数与失败告警输出": "Replay valid, duplicate and timeout test payloads, logging execution runs, retries and alert outputs",
+  "导出 JSON 工作流模板与自托管部署清单，结合 0% 抽成收款页交付固定报价代建套餐": "Export the JSON flow template and self-hosting checklist with a 0%-fee checkout page for fixed-scope delivery",
+  "相同测试载荷重复触发不会产生重复记录": "Replaying an identical payload does not create duplicate rows",
+  "缺字段与超时场景分别写入可追溯失败日志": "Missing-field and timeout cases write distinct, traceable failure logs",
+  "导出 JSON 模板与部署文档不含明文密钥": "Exported JSON templates and setup docs contain no plaintext secrets"
 };
  const lang = document.documentElement.lang === 'en' ? 'en' : 'zh';
  const explicit = new URLSearchParams(location.search).get('lang');

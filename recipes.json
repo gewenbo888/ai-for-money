@@ -1178,7 +1178,7 @@
       "链上收款"
     ],
     "reference": "https://sovereign-ai.psyverse.fun/",
-    "verification": "已上线 78 工具 + Official MCP Registry 收录 (2026-12)",
+    "verification": "已上线 79 工具 + Official MCP Registry 收录 (2026-12)",
     "steps": [
       "约定输入长度、计数规则与模拟调用上限",
       "实现测试工具并用固定样例校验返回字段",
@@ -1360,6 +1360,55 @@
       "导出日期与筛选条件一致",
       "无数据与登录失效有不同结果",
       "运行说明可复现且不保存账号凭据"
+    ]
+  },
+  {
+    "id": "activepieces-workflow-agency",
+    "title": "开源工作流自动化与 MCP 编排代建方案",
+    "category": "tech",
+    "description": "用 MIT 核心协议的 Activepieces (v0.95.0 / ~400 MCP) 替代按任务条数计费的 Zapier / Make，自托管交付线索分流、跨表同步与通知自动化工作流。",
+    "deliverable": "自托管 Activepieces Flow 导出模板、Webhook 校验脚本与客户交付单页",
+    "tags": [
+      "开源工具",
+      "自动化",
+      "工作流编排"
+    ],
+    "reference": "https://github.com/activepieces/activepieces",
+    "verification": "已实测仓库 v0.95.0 与 Docker Hub 2.61M+ pulls (2026-12)",
+    "steps": [
+      "按 MIT 协议范围部署社区版 Activepieces 容器（不含 packages/ee 商业目录），准备脱敏测试表单与模拟通知通道",
+      "配置 Webhook 触发器与字段校验节点，拦截缺字段、重复提交与非预期负载",
+      "回放正常、重复与异常三组测试数据，记录流程执行日志、重试次数与失败告警输出",
+      "导出 JSON 工作流模板与自托管部署清单，结合 0% 抽成收款页交付固定报价代建套餐"
+    ],
+    "checks": [
+      "已明确任务和验收标准",
+      "已完成交付物并自查",
+      "已记录目标用户反馈",
+      "已记录成本与结果"
+    ],
+    "type": "consulting",
+    "difficulty": "low-code",
+    "currencies": [
+      "usd",
+      "cny"
+    ],
+    "model": "once",
+    "searchTags": [
+      "Activepieces",
+      "MIT License",
+      "Zapier 替代",
+      "Make 替代",
+      "MCP",
+      "Workflow Automation"
+    ],
+    "slug": "workflow-automation",
+    "need": "服务团队希望把授权测试表单提交同步到内部通知与表格，用自托管工作流替代按任务条数计费的 SaaS，并保留失败重试记录。",
+    "example": "测试载荷 W01 含有效邮箱和产品名称，同步后返回成功回执并写入记录表；缺少邮箱的 W02 被拦截并写入待人工复核日志。",
+    "acceptance": [
+      "相同测试载荷重复触发不会产生重复记录",
+      "缺字段与超时场景分别写入可追溯失败日志",
+      "导出 JSON 模板与部署文档不含明文密钥"
     ]
   },
   {

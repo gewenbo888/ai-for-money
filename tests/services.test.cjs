@@ -9,7 +9,7 @@ function evaluate(id,rows){
 
 test("The three tools and both static directories have matching input contracts",async()=>{
   for(const prefix of ["","en/"]){
-    const recipes=require(prefix?"../recipes-en.json":"../recipes.json").slice(29);
+    const recipes=require(prefix?"../recipes-en.json":"../recipes.json").slice(-3);
     assert.deepEqual(recipes.map(r=>r.id),Array.from(services.keys()));
     for(const r of recipes){
       const page=fs.readFileSync(prefix+"projects/"+r.slug+".html","utf8");

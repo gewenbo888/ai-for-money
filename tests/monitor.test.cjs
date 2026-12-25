@@ -12,7 +12,7 @@ test("one visit survives reloads, reversed delivery and duplicate creation",()=>
   {path:v.path,source:v.source,via:v.via,visits:1,starts:1,creates:1}]);
 });
 test("Google query and inspection use the correct property without mixing languages",async()=>{
- assert.equal(pages.length,74);
+ assert.equal(pages.length,2*(5+require("../recipes.json").length));
  const result=await sync("Google",{GSC_ACCESS_TOKEN:"sample",GSC_SITE:"sc-domain:psyverse.fun"},async(url,options)=>{
   const b=JSON.parse(options.body);
   if(url.endsWith("/query")){
