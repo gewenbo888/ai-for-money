@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大模型涨价熔断与合作社算力路由代建｜制作步骤、交付示例与验收标准 | AI for Money</title>
+<meta name="description" content="AI 产品团队在单一模型突然大幅提价或限流时，需要把请求平稳切换到开源算力合作社或备用模型，并防止切换后出现静默截断。 交付物包括OpenAI 兼容容灾路由配置、成本测算对比表与截断校验测试报告。">
+<link rel="alternate" hreflang="zh-CN" href="https://ai-for-money.psyverse.fun/projects/byok-coop-ai-cost-guard.html"><link rel="alternate" hreflang="en" href="https://ai-for-money.psyverse.fun/en/projects/byok-coop-ai-cost-guard.html"><link rel="alternate" hreflang="x-default" href="https://ai-for-money.psyverse.fun/projects/byok-coop-ai-cost-guard.html"><link rel="canonical" href="https://ai-for-money.psyverse.fun/projects/byok-coop-ai-cost-guard.html"><link rel="stylesheet" href="/workbench.css">
+<meta property="og:type" content="article"><meta property="og:url" content="https://ai-for-money.psyverse.fun/projects/byok-coop-ai-cost-guard.html">
+<meta property="og:title" content="大模型涨价熔断与合作社算力路由代建｜制作步骤、交付示例与验收标准"><meta property="og:description" content="AI 产品团队在单一模型突然大幅提价或限流时，需要把请求平稳切换到开源算力合作社或备用模型，并防止切换后出现静默截断。 交付物包括OpenAI 兼容容灾路由配置、成本测算对比表与截断校验测试报告。">
+<meta property="og:site_name" content="AI for Money"><meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://ai-for-money.psyverse.fun/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai-for-money.psyverse.fun/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","url":"https://ai-for-money.psyverse.fun/projects/byok-coop-ai-cost-guard.html","headline":"大模型涨价熔断与合作社算力路由代建｜制作步骤、交付示例与验收标准","description":"AI 产品团队在单一模型突然大幅提价或限流时，需要把请求平稳切换到开源算力合作社或备用模型，并防止切换后出现静默截断。 交付物包括OpenAI 兼容容灾路由配置、成本测算对比表与截断校验测试报告。","inLanguage":"zh-CN","image":"https://ai-for-money.psyverse.fun/og.png","mainEntityOfPage":"https://ai-for-money.psyverse.fun/projects/byok-coop-ai-cost-guard.html","isPartOf":{"@type":"WebSite","name":"AI for Money","url":"https://ai-for-money.psyverse.fun/"},"about":"大模型涨价熔断与合作社算力路由代建","articleSection":["具体需求","制作步骤","交付示例","验收标准"],"articleBody":"OpenAI 兼容容灾路由配置、成本测算对比表与截断校验测试报告\nAI 产品团队在单一模型突然大幅提价或限流时，需要把请求平稳切换到开源算力合作社或备用模型，并防止切换后出现静默截断。\n盘点客户当前调用的模型单价、高峰与低谷比例，用 TokenMargin 与 RouterPulse 计算涨价后的月度成本冲击\n配置多路 OpenAI 兼容端点（主通道 + Inference Cooperative 或备用开源模型池），设置单请求超时与预算熔断阈值\n在回退切换后接入 TruncGuard 确定性校验，拦截静默截断、缺失 JSON 字段或省略号占位输出\n整理可复测的切换日志、成本前后对照表与 0% 抽成固定报价交付单页\n模拟示例：模拟主端点返回 429 与高价告警后，路由网关在 300ms 内切换至备用端点；TruncGuard 校验样本 B02 捕获缺失尾部字段并拦截入库。\n主通道模拟超限或涨价阈值触发后自动切换备用通道并保留日志\n被故意截断的 JSON 与代码样例均被校验规则准确拦截\n配置文件与部署清单不含明文 API Key"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://ai-for-money.psyverse.fun/"},{"@type":"ListItem","position":2,"name":"项目目录","item":"https://ai-for-money.psyverse.fun/project-library.html"},{"@type":"ListItem","position":3,"name":"大模型涨价熔断与合作社算力路由代建","item":"https://ai-for-money.psyverse.fun/projects/byok-coop-ai-cost-guard.html"}]}]}</script>
+</head><body><main class="reading project-guide">
+<nav aria-label="当前位置"><a class="brand" href="/">AI for Money</a> / <a href="/project-library.html#byok-coop-ai-cost-guard">项目目录</a><a class="locale" href="/en/projects/byok-coop-ai-cost-guard.html" lang="en" hreflang="en">English</a></nav>
+<h1>大模型涨价熔断与合作社算力路由代建</h1>
+<p class="scope"><strong>交付物</strong>　OpenAI 兼容容灾路由配置、成本测算对比表与截断校验测试报告</p>
+<nav class="guide-links" aria-label="本页目录"><a href="#need">具体需求</a> <a href="#steps">制作步骤</a> <a href="#example">交付示例</a> <a href="#acceptance">验收标准</a></nav>
+<section id="need"><h2>具体需求</h2><p>AI 产品团队在单一模型突然大幅提价或限流时，需要把请求平稳切换到开源算力合作社或备用模型，并防止切换后出现静默截断。</p>
+<a class="button primary" href="/start.html?recipe=byok-coop-ai-cost-guard&amp;lang=zh">开始制作此项目 →</a><small>打开后可修改需求，再创建项目。</small></section>
+<section id="steps"><h2>制作步骤</h2><ol><li>盘点客户当前调用的模型单价、高峰与低谷比例，用 TokenMargin 与 RouterPulse 计算涨价后的月度成本冲击</li>
+<li>配置多路 OpenAI 兼容端点（主通道 + Inference Cooperative 或备用开源模型池），设置单请求超时与预算熔断阈值</li>
+<li>在回退切换后接入 TruncGuard 确定性校验，拦截静默截断、缺失 JSON 字段或省略号占位输出</li>
+<li>整理可复测的切换日志、成本前后对照表与 0% 抽成固定报价交付单页</li></ol></section>
+<section id="example"><h2>交付示例 <small>模拟样例</small></h2><p>模拟主端点返回 429 与高价告警后，路由网关在 300ms 内切换至备用端点；TruncGuard 校验样本 B02 捕获缺失尾部字段并拦截入库。</p></section>
+<section id="acceptance"><h2>验收标准</h2><ul><li>主通道模拟超限或涨价阈值触发后自动切换备用通道并保留日志</li>
+<li>被故意截断的 JSON 与代码样例均被校验规则准确拦截</li>
+<li>配置文件与部署清单不含明文 API Key</li></ul><a class="button primary" href="/start.html?recipe=byok-coop-ai-cost-guard&amp;lang=zh">开始制作此项目 →</a></section>
+<nav class="guide-links" aria-label="相关项目"><a href="/projects/b2b-research.html">B2B 行业研究</a> <a href="/projects/document-parsing.html">开源企业文档解析 MCP 接单方案</a><a href="/project-library.html">全部项目 →</a></nav>
+</main></body></html>

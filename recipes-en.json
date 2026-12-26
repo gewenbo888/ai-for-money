@@ -1175,7 +1175,7 @@
       "On-chain Pay"
     ],
     "reference": "https://sovereign-ai.psyverse.fun/",
-    "verification": "Live 79-tool suite + Official MCP Registry (2026-12)",
+    "verification": "Live 82-tool suite (All-80-Kit) + Official MCP Registry (2026-12)",
     "steps": [
       "Define length limits, counting rules and a mock request budget",
       "Implement a test tool and verify fields against fixtures",
@@ -1406,6 +1406,55 @@
       "Replaying an identical payload does not create duplicate rows",
       "Missing-field and timeout cases write distinct, traceable failure logs",
       "Exported JSON templates and setup docs contain no plaintext secrets"
+    ]
+  },
+  {
+    "id": "byok-coop-ai-cost-guard",
+    "title": "LLM price-hike failover and co-op inference routing",
+    "category": "tech",
+    "description": "Protect AI apps from sudden upstream API price hikes using Inference Cooperative at-cost credits paired with RouterPulse failover configs and TruncGuard output checks.",
+    "deliverable": "OpenAI-compatible failover config, cost comparison sheet and truncation verification log",
+    "tags": [
+      "LLM Routing",
+      "Open Source",
+      "Cost Control"
+    ],
+    "reference": "https://router.psyverse.fun/",
+    "verification": "Verified Inference Cooperative ($5/mo sliding dues + $15 credit) & live RouterPulse/TruncGuard (2026-12)",
+    "steps": [
+      "Audit current model token volume and peak/off-peak split with TokenMargin and RouterPulse to quantify price-hike impact",
+      "Configure an OpenAI-compatible multi-provider route (primary + Inference Cooperative or open-weight fallback) with per-request budget caps",
+      "Attach TruncGuard deterministic checks after fallback routing to catch silent truncation, missing JSON keys or ellipsis stubs",
+      "Package reproducible failover logs, before/after cost sheets and a 0%-fee fixed-scope deployment offer"
+    ],
+    "checks": [
+      "Defined the task and acceptance criteria",
+      "Completed and checked the deliverables",
+      "Recorded target user feedback",
+      "Recorded costs and results"
+    ],
+    "type": "consulting",
+    "difficulty": "low-code",
+    "currencies": [
+      "usd",
+      "cny"
+    ],
+    "model": "once",
+    "searchTags": [
+      "Inference Cooperative",
+      "RouterPulse",
+      "TokenMargin",
+      "TruncGuard",
+      "BYOK",
+      "LLM Failover"
+    ],
+    "slug": "byok-coop-ai-cost-guard",
+    "need": "An AI product team needs automatic failover from a sudden upstream price spike or rate limit to a cooperative or open-weight endpoint without shipping truncated outputs.",
+    "example": "After simulating a 429 limit on the primary route, failover completes within 300ms while TruncGuard flags sample B02 for missing trailing JSON fields before persistence.",
+    "acceptance": [
+      "Primary threshold breach triggers fallback routing with an auditable transition log",
+      "Intentionally truncated JSON and code fixtures are blocked by deterministic checks",
+      "Exported configs and deployment docs contain zero plaintext API keys"
     ]
   },
   {

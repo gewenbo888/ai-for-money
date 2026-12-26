@@ -1178,7 +1178,7 @@
       "链上收款"
     ],
     "reference": "https://sovereign-ai.psyverse.fun/",
-    "verification": "已上线 79 工具 + Official MCP Registry 收录 (2026-12)",
+    "verification": "已上线 82 工具 (80 件套) + Official MCP Registry 收录 (2026-12)",
     "steps": [
       "约定输入长度、计数规则与模拟调用上限",
       "实现测试工具并用固定样例校验返回字段",
@@ -1409,6 +1409,55 @@
       "相同测试载荷重复触发不会产生重复记录",
       "缺字段与超时场景分别写入可追溯失败日志",
       "导出 JSON 模板与部署文档不含明文密钥"
+    ]
+  },
+  {
+    "id": "byok-coop-ai-cost-guard",
+    "title": "大模型涨价熔断与合作社算力路由代建",
+    "category": "tech",
+    "description": "面对上游模型突发涨价（如 DeepSeek 涨价潮），结合 Inference Cooperative 零加价算力合作社与 RouterPulse / TruncGuard 自动容灾网关，为 AI 团队交付多路 BYOK 成本熔断与防截断校验方案。",
+    "deliverable": "OpenAI 兼容容灾路由配置、成本测算对比表与截断校验测试报告",
+    "tags": [
+      "AI 路由",
+      "开源工具",
+      "成本优化"
+    ],
+    "reference": "https://router.psyverse.fun/",
+    "verification": "已实测 Inference Cooperative ($5/月起含 $15 额度) + RouterPulse/TruncGuard 线上服务 (2026-12)",
+    "steps": [
+      "盘点客户当前调用的模型单价、高峰与低谷比例，用 TokenMargin 与 RouterPulse 计算涨价后的月度成本冲击",
+      "配置多路 OpenAI 兼容端点（主通道 + Inference Cooperative 或备用开源模型池），设置单请求超时与预算熔断阈值",
+      "在回退切换后接入 TruncGuard 确定性校验，拦截静默截断、缺失 JSON 字段或省略号占位输出",
+      "整理可复测的切换日志、成本前后对照表与 0% 抽成固定报价交付单页"
+    ],
+    "checks": [
+      "已明确任务和验收标准",
+      "已完成交付物并自查",
+      "已记录目标用户反馈",
+      "已记录成本与结果"
+    ],
+    "type": "consulting",
+    "difficulty": "low-code",
+    "currencies": [
+      "usd",
+      "cny"
+    ],
+    "model": "once",
+    "searchTags": [
+      "Inference Cooperative",
+      "RouterPulse",
+      "TokenMargin",
+      "TruncGuard",
+      "BYOK",
+      "LLM Failover"
+    ],
+    "slug": "byok-coop-ai-cost-guard",
+    "need": "AI 产品团队在单一模型突然大幅提价或限流时，需要把请求平稳切换到开源算力合作社或备用模型，并防止切换后出现静默截断。",
+    "example": "模拟主端点返回 429 与高价告警后，路由网关在 300ms 内切换至备用端点；TruncGuard 校验样本 B02 捕获缺失尾部字段并拦截入库。",
+    "acceptance": [
+      "主通道模拟超限或涨价阈值触发后自动切换备用通道并保留日志",
+      "被故意截断的 JSON 与代码样例均被校验规则准确拦截",
+      "配置文件与部署清单不含明文 API Key"
     ]
   },
   {
