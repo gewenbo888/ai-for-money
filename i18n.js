@@ -384,6 +384,8 @@
   "获取 75 件套合辑 ($59) ↗": "Get All-75-Kit Bundle ($59) ↗",
   "免费下载 6 文件样板 ZIP ↗": "Free 6-File Sample ZIP ↗",
   "试用 77 款在线工具 ↗": "Try 77 Live Tools ↗",
+  "Sovereign AI 81 件套 ($59)": "Sovereign AI All-81-Kit ($59)",
+  "已上线 83 工具 (81 件套) + Official MCP Registry 收录 (2026-12)": "Live 83-tool suite (All-81-Kit) + Official MCP Registry (2026-12)",
   "Sovereign AI 80 件套 ($59)": "Sovereign AI All-80-Kit ($59)",
   "已上线 82 工具 (80 件套) + Official MCP Registry 收录 (2026-12)": "Live 82-tool suite (All-80-Kit) + Official MCP Registry (2026-12)",
   "Sovereign AI 75 件套 ($59)": "Sovereign AI All-75-Kit ($59)",
