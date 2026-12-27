@@ -1175,7 +1175,7 @@
       "On-chain Pay"
     ],
     "reference": "https://sovereign-ai.psyverse.fun/",
-    "verification": "Live 83-tool suite (All-81-Kit) + Official MCP Registry (2026-12)",
+    "verification": "Live 84-tool suite (All-82-Kit) + Official MCP Registry (2026-12)",
     "steps": [
       "Define length limits, counting rules and a mock request budget",
       "Implement a test tool and verify fields against fixtures",
@@ -1455,6 +1455,55 @@
       "Primary threshold breach triggers fallback routing with an auditable transition log",
       "Intentionally truncated JSON and code fixtures are blocked by deterministic checks",
       "Exported configs and deployment docs contain zero plaintext API keys"
+    ]
+  },
+  {
+    "id": "triggerdev-ai-queue-agency",
+    "title": "Self-hosted durable AI job queue & retainer delivery",
+    "category": "tech",
+    "description": "Replace metered job queues and serverless timeout limits with Apache 2.0 Trigger.dev (v4.9.10), self-hosting durable AI agent queues, human-in-the-loop pauses and LLM trace observability via Docker Compose or Helm for fixed-fee setup plus monthly maintenance.",
+    "deliverable": "Docker/Helm self-host bundle, idempotent task templates and retainer quote page",
+    "tags": [
+      "Open Source",
+      "Automation",
+      "Job Queue"
+    ],
+    "reference": "https://github.com/triggerdotdev/trigger.dev",
+    "verification": "Verified Apache-2.0 repo v4.9.10 & npm @trigger.dev/sdk@4.9.10 (2026-12)",
+    "steps": [
+      "Provision a self-hosted Trigger.dev v4.9.10 stack and @trigger.dev/sdk project under Apache 2.0 terms to bypass short serverless timeouts",
+      "Implement long-running AI tasks with idempotency keys, exponential backoff retries and human-approval checkpoints",
+      "Replay simulated rate-limit and network interruptions, exporting full run traces, token latency metrics and failure alerts",
+      "Package the Docker Compose bundle, SLA recovery runbook and monthly retainer sheet with a 0%-fee checkout page"
+    ],
+    "checks": [
+      "Defined the task and acceptance criteria",
+      "Completed and checked the deliverables",
+      "Recorded target user feedback",
+      "Recorded costs and results"
+    ],
+    "type": "consulting",
+    "difficulty": "low-code",
+    "currencies": [
+      "usd",
+      "cny"
+    ],
+    "model": "subscription",
+    "searchTags": [
+      "Trigger.dev",
+      "Apache-2.0",
+      "Docker Compose",
+      "Helm",
+      "Durable AI Jobs",
+      "Inngest Alternative"
+    ],
+    "slug": "durable-ai-jobs",
+    "need": "An engineering team needs to move 5+ minute multi-step AI document pipelines and human review pauses onto a self-hosted queue with auditable monthly maintenance.",
+    "example": "Test job J01 pauses 10 minutes awaiting human approval, resumes cleanly to write one output record, and survives two simulated 429 retries without duplicate billing.",
+    "acceptance": [
+      "Paused and resumed long-running tasks complete without duplicate execution",
+      "Simulated rate-limit failures retry via idempotency keys with full trace logs",
+      "Deployment bundle and retainer checklist contain zero plaintext API keys or DB secrets"
     ]
   },
   {

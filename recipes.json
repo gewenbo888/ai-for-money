@@ -1178,7 +1178,7 @@
       "链上收款"
     ],
     "reference": "https://sovereign-ai.psyverse.fun/",
-    "verification": "已上线 83 工具 (81 件套) + Official MCP Registry 收录 (2026-12)",
+    "verification": "已上线 84 工具 (82 件套) + Official MCP Registry 收录 (2026-12)",
     "steps": [
       "约定输入长度、计数规则与模拟调用上限",
       "实现测试工具并用固定样例校验返回字段",
@@ -1458,6 +1458,55 @@
       "主通道模拟超限或涨价阈值触发后自动切换备用通道并保留日志",
       "被故意截断的 JSON 与代码样例均被校验规则准确拦截",
       "配置文件与部署清单不含明文 API Key"
+    ]
+  },
+  {
+    "id": "triggerdev-ai-queue-agency",
+    "title": "开源长周期 AI 任务队列与私部署维保方案",
+    "category": "tech",
+    "description": "用 Apache 2.0 协议的 Trigger.dev (v4.9.10) 替代按任务计费或受 Serverless 超时限制的编排云，通过 Docker Compose / Helm 自托管长周期 AI Agent 队列、人工审批断点与 LLM 链路追踪，按私部署与月度维保订阅交付。",
+    "deliverable": "Docker/Helm 自托管部署包、幂等任务模板与私部署维保订阅报价页",
+    "tags": [
+      "开源工具",
+      "自动化",
+      "任务队列"
+    ],
+    "reference": "https://github.com/triggerdotdev/trigger.dev",
+    "verification": "已实测仓库 Apache-2.0 / v4.9.10 与 @trigger.dev/sdk@4.9.10 (2026-12)",
+    "steps": [
+      "按 Apache 2.0 自托管规范配置 Trigger.dev v4.9.10 容器与 @trigger.dev/sdk 任务工程，消除 Vercel/Lambda 短超时限制",
+      "编写带幂等键、指数退避重试与人工确认断点的长周期 AI 任务，验证超时任务恢复与并发队列上限",
+      "在模拟断网与限流故障下回放任务队列，导出完整 Run Trace 日志、模型 Token 耗时报表与异常告警记录",
+      "打包 Docker Compose 配置、SLA 故障切换手册与月度维保报价，结合 0% 抽成收款页交付企业私部署与订阅方案"
+    ],
+    "checks": [
+      "已明确任务和验收标准",
+      "已完成交付物并自查",
+      "已记录目标用户反馈",
+      "已记录成本与结果"
+    ],
+    "type": "consulting",
+    "difficulty": "low-code",
+    "currencies": [
+      "usd",
+      "cny"
+    ],
+    "model": "subscription",
+    "searchTags": [
+      "Trigger.dev",
+      "Apache-2.0",
+      "Docker Compose",
+      "Helm",
+      "Durable AI Jobs",
+      "Inngest 替代"
+    ],
+    "slug": "durable-ai-jobs",
+    "need": "技术团队需要把耗时超过 5 分钟的多步 AI 文档分析与人工复核任务迁出自研容器队列，避免 Serverless 超时中断并建立可追溯的月度维保标准。",
+    "example": "测试任务 J01 触发后在等待人工确认阶段暂停 10 分钟，确认恢复后沿原状态完成输出并写入唯一结果记录，模拟 429 重试 2 次均未产生重复计费。",
+    "acceptance": [
+      "模拟长耗时任务与暂停恢复后状态完整延续且无重复执行",
+      "触发限流或异常中断时可按幂等键自动重试并导出完整追踪日志",
+      "部署包与维保报价清单不含明文 API Key 或数据库凭据"
     ]
   },
   {

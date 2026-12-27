@@ -384,8 +384,9 @@
   "获取 75 件套合辑 ($59) ↗": "Get All-75-Kit Bundle ($59) ↗",
   "免费下载 6 文件样板 ZIP ↗": "Free 6-File Sample ZIP ↗",
   "试用 77 款在线工具 ↗": "Try 77 Live Tools ↗",
+  "Sovereign AI 82 件套 ($59)": "Sovereign AI All-82-Kit ($59)",
+  "已上线 84 工具 (82 件套) + Official MCP Registry 收录 (2026-12)": "Live 84-tool suite (All-82-Kit) + Official MCP Registry (2026-12)",
   "Sovereign AI 81 件套 ($59)": "Sovereign AI All-81-Kit ($59)",
-  "已上线 83 工具 (81 件套) + Official MCP Registry 收录 (2026-12)": "Live 83-tool suite (All-81-Kit) + Official MCP Registry (2026-12)",
   "Sovereign AI 80 件套 ($59)": "Sovereign AI All-80-Kit ($59)",
   "已上线 82 工具 (80 件套) + Official MCP Registry 收录 (2026-12)": "Live 82-tool suite (All-80-Kit) + Official MCP Registry (2026-12)",
   "Sovereign AI 75 件套 ($59)": "Sovereign AI All-75-Kit ($59)",
@@ -458,7 +459,20 @@
   "导出 JSON 工作流模板与自托管部署清单，结合 0% 抽成收款页交付固定报价代建套餐": "Export the JSON flow template and self-hosting checklist with a 0%-fee checkout page for fixed-scope delivery",
   "相同测试载荷重复触发不会产生重复记录": "Replaying an identical payload does not create duplicate rows",
   "缺字段与超时场景分别写入可追溯失败日志": "Missing-field and timeout cases write distinct, traceable failure logs",
-  "导出 JSON 模板与部署文档不含明文密钥": "Exported JSON templates and setup docs contain no plaintext secrets"
+  "导出 JSON 模板与部署文档不含明文密钥": "Exported JSON templates and setup docs contain no plaintext secrets",
+  "任务队列": "Job Queue",
+  "开源长周期 AI 任务队列与私部署维保方案": "Self-hosted durable AI job queue & retainer delivery",
+  "用 Apache 2.0 协议的 Trigger.dev (v4.9.10) 替代按任务计费或受 Serverless 超时限制的编排云，通过 Docker Compose / Helm 自托管长周期 AI Agent 队列、人工审批断点与 LLM 链路追踪，按私部署与月度维保订阅交付。": "Replace metered job queues and serverless timeout limits with Apache 2.0 Trigger.dev (v4.9.10), self-hosting durable AI agent queues, human-in-the-loop pauses and LLM trace observability via Docker Compose or Helm for fixed-fee setup plus monthly maintenance.",
+  "Docker/Helm 自托管部署包、幂等任务模板与私部署维保订阅报价页": "Docker/Helm self-host bundle, idempotent task templates and retainer quote page",
+  "已实测仓库 Apache-2.0 / v4.9.10 与 @trigger.dev/sdk@4.9.10 (2026-12)": "Verified Apache-2.0 repo v4.9.10 & npm @trigger.dev/sdk@4.9.10 (2026-12)",
+  "按 Apache 2.0 自托管规范配置 Trigger.dev v4.9.10 容器与 @trigger.dev/sdk 任务工程，消除 Vercel/Lambda 短超时限制": "Provision a self-hosted Trigger.dev v4.9.10 stack and @trigger.dev/sdk project under Apache 2.0 terms to bypass short serverless timeouts",
+  "编写带幂等键、指数退避重试与人工确认断点的长周期 AI 任务，验证超时任务恢复与并发队列上限": "Implement long-running AI tasks with idempotency keys, exponential backoff retries and human-approval checkpoints",
+  "在模拟断网与限流故障下回放任务队列，导出完整 Run Trace 日志、模型 Token 耗时报表与异常告警记录": "Replay simulated rate-limit and network interruptions, exporting full run traces, token latency metrics and failure alerts",
+  "打包 Docker Compose 配置、SLA 故障切换手册与月度维保报价，结合 0% 抽成收款页交付企业私部署与订阅方案": "Package the Docker Compose bundle, SLA recovery runbook and monthly retainer sheet with a 0%-fee checkout page",
+  "模拟长耗时任务与暂停恢复后状态完整延续且无重复执行": "Paused and resumed long-running tasks complete without duplicate execution",
+  "触发限流或异常中断时可按幂等键自动重试并导出完整追踪日志": "Simulated rate-limit failures retry via idempotency keys with full trace logs",
+  "部署包与维保报价清单不含明文 API Key 或数据库凭据": "Deployment bundle and retainer checklist contain zero plaintext API keys or DB secrets",
+  "USDC 链上秒验 ($49) ↓": "Verify USDC ($49) ↓"
 };
  const lang = document.documentElement.lang === 'en' ? 'en' : 'zh';
  const explicit = new URLSearchParams(location.search).get('lang');
