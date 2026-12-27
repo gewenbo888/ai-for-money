@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开源长周期 AI 任务队列与私部署维保方案｜制作步骤、交付示例与验收标准 | AI for Money</title>
+<meta name="description" content="技术团队需要把耗时超过 5 分钟的多步 AI 文档分析与人工复核任务迁出自研容器队列，避免 Serverless 超时中断并建立可追溯的月度维保标准。 交付物包括Docker/Helm 自托管部署包、幂等任务模板与私部署维保订阅报价页。">
+<link rel="alternate" hreflang="zh-CN" href="https://ai-for-money.psyverse.fun/projects/durable-ai-jobs.html"><link rel="alternate" hreflang="en" href="https://ai-for-money.psyverse.fun/en/projects/durable-ai-jobs.html"><link rel="alternate" hreflang="x-default" href="https://ai-for-money.psyverse.fun/projects/durable-ai-jobs.html"><link rel="canonical" href="https://ai-for-money.psyverse.fun/projects/durable-ai-jobs.html"><link rel="stylesheet" href="/workbench.css">
+<meta property="og:type" content="article"><meta property="og:url" content="https://ai-for-money.psyverse.fun/projects/durable-ai-jobs.html">
+<meta property="og:title" content="开源长周期 AI 任务队列与私部署维保方案｜制作步骤、交付示例与验收标准"><meta property="og:description" content="技术团队需要把耗时超过 5 分钟的多步 AI 文档分析与人工复核任务迁出自研容器队列，避免 Serverless 超时中断并建立可追溯的月度维保标准。 交付物包括Docker/Helm 自托管部署包、幂等任务模板与私部署维保订阅报价页。">
+<meta property="og:site_name" content="AI for Money"><meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://ai-for-money.psyverse.fun/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai-for-money.psyverse.fun/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","url":"https://ai-for-money.psyverse.fun/projects/durable-ai-jobs.html","headline":"开源长周期 AI 任务队列与私部署维保方案｜制作步骤、交付示例与验收标准","description":"技术团队需要把耗时超过 5 分钟的多步 AI 文档分析与人工复核任务迁出自研容器队列，避免 Serverless 超时中断并建立可追溯的月度维保标准。 交付物包括Docker/Helm 自托管部署包、幂等任务模板与私部署维保订阅报价页。","inLanguage":"zh-CN","image":"https://ai-for-money.psyverse.fun/og.png","mainEntityOfPage":"https://ai-for-money.psyverse.fun/projects/durable-ai-jobs.html","isPartOf":{"@type":"WebSite","name":"AI for Money","url":"https://ai-for-money.psyverse.fun/"},"about":"开源长周期 AI 任务队列与私部署维保方案","articleSection":["具体需求","制作步骤","交付示例","验收标准"],"articleBody":"Docker/Helm 自托管部署包、幂等任务模板与私部署维保订阅报价页\n技术团队需要把耗时超过 5 分钟的多步 AI 文档分析与人工复核任务迁出自研容器队列，避免 Serverless 超时中断并建立可追溯的月度维保标准。\n按 Apache 2.0 自托管规范配置 Trigger.dev v4.9.10 容器与 @trigger.dev/sdk 任务工程，消除 Vercel/Lambda 短超时限制\n编写带幂等键、指数退避重试与人工确认断点的长周期 AI 任务，验证超时任务恢复与并发队列上限\n在模拟断网与限流故障下回放任务队列，导出完整 Run Trace 日志、模型 Token 耗时报表与异常告警记录\n打包 Docker Compose 配置、SLA 故障切换手册与月度维保报价，结合 0% 抽成收款页交付企业私部署与订阅方案\n模拟示例：测试任务 J01 触发后在等待人工确认阶段暂停 10 分钟，确认恢复后沿原状态完成输出并写入唯一结果记录，模拟 429 重试 2 次均未产生重复计费。\n模拟长耗时任务与暂停恢复后状态完整延续且无重复执行\n触发限流或异常中断时可按幂等键自动重试并导出完整追踪日志\n部署包与维保报价清单不含明文 API Key 或数据库凭据"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://ai-for-money.psyverse.fun/"},{"@type":"ListItem","position":2,"name":"项目目录","item":"https://ai-for-money.psyverse.fun/project-library.html"},{"@type":"ListItem","position":3,"name":"开源长周期 AI 任务队列与私部署维保方案","item":"https://ai-for-money.psyverse.fun/projects/durable-ai-jobs.html"}]}]}</script>
+</head><body><main class="reading project-guide">
+<nav aria-label="当前位置"><a class="brand" href="/">AI for Money</a> / <a href="/project-library.html#triggerdev-ai-queue-agency">项目目录</a><a class="locale" href="/en/projects/durable-ai-jobs.html" lang="en" hreflang="en">English</a></nav>
+<h1>开源长周期 AI 任务队列与私部署维保方案</h1>
+<p class="scope"><strong>交付物</strong>　Docker/Helm 自托管部署包、幂等任务模板与私部署维保订阅报价页</p>
+<nav class="guide-links" aria-label="本页目录"><a href="#need">具体需求</a> <a href="#steps">制作步骤</a> <a href="#example">交付示例</a> <a href="#acceptance">验收标准</a></nav>
+<section id="need"><h2>具体需求</h2><p>技术团队需要把耗时超过 5 分钟的多步 AI 文档分析与人工复核任务迁出自研容器队列，避免 Serverless 超时中断并建立可追溯的月度维保标准。</p>
+<a class="button primary" href="/start.html?recipe=triggerdev-ai-queue-agency&amp;lang=zh">开始制作此项目 →</a><small>打开后可修改需求，再创建项目。</small></section>
+<section id="steps"><h2>制作步骤</h2><ol><li>按 Apache 2.0 自托管规范配置 Trigger.dev v4.9.10 容器与 @trigger.dev/sdk 任务工程，消除 Vercel/Lambda 短超时限制</li>
+<li>编写带幂等键、指数退避重试与人工确认断点的长周期 AI 任务，验证超时任务恢复与并发队列上限</li>
+<li>在模拟断网与限流故障下回放任务队列，导出完整 Run Trace 日志、模型 Token 耗时报表与异常告警记录</li>
+<li>打包 Docker Compose 配置、SLA 故障切换手册与月度维保报价，结合 0% 抽成收款页交付企业私部署与订阅方案</li></ol></section>
+<section id="example"><h2>交付示例 <small>模拟样例</small></h2><p>测试任务 J01 触发后在等待人工确认阶段暂停 10 分钟，确认恢复后沿原状态完成输出并写入唯一结果记录，模拟 429 重试 2 次均未产生重复计费。</p></section>
+<section id="acceptance"><h2>验收标准</h2><ul><li>模拟长耗时任务与暂停恢复后状态完整延续且无重复执行</li>
+<li>触发限流或异常中断时可按幂等键自动重试并导出完整追踪日志</li>
+<li>部署包与维保报价清单不含明文 API Key 或数据库凭据</li></ul><a class="button primary" href="/start.html?recipe=triggerdev-ai-queue-agency&amp;lang=zh">开始制作此项目 →</a></section>
+<nav class="guide-links" aria-label="相关项目"><a href="/projects/b2b-research.html">B2B 行业研究</a> <a href="/projects/document-parsing.html">开源企业文档解析 MCP 接单方案</a><a href="/project-library.html">全部项目 →</a></nav>
+</main></body></html>
