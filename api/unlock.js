@@ -60,11 +60,11 @@ const PRODUCTS = {
     note: "已核验链上付款。包含 PDF + Web-Book + Obsidian 双链库，附带终身更新权限。",
   },
   "sovereign-ai-bundle": {
-    title: "Sovereign AI Builder 88 件套合辑 (All-88-Kit Bundle)",
+    title: "Sovereign AI Builder 89 件套合辑 (All-89-Kit Bundle)",
     minUsd: 59,
     minEthWei: 20000000000000000n, // 0.02 ETH floor
     deliveryUrl: "https://sovereign-ai.psyverse.fun/#bundle-checkout",
-    note: "已核验链上付款。请在 Sovereign AI Hub 提交同一交易哈希即可立即打包下载全部 88 套零依赖生产代码 ZIP（含 90 款在线诊断工具）。",
+    note: "已核验链上付款。请在 Sovereign AI Hub 提交同一交易哈希即可立即打包下载全部 89 套零依赖生产代码 ZIP（含 91 款在线诊断工具）。",
   },
   "advisory-1v1": {
     title: "1v1 硅基智能体架构与变现诊断",
