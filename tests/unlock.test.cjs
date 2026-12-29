@@ -97,3 +97,40 @@ test("verifies Sovereign AI All-106-Kit bundle payment and returns synchronized 
   assert.match(res.note, /106/);
   assert.match(res.note, /108/);
 });
+
+test("verifies Sovereign AI Top-5 Starter Pack ($9) and rejects underpaid tx", async () => {
+  const paddedTo = "0x" + "0".repeat(24) + RECIPIENT.slice(2);
+  const okHex = "0x" + (9n * 1000000n).toString(16);
+  const okRes = await verifyOnChain({
+    chainKey: "base",
+    txHash: VALID_HASH,
+    productId: "sovereign-ai-starter",
+    fetchImpl: mockRpc(
+      {
+        status: "0x1",
+        logs: [{ address: USDC_BASE, topics: [TRANSFER_TOPIC, "0x0", paddedTo], data: okHex }],
+      },
+      { to: USDC_BASE, value: "0x0" },
+    ),
+  });
+  assert.equal(okRes.ok, true);
+  assert.equal(okRes.verified, true);
+  assert.equal(okRes.amount, 9);
+  assert.match(okRes.deliveryUrl, /tier=starter/);
+
+  const lowHex = "0x" + (5n * 1000000n).toString(16);
+  const lowRes = await verifyOnChain({
+    chainKey: "base",
+    txHash: VALID_HASH,
+    productId: "sovereign-ai-starter",
+    fetchImpl: mockRpc(
+      {
+        status: "0x1",
+        logs: [{ address: USDC_BASE, topics: [TRANSFER_TOPIC, "0x0", paddedTo], data: lowHex }],
+      },
+      { to: USDC_BASE, value: "0x0" },
+    ),
+  });
+  assert.equal(lowRes.ok, false);
+  assert.equal(lowRes.status, 402);
+});
