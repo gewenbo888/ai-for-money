@@ -387,6 +387,9 @@
   "Sovereign AI 87 件套 ($59)": "Sovereign AI All-87-Kit ($59)",
   "自贩机 87 件套 ($59) ↗": "All-87-Kit ($59) ↗",
   "已上线 89 工具 (87 件套) + Official MCP Registry 收录 (2026-12)": "Live 89-tool suite (All-87-Kit) + Official MCP Registry (2026-12)",
+  "Sovereign AI 109 件套 ($59)": "Sovereign AI All-109-Kit ($59)",
+  "自贩机 109 件套 ($59) ↗": "All-109-Kit ($59) ↗",
+  "已上线 111 工具 (109 件套) + Official MCP Registry 收录 (2026-12)": "Live 111-tool suite (All-109-Kit) + Official MCP Registry (2026-12)",
   "Sovereign AI 108 件套 ($59)": "Sovereign AI All-108-Kit ($59)",
   "自贩机 108 件套 ($59) ↗": "All-108-Kit ($59) ↗",
   "已上线 110 工具 (108 件套) + Official MCP Registry 收录 (2026-12)": "Live 110-tool suite (All-108-Kit) + Official MCP Registry (2026-12)",
@@ -514,7 +517,24 @@
   "模拟长耗时任务与暂停恢复后状态完整延续且无重复执行": "Paused and resumed long-running tasks complete without duplicate execution",
   "触发限流或异常中断时可按幂等键自动重试并导出完整追踪日志": "Simulated rate-limit failures retry via idempotency keys with full trace logs",
   "部署包与维保报价清单不含明文 API Key 或数据库凭据": "Deployment bundle and retainer checklist contain zero plaintext API keys or DB secrets",
-  "USDC 链上秒验 ($49) ↓": "Verify USDC ($49) ↓"
+  "USDC 链上秒验 ($49) ↓": "Verify USDC ($49) ↓",
+  "USDC 秒验 ($29) ↓": "Verify USDC ($29) ↓",
+  "生成收款页 ↓": "Build Checkout Page ↓",
+  "已为你预填「": "Pre-filled \"",
+  "」的交付信息，补充价格和收款方式即可生成 0% 抽成收款页": "\" deliverable details. Add your price and payment link to generate a 0%-fee checkout.",
+  "可观测性": "Observability",
+  "提示词评测": "Prompt Evals",
+  "开源 LLM 可观测性与提示词回归评测私部署方案": "Self-hosted LLM observability & prompt evals agency",
+  "用 MIT 核心协议的 Langfuse (v4.107.0) 替代按链路用量计费的商业 LLM 监控平台（如 LangSmith / Team $300/mo 订阅），在客户 VPC 内用 Docker Compose 一键部署全量 Trace 追踪与自动化 Prompt 回归评测，按私部署与月度质量巡检订阅交付。": "Replace per-trace SaaS observability (LangSmith / $300+/mo team tiers) with MIT-core Langfuse (v4.107.0) inside the client VPC using Docker Compose for full trace logging and automated prompt regression suites sold as fixed setup plus monthly QA retainers.",
+  "Langfuse MIT 核心私部署包、Prompt 回归评测数据集与月度质量维保报价页": "Langfuse MIT-core self-host stack, prompt regression dataset and QA retainer quote page",
+  "已实测仓库 MIT Expat 核心 v4.107.0 / PyPI v5.4.0 / npm @langfuse/client v6.3.0 (2026-12)": "Verified MIT-Expat core v4.107.0 / PyPI v5.4.0 / npm @langfuse/client v6.3.0 (2026-12)",
+  "按 MIT Expat 核心边界（不含 ee/ 商业目录）配置 Langfuse v4.107.0 容器栈（langfuse-web、langfuse-worker、ClickHouse、Postgres、Redis、MinIO）": "Provision the MIT-Expat core Langfuse v4.107.0 Docker stack (langfuse-web, langfuse-worker, ClickHouse, Postgres, Redis, MinIO) excluding commercial ee/ directories",
+  "接入 PyPI langfuse==5.4.0 或 npm @langfuse/client@6.3.0 埋点，记录提示词版本、Token 耗费、首字延迟与脱敏输入输出": "Instrument calls with PyPI langfuse==5.4.0 or npm @langfuse/client@6.3.0 to log prompt versions, token spend, latency and redacted payloads",
+  "建立包含正常样本、边界格式与禁用幻觉词的基准数据集，在模型升级前自动跑通评分回归与告警对比": "Build a benchmark dataset covering normal, edge-format and forbidden-claim fixtures to run automated pre-release regression comparisons",
+  "打包内网 Docker Compose 清单、脱敏备份脚本与月度评测巡检报价，结合 0% 抽成收款页交付固定部署与维保方案": "Package the VPC Docker Compose bundle, redacted backup script and monthly eval retainer with a 0%-fee checkout page",
+  "所有脱敏测试调用均在自有容器内完成 Trace 落盘并统计耗时与 Token 成本": "All redacted test traces persist inside the self-hosted stack with latency and token cost breakdown",
+  "新旧两版提示词在同一测试集跑出可复现评分差异并阻断退化样本": "Comparing two prompt versions on the same dataset produces reproducible score diffs and flags regressions",
+  "部署包与导出报告不含明文 API Key、数据库密码或真实客户隐私": "Deployment manifests and exported reports contain zero plaintext API keys, DB secrets or customer PII"
 };
  const lang = document.documentElement.lang === 'en' ? 'en' : 'zh';
  const explicit = new URLSearchParams(location.search).get('lang');

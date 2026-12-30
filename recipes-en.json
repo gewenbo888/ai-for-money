@@ -1175,7 +1175,7 @@
       "On-chain Pay"
     ],
     "reference": "https://sovereign-ai.psyverse.fun/",
-    "verification": "Live 110-tool suite (All-108-Kit) + Official MCP Registry (2026-12)",
+    "verification": "Live 111-tool suite (All-109-Kit) + Official MCP Registry (2026-12)",
     "steps": [
       "Define length limits, counting rules and a mock request budget",
       "Implement a test tool and verify fields against fixtures",
@@ -1504,6 +1504,55 @@
       "Paused and resumed long-running tasks complete without duplicate execution",
       "Simulated rate-limit failures retry via idempotency keys with full trace logs",
       "Deployment bundle and retainer checklist contain zero plaintext API keys or DB secrets"
+    ]
+  },
+  {
+    "id": "langfuse-llm-obs-agency",
+    "title": "Self-hosted LLM observability & prompt evals agency",
+    "category": "tech",
+    "description": "Replace per-trace SaaS observability (LangSmith / $300+/mo team tiers) with MIT-core Langfuse (v4.107.0) inside the client VPC using Docker Compose for full trace logging and automated prompt regression suites sold as fixed setup plus monthly QA retainers.",
+    "deliverable": "Langfuse MIT-core self-host stack, prompt regression dataset and QA retainer quote page",
+    "tags": [
+      "Open Source",
+      "Observability",
+      "Prompt Evals"
+    ],
+    "reference": "https://github.com/langfuse/langfuse",
+    "verification": "Verified MIT-Expat core v4.107.0 / PyPI v5.4.0 / npm @langfuse/client v6.3.0 (2026-12)",
+    "steps": [
+      "Provision the MIT-Expat core Langfuse v4.107.0 Docker stack (langfuse-web, langfuse-worker, ClickHouse, Postgres, Redis, MinIO) excluding commercial ee/ directories",
+      "Instrument calls with PyPI langfuse==5.4.0 or npm @langfuse/client@6.3.0 to log prompt versions, token spend, latency and redacted payloads",
+      "Build a benchmark dataset covering normal, edge-format and forbidden-claim fixtures to run automated pre-release regression comparisons",
+      "Package the VPC Docker Compose bundle, redacted backup script and monthly eval retainer with a 0%-fee checkout page"
+    ],
+    "checks": [
+      "Defined the task and acceptance criteria",
+      "Completed and checked the deliverables",
+      "Recorded target user feedback",
+      "Recorded costs and results"
+    ],
+    "type": "consulting",
+    "difficulty": "low-code",
+    "currencies": [
+      "usd",
+      "cny"
+    ],
+    "model": "subscription",
+    "searchTags": [
+      "Langfuse",
+      "MIT License",
+      "LLM Observability",
+      "Prompt Evals",
+      "LangSmith Alternative",
+      "ClickHouse"
+    ],
+    "slug": "llm-observability-evals",
+    "need": "An AI product team wants prompt versioning, token cost attribution and regression evals hosted inside its own VPC to avoid metered SaaS bills and external data exposure.",
+    "example": "Eval run E01 benchmarks two prompt versions across 20 redacted tickets, flagging one regression missing a required order ID before release.",
+    "acceptance": [
+      "All redacted test traces persist inside the self-hosted stack with latency and token cost breakdown",
+      "Comparing two prompt versions on the same dataset produces reproducible score diffs and flags regressions",
+      "Deployment manifests and exported reports contain zero plaintext API keys, DB secrets or customer PII"
     ]
   },
   {

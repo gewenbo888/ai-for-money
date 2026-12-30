@@ -173,6 +173,10 @@ ${T('请根据自己的实际投入和结果记录；计划不代表执行或收
   download(html,'checkout.html');
   toast(T('已生成独立收款交付页'));
  });
+ document.querySelectorAll('[data-scroll-checkout]').forEach(btn=>btn.addEventListener('click',()=>{
+  const section=$('#checkout-builder-form');
+  if(section){section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});$('#cb-title')?.focus();}
+ }));
  const unlockForm=$('#unlock-form');
  document.querySelectorAll('[data-unlock-preset]').forEach(btn=>btn.addEventListener('click',()=>{
   const sel=$('#unlock-product'),tx=$('#unlock-tx');
@@ -216,6 +220,18 @@ ${T('请根据自己的实际投入和结果记录；计划不代表执行或收
  $('#refresh-radar')?.addEventListener('click',loadRadar);
  loadRadar();
  fetch(window.SiteLanguage.language==='en'?'/recipes-en.json':'/recipes.json').then(r=>{if(!r.ok)throw Error('recipes');return r.json();}).then(data=>{
-  projects=data;const priority=['triggerdev-ai-queue-agency','byok-coop-ai-cost-guard','activepieces-workflow-agency','browser-use-rpa-pipeline','sovereign-ai-stack','crawl4ai-x402-data-api','docling-mcp-doc-pipeline','kokoro-voiceover-studio','bounty-hunter-fleet','gumroad-xianyu-vending','languo-short-drama'];projects.sort((a,b)=>(priority.includes(a.id)?priority.indexOf(a.id):99)-(priority.includes(b.id)?priority.indexOf(b.id):99));restore();render();
+  projects=data;const priority=['langfuse-llm-obs-agency','triggerdev-ai-queue-agency','byok-coop-ai-cost-guard','activepieces-workflow-agency','browser-use-rpa-pipeline','sovereign-ai-stack','crawl4ai-x402-data-api','docling-mcp-doc-pipeline','kokoro-voiceover-studio','bounty-hunter-fleet','gumroad-xianyu-vending','languo-short-drama'];projects.sort((a,b)=>(priority.includes(a.id)?priority.indexOf(a.id):99)-(priority.includes(b.id)?priority.indexOf(b.id):99));restore();render();
+  const checkoutId=new URLSearchParams(location.search).get('checkout');
+  if(checkoutId){
+   const target=projects.find(p=>p.id===checkoutId);
+   if(target){
+    const titleInput=$('#cb-title'),deliveryInput=$('#cb-delivery');
+    if(titleInput)titleInput.value=`${T(target.title)} · ${T(target.deliverable)}`;
+    if(deliveryInput&&!deliveryInput.value.trim())deliveryInput.value=`${T('付款后 24 小时内交付：')}${T(target.deliverable)}`;
+    const section=$('#checkout-builder-form');
+    if(section){section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});$('#cb-price')?.focus();}
+    toast(T('已为你填入交付物名称，补充价格和收款方式即可生成 0% 抽成收款页'));
+   }
+  }
  }).catch(()=>{$('#result-count').textContent='资料暂时未能加载';$('#project-list').innerHTML='<p>请刷新重试，或通过页脚 GitHub 链接读取项目资料。</p>';});
 })();

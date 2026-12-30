@@ -1178,7 +1178,7 @@
       "链上收款"
     ],
     "reference": "https://sovereign-ai.psyverse.fun/",
-    "verification": "已上线 110 工具 (108 件套) + Official MCP Registry 收录 (2026-12)",
+    "verification": "已上线 111 工具 (109 件套) + Official MCP Registry 收录 (2026-12)",
     "steps": [
       "约定输入长度、计数规则与模拟调用上限",
       "实现测试工具并用固定样例校验返回字段",
@@ -1507,6 +1507,55 @@
       "模拟长耗时任务与暂停恢复后状态完整延续且无重复执行",
       "触发限流或异常中断时可按幂等键自动重试并导出完整追踪日志",
       "部署包与维保报价清单不含明文 API Key 或数据库凭据"
+    ]
+  },
+  {
+    "id": "langfuse-llm-obs-agency",
+    "title": "开源 LLM 可观测性与提示词回归评测私部署方案",
+    "category": "tech",
+    "description": "用 MIT 核心协议的 Langfuse (v4.107.0) 替代按链路用量计费的商业 LLM 监控平台（如 LangSmith / Team $300/mo 订阅），在客户 VPC 内用 Docker Compose 一键部署全量 Trace 追踪与自动化 Prompt 回归评测，按私部署与月度质量巡检订阅交付。",
+    "deliverable": "Langfuse MIT 核心私部署包、Prompt 回归评测数据集与月度质量维保报价页",
+    "tags": [
+      "开源工具",
+      "可观测性",
+      "提示词评测"
+    ],
+    "reference": "https://github.com/langfuse/langfuse",
+    "verification": "已实测仓库 MIT Expat 核心 v4.107.0 / PyPI v5.4.0 / npm @langfuse/client v6.3.0 (2026-12)",
+    "steps": [
+      "按 MIT Expat 核心边界（不含 ee/ 商业目录）配置 Langfuse v4.107.0 容器栈（langfuse-web、langfuse-worker、ClickHouse、Postgres、Redis、MinIO）",
+      "接入 PyPI langfuse==5.4.0 或 npm @langfuse/client@6.3.0 埋点，记录提示词版本、Token 耗费、首字延迟与脱敏输入输出",
+      "建立包含正常样本、边界格式与禁用幻觉词的基准数据集，在模型升级前自动跑通评分回归与告警对比",
+      "打包内网 Docker Compose 清单、脱敏备份脚本与月度评测巡检报价，结合 0% 抽成收款页交付固定部署与维保方案"
+    ],
+    "checks": [
+      "已明确任务和验收标准",
+      "已完成交付物并自查",
+      "已记录目标用户反馈",
+      "已记录成本与结果"
+    ],
+    "type": "consulting",
+    "difficulty": "low-code",
+    "currencies": [
+      "usd",
+      "cny"
+    ],
+    "model": "subscription",
+    "searchTags": [
+      "Langfuse",
+      "MIT License",
+      "LLM Observability",
+      "Prompt Evals",
+      "LangSmith 替代",
+      "ClickHouse"
+    ],
+    "slug": "llm-observability-evals",
+    "need": "AI 产品团队需要把客服与文档问答的提示词版本、Token 成本和回归评测留在自有内网服务器，避免商业 SaaS 按量计费与敏感提示词外泄。",
+    "example": "评测任务 E01 对 20 条脱敏工单对比新旧两版提示词，自动标出 1 条缺失订单号字段的退化样本并在发布前阻断上线。",
+    "acceptance": [
+      "所有脱敏测试调用均在自有容器内完成 Trace 落盘并统计耗时与 Token 成本",
+      "新旧两版提示词在同一测试集跑出可复现评分差异并阻断退化样本",
+      "部署包与导出报告不含明文 API Key、数据库密码或真实客户隐私"
     ]
   },
   {

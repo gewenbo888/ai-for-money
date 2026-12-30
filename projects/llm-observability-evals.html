@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开源 LLM 可观测性与提示词回归评测私部署方案｜制作步骤、交付示例与验收标准 | AI for Money</title>
+<meta name="description" content="AI 产品团队需要把客服与文档问答的提示词版本、Token 成本和回归评测留在自有内网服务器，避免商业 SaaS 按量计费与敏感提示词外泄。 交付物包括Langfuse MIT 核心私部署包、Prompt 回归评测数据集与月度质量维保报价页。">
+<link rel="alternate" hreflang="zh-CN" href="https://ai-for-money.psyverse.fun/projects/llm-observability-evals.html"><link rel="alternate" hreflang="en" href="https://ai-for-money.psyverse.fun/en/projects/llm-observability-evals.html"><link rel="alternate" hreflang="x-default" href="https://ai-for-money.psyverse.fun/projects/llm-observability-evals.html"><link rel="canonical" href="https://ai-for-money.psyverse.fun/projects/llm-observability-evals.html"><link rel="stylesheet" href="/workbench.css">
+<meta property="og:type" content="article"><meta property="og:url" content="https://ai-for-money.psyverse.fun/projects/llm-observability-evals.html">
+<meta property="og:title" content="开源 LLM 可观测性与提示词回归评测私部署方案｜制作步骤、交付示例与验收标准"><meta property="og:description" content="AI 产品团队需要把客服与文档问答的提示词版本、Token 成本和回归评测留在自有内网服务器，避免商业 SaaS 按量计费与敏感提示词外泄。 交付物包括Langfuse MIT 核心私部署包、Prompt 回归评测数据集与月度质量维保报价页。">
+<meta property="og:site_name" content="AI for Money"><meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://ai-for-money.psyverse.fun/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai-for-money.psyverse.fun/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","url":"https://ai-for-money.psyverse.fun/projects/llm-observability-evals.html","headline":"开源 LLM 可观测性与提示词回归评测私部署方案｜制作步骤、交付示例与验收标准","description":"AI 产品团队需要把客服与文档问答的提示词版本、Token 成本和回归评测留在自有内网服务器，避免商业 SaaS 按量计费与敏感提示词外泄。 交付物包括Langfuse MIT 核心私部署包、Prompt 回归评测数据集与月度质量维保报价页。","inLanguage":"zh-CN","image":"https://ai-for-money.psyverse.fun/og.png","mainEntityOfPage":"https://ai-for-money.psyverse.fun/projects/llm-observability-evals.html","isPartOf":{"@type":"WebSite","name":"AI for Money","url":"https://ai-for-money.psyverse.fun/"},"about":"开源 LLM 可观测性与提示词回归评测私部署方案","articleSection":["具体需求","制作步骤","交付示例","验收标准"],"articleBody":"Langfuse MIT 核心私部署包、Prompt 回归评测数据集与月度质量维保报价页\nAI 产品团队需要把客服与文档问答的提示词版本、Token 成本和回归评测留在自有内网服务器，避免商业 SaaS 按量计费与敏感提示词外泄。\n按 MIT Expat 核心边界（不含 ee/ 商业目录）配置 Langfuse v4.107.0 容器栈（langfuse-web、langfuse-worker、ClickHouse、Postgres、Redis、MinIO）\n接入 PyPI langfuse==5.4.0 或 npm @langfuse/client@6.3.0 埋点，记录提示词版本、Token 耗费、首字延迟与脱敏输入输出\n建立包含正常样本、边界格式与禁用幻觉词的基准数据集，在模型升级前自动跑通评分回归与告警对比\n打包内网 Docker Compose 清单、脱敏备份脚本与月度评测巡检报价，结合 0% 抽成收款页交付固定部署与维保方案\n模拟示例：评测任务 E01 对 20 条脱敏工单对比新旧两版提示词，自动标出 1 条缺失订单号字段的退化样本并在发布前阻断上线。\n所有脱敏测试调用均在自有容器内完成 Trace 落盘并统计耗时与 Token 成本\n新旧两版提示词在同一测试集跑出可复现评分差异并阻断退化样本\n部署包与导出报告不含明文 API Key、数据库密码或真实客户隐私"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://ai-for-money.psyverse.fun/"},{"@type":"ListItem","position":2,"name":"项目目录","item":"https://ai-for-money.psyverse.fun/project-library.html"},{"@type":"ListItem","position":3,"name":"开源 LLM 可观测性与提示词回归评测私部署方案","item":"https://ai-for-money.psyverse.fun/projects/llm-observability-evals.html"}]}]}</script>
+</head><body><main class="reading project-guide">
+<nav aria-label="当前位置"><a class="brand" href="/">AI for Money</a> / <a href="/project-library.html#langfuse-llm-obs-agency">项目目录</a><a class="locale" href="/en/projects/llm-observability-evals.html" lang="en" hreflang="en">English</a></nav>
+<h1>开源 LLM 可观测性与提示词回归评测私部署方案</h1>
+<p class="scope"><strong>交付物</strong>　Langfuse MIT 核心私部署包、Prompt 回归评测数据集与月度质量维保报价页</p>
+<nav class="guide-links" aria-label="本页目录"><a href="#need">具体需求</a> <a href="#steps">制作步骤</a> <a href="#example">交付示例</a> <a href="#acceptance">验收标准</a></nav>
+<section id="need"><h2>具体需求</h2><p>AI 产品团队需要把客服与文档问答的提示词版本、Token 成本和回归评测留在自有内网服务器，避免商业 SaaS 按量计费与敏感提示词外泄。</p>
+<a class="button primary" href="/start.html?recipe=langfuse-llm-obs-agency&amp;lang=zh">开始制作此项目 →</a><small>打开后可修改需求，再创建项目。</small></section>
+<section id="steps"><h2>制作步骤</h2><ol><li>按 MIT Expat 核心边界（不含 ee/ 商业目录）配置 Langfuse v4.107.0 容器栈（langfuse-web、langfuse-worker、ClickHouse、Postgres、Redis、MinIO）</li>
+<li>接入 PyPI langfuse==5.4.0 或 npm @langfuse/client@6.3.0 埋点，记录提示词版本、Token 耗费、首字延迟与脱敏输入输出</li>
+<li>建立包含正常样本、边界格式与禁用幻觉词的基准数据集，在模型升级前自动跑通评分回归与告警对比</li>
+<li>打包内网 Docker Compose 清单、脱敏备份脚本与月度评测巡检报价，结合 0% 抽成收款页交付固定部署与维保方案</li></ol></section>
+<section id="example"><h2>交付示例 <small>模拟样例</small></h2><p>评测任务 E01 对 20 条脱敏工单对比新旧两版提示词，自动标出 1 条缺失订单号字段的退化样本并在发布前阻断上线。</p></section>
+<section id="acceptance"><h2>验收标准</h2><ul><li>所有脱敏测试调用均在自有容器内完成 Trace 落盘并统计耗时与 Token 成本</li>
+<li>新旧两版提示词在同一测试集跑出可复现评分差异并阻断退化样本</li>
+<li>部署包与导出报告不含明文 API Key、数据库密码或真实客户隐私</li></ul><div class="actions"><a class="button primary" href="/start.html?recipe=langfuse-llm-obs-agency&amp;lang=zh">开始制作此项目 →</a> <a class="button" href="/?checkout=langfuse-llm-obs-agency#checkout-builder-form">生成此项目收款页 →</a></div></section>
+<nav class="guide-links" aria-label="相关项目"><a href="/projects/b2b-research.html">B2B 行业研究</a> <a href="/projects/document-parsing.html">开源企业文档解析 MCP 接单方案</a><a href="/project-library.html">全部项目 →</a></nav>
+</main></body></html>

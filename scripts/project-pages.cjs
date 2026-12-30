@@ -32,6 +32,7 @@ function renderProjects(dir, base, recipes, en) {
       ]
     };
     const start = `<a class="button primary" href="/start.html?recipe=${encodeURIComponent(r.id)}&amp;lang=${en?"en":"zh"}">${t("开始制作此项目","Start this project")} →</a>`;
+    const checkoutCta = `<a class="button" href="${root}?checkout=${encodeURIComponent(r.id)}#checkout-builder-form">${t("生成此项目收款页","Build 0%-fee checkout")} →</a>`;
     const related = recipes.filter(o=>o!==r && o.category===r.category)
       .sort((a,b)=>Number(b.type===r.type)-Number(a.type===r.type)).slice(0,2);
     const items = a => a.map(s=>`<li>${esc(s)}</li>`).join("\n");
@@ -54,7 +55,7 @@ ${social(en)}
 ${start}<small>${t("打开后可修改需求，再创建项目。","Edit the brief before creating your project.")}</small></section>
 ${r.toolGuide?`<section id="tool"><h2>${t("工具怎么用？","How to use the tool")}</h2><p>${esc(r.toolGuide)}</p><p>${t("在第三步载入模拟样例或导入脱敏数据。工具在浏览器本地运行，最多处理 1000 条记录。完成自检后自行发送，收到反馈后记录验收和实际收支。","In step three, load the sample or import redacted data. The tool runs locally in your browser with up to 1,000 records. Review and send the work yourself, then record acceptance and actual costs and payments.")}</p></section>\n`:""}<section id="steps"><h2>${t("制作步骤","Production steps")}</h2><ol>${items(r.steps)}</ol></section>
 <section id="example"><h2>${t("交付示例","Example deliverable")} <small>${t("模拟样例","Illustrative only")}</small></h2><p>${esc(r.example)}</p></section>
-<section id="acceptance"><h2>${t("验收标准","Acceptance criteria")}</h2><ul>${items(r.acceptance)}</ul>${start}</section>
+<section id="acceptance"><h2>${t("验收标准","Acceptance criteria")}</h2><ul>${items(r.acceptance)}</ul><div class="actions">${start} ${checkoutCta}</div></section>
 <nav class="guide-links" aria-label="${t("相关项目","Related projects")}">${related.map(o=>`<a href="${root}${link(o)}">${esc(o.title)}</a>`).join(" ")}<a href="${root}project-library.html">${t("全部项目","All projects")} →</a></nav>
 </main></body></html>\n`);
   }
