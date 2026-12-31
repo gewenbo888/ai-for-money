@@ -93,9 +93,9 @@ test("verifies Sovereign AI All-121-Kit bundle payment and returns synchronized 
   });
   assert.equal(res.ok, true);
   assert.equal(res.verified, true);
-  assert.match(res.product, /121/);
-  assert.match(res.note, /121/);
-  assert.match(res.note, /123/);
+  assert.match(res.product, /122/);
+  assert.match(res.note, /122/);
+  assert.match(res.note, /124/);
 });
 
 test("verifies Sovereign AI Top-5 Starter Pack ($9) and rejects underpaid tx", async () => {
