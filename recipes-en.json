@@ -1175,7 +1175,7 @@
       "On-chain Pay"
     ],
     "reference": "https://sovereign-ai.psyverse.fun/",
-    "verification": "Live 120-tool suite (All-118-Kit) + Official MCP Registry (2026-12)",
+    "verification": "Live 121-tool suite (All-119-Kit) + Official MCP Registry (2026-12)",
     "steps": [
       "Define length limits, counting rules and a mock request budget",
       "Implement a test tool and verify fields against fixtures",
@@ -1553,6 +1553,55 @@
       "All redacted test traces persist inside the self-hosted stack with latency and token cost breakdown",
       "Comparing two prompt versions on the same dataset produces reproducible score diffs and flags regressions",
       "Deployment manifests and exported reports contain zero plaintext API keys, DB secrets or customer PII"
+    ]
+  },
+  {
+    "id": "litellm-gateway-agency",
+    "title": "Self-hosted LLM gateway & virtual-key quota agency",
+    "category": "tech",
+    "description": "Replace percentage-markup AI routers and per-seat proxy SaaS (Portkey / Helicone) with MIT-core LiteLLM Proxy (v1.116.0) on client infrastructure for unified OpenAI-compatible routing, Postgres spend tracking and hard virtual-key budgets billed as fixed setup plus monthly ops retainers.",
+    "deliverable": "LiteLLM MIT-core gateway config bundle, virtual-key budget scripts and ops retainer page",
+    "tags": [
+      "Open Source",
+      "LLM Gateway",
+      "Cost Control"
+    ],
+    "reference": "https://github.com/BerriAI/litellm",
+    "verification": "Verified MIT-core repo / PyPI litellm==1.116.0 / docs.litellm.ai/docs/proxy/virtual_keys (2026-12)",
+    "steps": [
+      "Deploy ghcr.io/berriai/litellm or litellm[proxy]==1.116.0 with Postgres on port 4000 under MIT-core terms excluding litellm/enterprise",
+      "Author config.yaml with redacted test upstream and fallback model routes without storing plaintext provider secrets",
+      "Issue team virtual keys via /key/generate with max_budget and budget_duration caps and verify over-budget requests are rejected",
+      "Package gateway manifests, spend alert templates and monthly quota audit retainers with a 0%-fee checkout page"
+    ],
+    "checks": [
+      "Defined the task and acceptance criteria",
+      "Completed and checked the deliverables",
+      "Recorded target user feedback",
+      "Recorded costs and results"
+    ],
+    "type": "consulting",
+    "difficulty": "low-code",
+    "currencies": [
+      "usd",
+      "cny"
+    ],
+    "model": "subscription",
+    "searchTags": [
+      "LiteLLM",
+      "MIT License",
+      "AI Gateway",
+      "Virtual Keys",
+      "Portkey Alternative",
+      "Spend Tracking"
+    ],
+    "slug": "llm-gateway-proxy",
+    "need": "An engineering team shares upstream LLM keys across internal apps without per-team spend caps or fallback routing and wants a zero-markup gateway inside its own VPC.",
+    "example": "Test virtual key K01 sets max_budget to $5 and budget_duration to 30d; once simulated spend reaches the cap, the fourth request on port 4000 is blocked with a budget-exceeded error.",
+    "acceptance": [
+      "Each team calls the unified port-4000 endpoint with its virtual key while Postgres logs simulated token spend per key",
+      "Requests beyond max_budget are blocked automatically without exposing upstream provider API keys",
+      "Exported configs, scripts and ops docs contain zero plaintext upstream keys or database passwords"
     ]
   },
   {

@@ -1178,7 +1178,7 @@
       "链上收款"
     ],
     "reference": "https://sovereign-ai.psyverse.fun/",
-    "verification": "已上线 120 工具 (118 件套) + Official MCP Registry 收录 (2026-12)",
+    "verification": "已上线 121 工具 (119 件套) + Official MCP Registry 收录 (2026-12)",
     "steps": [
       "约定输入长度、计数规则与模拟调用上限",
       "实现测试工具并用固定样例校验返回字段",
@@ -1556,6 +1556,55 @@
       "所有脱敏测试调用均在自有容器内完成 Trace 落盘并统计耗时与 Token 成本",
       "新旧两版提示词在同一测试集跑出可复现评分差异并阻断退化样本",
       "部署包与导出报告不含明文 API Key、数据库密码或真实客户隐私"
+    ]
+  },
+  {
+    "id": "litellm-gateway-agency",
+    "title": "开源统一大模型网关与虚拟密钥配额代建",
+    "category": "tech",
+    "description": "用 MIT 核心协议的 LiteLLM Proxy (v1.116.0) 替代按抽成或席位计费的商业大模型网关（如 Portkey / Helicone / 第三方中转站加价），在客户自有服务器部署统一 OpenAI 兼容网关、Postgres 消费追踪与虚拟密钥硬预算熔断，按私部署与月度配额运维交付。",
+    "deliverable": "LiteLLM MIT 核心网关配置包、虚拟密钥配额脚本与运维报价单页",
+    "tags": [
+      "开源工具",
+      "LLM 网关",
+      "成本控制"
+    ],
+    "reference": "https://github.com/BerriAI/litellm",
+    "verification": "已实测仓库 MIT 核心 / PyPI litellm==1.116.0 / docs.litellm.ai/docs/proxy/virtual_keys (2026-12)",
+    "steps": [
+      "按 MIT 核心边界（不含 litellm/enterprise 目录）部署 ghcr.io/berriai/litellm 或 litellm[proxy]==1.116.0 与 Postgres 服务，监听 4000 端口",
+      "编写 config.yaml 接入脱敏测试上游与备用模型路由，关闭真实密钥明文落盘",
+      "调用 /key/generate 为不同团队签发虚拟密钥并设置 max_budget 与 budget_duration，验证超额请求被网关阻断",
+      "打包网关配置、预算告警模板与月度配额审计报价，结合 0% 抽成收款页交付企业私部署方案"
+    ],
+    "checks": [
+      "已明确任务和验收标准",
+      "已完成交付物并自查",
+      "已记录目标用户反馈",
+      "已记录成本与结果"
+    ],
+    "type": "consulting",
+    "difficulty": "low-code",
+    "currencies": [
+      "usd",
+      "cny"
+    ],
+    "model": "subscription",
+    "searchTags": [
+      "LiteLLM",
+      "MIT License",
+      "AI Gateway",
+      "Virtual Keys",
+      "Portkey Alternative",
+      "Spend Tracking"
+    ],
+    "slug": "llm-gateway-proxy",
+    "need": "开发团队有多个内部应用共用上游大模型密钥，缺乏按部门限额和统一回退机制，希望在自有 VPC 部署零加价网关并可审计每月账单。",
+    "example": "测试虚拟密钥 K01 设定 max_budget 为 $5、budget_duration 为 30d；模拟累计耗费达到上限后，第 4 次请求在 4000 端口直接被拦截并返回预算超限状态。",
+    "acceptance": [
+      "不同团队使用各自虚拟密钥调用 4000 端口统一接口，Postgres 可按密钥追踪模拟 Token 与费用",
+      "虚拟密钥达到 max_budget 上限时自动阻断后续请求，不暴露上游真实 API Key",
+      "导出配置文件、脚本与运维文档不含明文上游密钥或数据库密码"
     ]
   },
   {
