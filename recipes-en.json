@@ -1175,7 +1175,7 @@
       "On-chain Pay"
     ],
     "reference": "https://sovereign-ai.psyverse.fun/",
-    "verification": "Live 126-tool suite (All-124-Kit) + Official MCP Registry (2027-01)",
+    "verification": "Live 127-tool suite (All-125-Kit) + Official MCP Registry (2027-01)",
     "steps": [
       "Define length limits, counting rules and a mock request budget",
       "Implement a test tool and verify fields against fixtures",
