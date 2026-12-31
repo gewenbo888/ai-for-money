@@ -546,7 +546,26 @@
   "打包内网 Docker Compose 清单、脱敏备份脚本与月度评测巡检报价，结合 0% 抽成收款页交付固定部署与维保方案": "Package the VPC Docker Compose bundle, redacted backup script and monthly eval retainer with a 0%-fee checkout page",
   "所有脱敏测试调用均在自有容器内完成 Trace 落盘并统计耗时与 Token 成本": "All redacted test traces persist inside the self-hosted stack with latency and token cost breakdown",
   "新旧两版提示词在同一测试集跑出可复现评分差异并阻断退化样本": "Comparing two prompt versions on the same dataset produces reproducible score diffs and flags regressions",
-  "部署包与导出报告不含明文 API Key、数据库密码或真实客户隐私": "Deployment manifests and exported reports contain zero plaintext API keys, DB secrets or customer PII"
+  "部署包与导出报告不含明文 API Key、数据库密码或真实客户隐私": "Deployment manifests and exported reports contain zero plaintext API keys, DB secrets or customer PII",
+  "LLM 网关": "LLM Gateway",
+  "成本控制": "Cost Control",
+  "开源统一大模型网关与虚拟密钥配额代建": "Self-hosted LLM gateway & virtual-key quota agency",
+  "用 MIT 核心协议的 LiteLLM Proxy (v1.116.0) 替代按抽成或席位计费的商业大模型网关（如 Portkey / Helicone / 第三方中转站加价），在客户自有服务器部署统一 OpenAI 兼容网关、Postgres 消费追踪与虚拟密钥硬预算熔断，按私部署与月度配额运维交付。": "Replace percentage-markup AI routers and per-seat proxy SaaS (Portkey / Helicone) with MIT-core LiteLLM Proxy (v1.116.0) on client infrastructure for unified OpenAI-compatible routing, Postgres spend tracking and hard virtual-key budgets billed as fixed setup plus monthly ops retainers.",
+  "LiteLLM MIT 核心网关配置包、虚拟密钥配额脚本与运维报价单页": "LiteLLM MIT-core gateway config bundle, virtual-key budget scripts and ops retainer page",
+  "已实测仓库 MIT 核心 / PyPI litellm==1.116.0 / docs.litellm.ai/docs/proxy/virtual_keys (2026-12)": "Verified MIT-core repo / PyPI litellm==1.116.0 / docs.litellm.ai/docs/proxy/virtual_keys (2026-12)",
+  "按 MIT 核心边界（不含 litellm/enterprise 目录）部署 ghcr.io/berriai/litellm 或 litellm[proxy]==1.116.0 与 Postgres 服务，监听 4000 端口": "Deploy ghcr.io/berriai/litellm or litellm[proxy]==1.116.0 with Postgres on port 4000 under MIT-core terms excluding litellm/enterprise",
+  "编写 config.yaml 接入脱敏测试上游与备用模型路由，关闭真实密钥明文落盘": "Author config.yaml with redacted test upstream and fallback model routes without storing plaintext provider secrets",
+  "调用 /key/generate 为不同团队签发虚拟密钥并设置 max_budget 与 budget_duration，验证超额请求被网关阻断": "Issue team virtual keys via /key/generate with max_budget and budget_duration caps and verify over-budget requests are rejected",
+  "打包网关配置、预算告警模板与月度配额审计报价，结合 0% 抽成收款页交付企业私部署方案": "Package gateway manifests, spend alert templates and monthly quota audit retainers with a 0%-fee checkout page",
+  "不同团队使用各自虚拟密钥调用 4000 端口统一接口，Postgres 可按密钥追踪模拟 Token 与费用": "Each team calls the unified port-4000 endpoint with its virtual key while Postgres logs simulated token spend per key",
+  "虚拟密钥达到 max_budget 上限时自动阻断后续请求，不暴露上游真实 API Key": "Requests beyond max_budget are blocked automatically without exposing upstream provider API keys",
+  "导出配置文件、脚本与运维文档不含明文上游密钥或数据库密码": "Exported configs, scripts and ops docs contain zero plaintext upstream keys or database passwords",
+  "接单话术模板": "Proposal template",
+  "自动匹配工种": "Auto-match role",
+  "Bug 修复与测试": "Bug Fix & Tests",
+  "自动化与 MCP 交付": "Automation & MCP",
+  "文档与研究简报": "Docs & Research",
+  "全栈通用交付": "Full-Stack Delivery"
 };
  const lang = document.documentElement.lang === 'en' ? 'en' : 'zh';
  const explicit = new URLSearchParams(location.search).get('lang');

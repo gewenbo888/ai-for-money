@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开源统一大模型网关与虚拟密钥配额代建｜制作步骤、交付示例与验收标准 | AI for Money</title>
+<meta name="description" content="开发团队有多个内部应用共用上游大模型密钥，缺乏按部门限额和统一回退机制，希望在自有 VPC 部署零加价网关并可审计每月账单。 交付物包括LiteLLM MIT 核心网关配置包、虚拟密钥配额脚本与运维报价单页。">
+<link rel="alternate" hreflang="zh-CN" href="https://ai-for-money.psyverse.fun/projects/llm-gateway-proxy.html"><link rel="alternate" hreflang="en" href="https://ai-for-money.psyverse.fun/en/projects/llm-gateway-proxy.html"><link rel="alternate" hreflang="x-default" href="https://ai-for-money.psyverse.fun/projects/llm-gateway-proxy.html"><link rel="canonical" href="https://ai-for-money.psyverse.fun/projects/llm-gateway-proxy.html"><link rel="stylesheet" href="/workbench.css">
+<meta property="og:type" content="article"><meta property="og:url" content="https://ai-for-money.psyverse.fun/projects/llm-gateway-proxy.html">
+<meta property="og:title" content="开源统一大模型网关与虚拟密钥配额代建｜制作步骤、交付示例与验收标准"><meta property="og:description" content="开发团队有多个内部应用共用上游大模型密钥，缺乏按部门限额和统一回退机制，希望在自有 VPC 部署零加价网关并可审计每月账单。 交付物包括LiteLLM MIT 核心网关配置包、虚拟密钥配额脚本与运维报价单页。">
+<meta property="og:site_name" content="AI for Money"><meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://ai-for-money.psyverse.fun/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai-for-money.psyverse.fun/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","url":"https://ai-for-money.psyverse.fun/projects/llm-gateway-proxy.html","headline":"开源统一大模型网关与虚拟密钥配额代建｜制作步骤、交付示例与验收标准","description":"开发团队有多个内部应用共用上游大模型密钥，缺乏按部门限额和统一回退机制，希望在自有 VPC 部署零加价网关并可审计每月账单。 交付物包括LiteLLM MIT 核心网关配置包、虚拟密钥配额脚本与运维报价单页。","inLanguage":"zh-CN","image":"https://ai-for-money.psyverse.fun/og.png","mainEntityOfPage":"https://ai-for-money.psyverse.fun/projects/llm-gateway-proxy.html","isPartOf":{"@type":"WebSite","name":"AI for Money","url":"https://ai-for-money.psyverse.fun/"},"about":"开源统一大模型网关与虚拟密钥配额代建","articleSection":["具体需求","制作步骤","交付示例","验收标准"],"articleBody":"LiteLLM MIT 核心网关配置包、虚拟密钥配额脚本与运维报价单页\n开发团队有多个内部应用共用上游大模型密钥，缺乏按部门限额和统一回退机制，希望在自有 VPC 部署零加价网关并可审计每月账单。\n按 MIT 核心边界（不含 litellm/enterprise 目录）部署 ghcr.io/berriai/litellm 或 litellm[proxy]==1.116.0 与 Postgres 服务，监听 4000 端口\n编写 config.yaml 接入脱敏测试上游与备用模型路由，关闭真实密钥明文落盘\n调用 /key/generate 为不同团队签发虚拟密钥并设置 max_budget 与 budget_duration，验证超额请求被网关阻断\n打包网关配置、预算告警模板与月度配额审计报价，结合 0% 抽成收款页交付企业私部署方案\n模拟示例：测试虚拟密钥 K01 设定 max_budget 为 $5、budget_duration 为 30d；模拟累计耗费达到上限后，第 4 次请求在 4000 端口直接被拦截并返回预算超限状态。\n不同团队使用各自虚拟密钥调用 4000 端口统一接口，Postgres 可按密钥追踪模拟 Token 与费用\n虚拟密钥达到 max_budget 上限时自动阻断后续请求，不暴露上游真实 API Key\n导出配置文件、脚本与运维文档不含明文上游密钥或数据库密码"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://ai-for-money.psyverse.fun/"},{"@type":"ListItem","position":2,"name":"项目目录","item":"https://ai-for-money.psyverse.fun/project-library.html"},{"@type":"ListItem","position":3,"name":"开源统一大模型网关与虚拟密钥配额代建","item":"https://ai-for-money.psyverse.fun/projects/llm-gateway-proxy.html"}]}]}</script>
+</head><body><main class="reading project-guide">
+<nav aria-label="当前位置"><a class="brand" href="/">AI for Money</a> / <a href="/project-library.html#litellm-gateway-agency">项目目录</a><a class="locale" href="/en/projects/llm-gateway-proxy.html" lang="en" hreflang="en">English</a></nav>
+<h1>开源统一大模型网关与虚拟密钥配额代建</h1>
+<p class="scope"><strong>交付物</strong>　LiteLLM MIT 核心网关配置包、虚拟密钥配额脚本与运维报价单页</p>
+<nav class="guide-links" aria-label="本页目录"><a href="#need">具体需求</a> <a href="#steps">制作步骤</a> <a href="#example">交付示例</a> <a href="#acceptance">验收标准</a></nav>
+<section id="need"><h2>具体需求</h2><p>开发团队有多个内部应用共用上游大模型密钥，缺乏按部门限额和统一回退机制，希望在自有 VPC 部署零加价网关并可审计每月账单。</p>
+<a class="button primary" href="/start.html?recipe=litellm-gateway-agency&amp;lang=zh">开始制作此项目 →</a><small>打开后可修改需求，再创建项目。</small></section>
+<section id="steps"><h2>制作步骤</h2><ol><li>按 MIT 核心边界（不含 litellm/enterprise 目录）部署 ghcr.io/berriai/litellm 或 litellm[proxy]==1.116.0 与 Postgres 服务，监听 4000 端口</li>
+<li>编写 config.yaml 接入脱敏测试上游与备用模型路由，关闭真实密钥明文落盘</li>
+<li>调用 /key/generate 为不同团队签发虚拟密钥并设置 max_budget 与 budget_duration，验证超额请求被网关阻断</li>
+<li>打包网关配置、预算告警模板与月度配额审计报价，结合 0% 抽成收款页交付企业私部署方案</li></ol></section>
+<section id="example"><h2>交付示例 <small>模拟样例</small></h2><p>测试虚拟密钥 K01 设定 max_budget 为 $5、budget_duration 为 30d；模拟累计耗费达到上限后，第 4 次请求在 4000 端口直接被拦截并返回预算超限状态。</p></section>
+<section id="acceptance"><h2>验收标准</h2><ul><li>不同团队使用各自虚拟密钥调用 4000 端口统一接口，Postgres 可按密钥追踪模拟 Token 与费用</li>
+<li>虚拟密钥达到 max_budget 上限时自动阻断后续请求，不暴露上游真实 API Key</li>
+<li>导出配置文件、脚本与运维文档不含明文上游密钥或数据库密码</li></ul><div class="actions"><a class="button primary" href="/start.html?recipe=litellm-gateway-agency&amp;lang=zh">开始制作此项目 →</a> <a class="button" href="/?checkout=litellm-gateway-agency#checkout-builder-form">生成此项目收款页 →</a></div></section>
+<nav class="guide-links" aria-label="相关项目"><a href="/projects/b2b-research.html">B2B 行业研究</a> <a href="/projects/document-parsing.html">开源企业文档解析 MCP 接单方案</a><a href="/project-library.html">全部项目 →</a></nav>
+</main></body></html>

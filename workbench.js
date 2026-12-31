@@ -210,17 +210,55 @@ ${T('请根据自己的实际投入和结果记录；计划不代表执行或收
    list.innerHTML=data.items.slice(0,6).map((item,idx)=>`<article class="radar-item"><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a><div class="radar-meta"><span>${esc(item.repo)}</span><span>${esc(item.labels.join(' · ')||'bounty')}</span></div><div class="radar-actions"><button type="button" class="text-button" data-pitch="${idx}">${esc(T('复制接单方案'))}</button><a class="text-button" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(T('去接单 ↗'))}</a></div></article>`).join('');
   }catch{list.innerHTML=`<p class="small muted">${esc(T('悬赏雷达暂不可用，请稍后重试。'))}</p>`;}
  }
+ function detectRadarRole(item){
+  const text=`${item.title} ${(item.labels||[]).join(' ')}`.toLowerCase();
+  if(/doc|readme|guide|tutorial|translate|research|spec/.test(text))return 'docs';
+  if(/automat|mcp|agent|workflow|bot|scrape|crawl|cli|plugin|integration/.test(text))return 'automation';
+  if(/bug|fix|error|crash|fail|test|regression|typo|lint/.test(text))return 'bugfix';
+  return 'general';
+ }
+ function buildRadarPitch(item,selected){
+  const role=selected&&selected!=='auto'?selected:detectRadarRole(item);
+  const plans={
+   bugfix:[
+    '1. Reproduce the exact failure with a minimal regression test before touching logic.',
+    '2. Implement a narrow, backwards-compatible fix keeping existing interfaces intact.',
+    '3. Run the full test suite and include before/after verification output in the PR.'
+   ],
+   automation:[
+    '1. Map the input/output contract, auth boundaries and retry/idempotency edge cases.',
+    '2. Deliver a reproducible automation / MCP integration with mock and live smoke fixtures.',
+    '3. Provide concise runbook docs with zero hardcoded secrets.'
+   ],
+   docs:[
+    '1. Audit the current codebase/endpoints so every example and flag matches actual behavior.',
+    '2. Structure clear step-by-step docs, working snippets and troubleshooting notes.',
+    '3. Verify all links and commands locally before opening the PR.'
+   ],
+   general:[
+    '1. Reproduce & scope edge cases with clean unit tests.',
+    '2. Implement a minimal, production-ready PR within 24-48h.',
+    '3. Verify all CI checks pass and document trade-offs clearly.'
+   ]
+  };
+  const roleLabels={bugfix:'Bug Fix & Tests',automation:'Automation & MCP',docs:'Docs & Research',general:'Full-Stack Delivery'};
+  return {
+   roleLabel:roleLabels[role]||roleLabels.general,
+   text:`Hi team, I'd like to take on "${item.title}" (${item.repo}).\n\nPlan (${roleLabels[role]||roleLabels.general}):\n${(plans[role]||plans.general).join('\n')}\n\nPortfolio: https://ai-for-money.psyverse.fun/\nSettlement: https://psyverse.fun/payment (or gewenbo.eth on Base/Arbitrum)`
+  };
+ }
  $('#radar-list')?.addEventListener('click',e=>{
   const btn=e.target.closest('[data-pitch]');if(!btn)return;
   const item=(window._afmRadarItems||[])[Number(btn.dataset.pitch)];if(!item)return;
-  const pitch=`Hi team, I'd like to take on "${item.title}" (${item.repo}).\n\nPlan:\n1. Reproduce & scope edge cases with clean unit tests.\n2. Implement minimal, production-ready PR within 24-48h.\n3. Verify all checks pass.\n\nPortfolio: https://ai-for-money.psyverse.fun/\nSettlement: https://psyverse.fun/payment (or gewenbo.eth on Base/Arbitrum)`;
-  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(pitch).then(()=>toast(T('已复制接单方案')));
-  else toast(T('已复制接单方案'));
+  const role=$('#radar-role')?.value||'auto';
+  const pitch=buildRadarPitch(item,role);
+  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(pitch.text).then(()=>toast(`${T('已复制接单方案')} · ${T(pitch.roleLabel)}`));
+  else toast(`${T('已复制接单方案')} · ${T(pitch.roleLabel)}`);
  });
  $('#refresh-radar')?.addEventListener('click',loadRadar);
  loadRadar();
  fetch(window.SiteLanguage.language==='en'?'/recipes-en.json':'/recipes.json').then(r=>{if(!r.ok)throw Error('recipes');return r.json();}).then(data=>{
-  projects=data;const priority=['langfuse-llm-obs-agency','triggerdev-ai-queue-agency','byok-coop-ai-cost-guard','activepieces-workflow-agency','browser-use-rpa-pipeline','sovereign-ai-stack','crawl4ai-x402-data-api','docling-mcp-doc-pipeline','kokoro-voiceover-studio','bounty-hunter-fleet','gumroad-xianyu-vending','languo-short-drama'];projects.sort((a,b)=>(priority.includes(a.id)?priority.indexOf(a.id):99)-(priority.includes(b.id)?priority.indexOf(b.id):99));restore();render();
+  projects=data;const priority=['litellm-gateway-agency','langfuse-llm-obs-agency','triggerdev-ai-queue-agency','byok-coop-ai-cost-guard','activepieces-workflow-agency','browser-use-rpa-pipeline','sovereign-ai-stack','crawl4ai-x402-data-api','docling-mcp-doc-pipeline','kokoro-voiceover-studio','bounty-hunter-fleet','gumroad-xianyu-vending','languo-short-drama'];projects.sort((a,b)=>(priority.includes(a.id)?priority.indexOf(a.id):99)-(priority.includes(b.id)?priority.indexOf(b.id):99));restore();render();
   const checkoutId=new URLSearchParams(location.search).get('checkout');
   if(checkoutId){
    const target=projects.find(p=>p.id===checkoutId);
