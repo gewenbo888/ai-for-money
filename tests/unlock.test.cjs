@@ -76,7 +76,7 @@ test("rejects underpaid USDC transfer", async () => {
   assert.equal(res.status, 402);
 });
 
-test("verifies Sovereign AI All-121-Kit bundle payment and returns synchronized delivery copy", async () => {
+test("verifies Sovereign AI All-125-Kit bundle payment and returns synchronized delivery copy", async () => {
   const paddedTo = "0x" + "0".repeat(24) + RECIPIENT.slice(2);
   const amountHex = "0x" + (59n * 1000000n).toString(16); // 59 USDC
   const res = await verifyOnChain({
