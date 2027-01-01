@@ -67,11 +67,11 @@ const PRODUCTS = {
     note: "已核验链上付款 ($9)。请在 Sovereign AI Hub 提交同一交易哈希即可立即下载核心 5 件套 ZIP（CacheMint+TokenMargin+PayRail+ShipGuard+SkillGuard，单买 $95 立省 $86）。",
   },
   "sovereign-ai-bundle": {
-    title: "Sovereign AI Builder 128 件套合辑 (All-128-Kit Bundle)",
+    title: "Sovereign AI Builder 129 件套合辑 (All-129-Kit Bundle)",
     minUsd: 59,
     minEthWei: 20000000000000000n, // 0.02 ETH floor
     deliveryUrl: "https://sovereign-ai.psyverse.fun/#bundle-checkout",
-    note: "已核验链上付款。请在 Sovereign AI Hub 提交同一交易哈希即可立即打包下载全部 128 套零依赖生产代码 ZIP（含 130 款在线诊断工具）。",
+    note: "已核验链上付款。请在 Sovereign AI Hub 提交同一交易哈希即可立即打包下载全部 129 套零依赖生产代码 ZIP（含 131 款在线诊断工具）。",
   },
   "advisory-1v1": {
     title: "1v1 硅基智能体架构与变现诊断",

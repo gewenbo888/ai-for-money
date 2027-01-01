@@ -76,7 +76,7 @@ test("rejects underpaid USDC transfer", async () => {
   assert.equal(res.status, 402);
 });
 
-test("verifies Sovereign AI All-128-Kit bundle payment and returns synchronized delivery copy", async () => {
+test("verifies Sovereign AI All-129-Kit bundle payment and returns synchronized delivery copy", async () => {
   const paddedTo = "0x" + "0".repeat(24) + RECIPIENT.slice(2);
   const amountHex = "0x" + (59n * 1000000n).toString(16); // 59 USDC
   const res = await verifyOnChain({
@@ -93,9 +93,9 @@ test("verifies Sovereign AI All-128-Kit bundle payment and returns synchronized 
   });
   assert.equal(res.ok, true);
   assert.equal(res.verified, true);
-  assert.match(res.product, /128/);
-  assert.match(res.note, /128/);
-  assert.match(res.note, /130/);
+  assert.match(res.product, /129/);
+  assert.match(res.note, /129/);
+  assert.match(res.note, /131/);
 });
 
 test("verifies Sovereign AI Top-5 Starter Pack ($9) and rejects underpaid tx", async () => {
